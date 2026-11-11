@@ -30,3 +30,14 @@ The script runs from the command line only and reads the database settings from 
 3. `php database/migrate.php --dry-run`, then `php database/migrate.php`.
 
 Tested on a copy with changes made by hand and no registry: all files recorded, changes already present skipped, missing ones applied.
+
+## Authorities list (enti_pec)
+
+The list of municipalities and Soprintendenze comes from `civic-evidence/authorities-directory` (`data/it/enti_pec.csv`, IndicePA and Istat, CC BY 4.0).
+
+```sh
+php database/import_authorities.php enti_pec.csv --dry-run
+php database/import_authorities.php enti_pec.csv
+```
+
+Rows are matched on name, type and province: existing rows are updated, new ones inserted, rows added by hand are kept. Types the instance does not support are skipped (Segnala imports municipalities only). Rows without PEC are skipped because the column is mandatory.
