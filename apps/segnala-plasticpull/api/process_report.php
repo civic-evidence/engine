@@ -115,42 +115,14 @@ class PlasticPullPDF extends FPDF
 }
 
 // ─────────────────────────────────────────────────────────────
-// 0. Verifica reCAPTCHA (se configurato)
+// 0. Verifica anti-spam ALTCHA (se configurata)
 // ─────────────────────────────────────────────────────────────
-if (defined('RECAPTCHA_SECRET_KEY') && RECAPTCHA_SECRET_KEY !== '') {
-    $recaptchaResponse = $_POST['g-recaptcha-response'] ?? '';
-    if (empty($recaptchaResponse)) {
-        http_response_code(400);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => 'Completa la verifica reCAPTCHA.']);
-        exit;
-    }
-
-    $verifyUrl = 'https://www.google.com/recaptcha/api/siteverify';
-    $verifyData = http_build_query([
-        'secret'   => RECAPTCHA_SECRET_KEY,
-        'response' => $recaptchaResponse,
-        'remoteip' => $_SERVER['REMOTE_ADDR'] ?? ''
-    ]);
-
-    $ctx = stream_context_create([
-        'http' => [
-            'method'  => 'POST',
-            'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
-            'content' => $verifyData,
-            'timeout' => 10
-        ]
-    ]);
-
-    $verifyResult = @file_get_contents($verifyUrl, false, $ctx);
-    $recaptchaData = $verifyResult ? json_decode($verifyResult, true) : null;
-
-    if (!$recaptchaData || empty($recaptchaData['success'])) {
-        http_response_code(400);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => 'Verifica reCAPTCHA fallita. Riprova.']);
-        exit;
-    }
+require_once __DIR__ . '/../includes/captcha.php';
+if (!captcha_verify($_POST['altcha'] ?? null)) {
+    http_response_code(400);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => 'Verifica anti-spam non riuscita. Riprova.']);
+    exit;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -459,12 +431,15 @@ $emailSent = 0;
 try {
     $expiryDays = (int) pp_get_setting($pdo, 'report_expiry_days', 30);
 
+    // Secret returned once to the reporter; required to send the dossier to an authority.
+    $manageKey = bin2hex(random_bytes(16));
     $stmt = $pdo->prepare('
-        INSERT INTO reports (token, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_rifiuto, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count)
-        VALUES (:token, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_rifiuto, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0)
+        INSERT INTO reports (token, manage_key_hash, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_rifiuto, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count)
+        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_rifiuto, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0)
     ');
     $stmt->execute([
         ':token'        => $token,
+        ':manage_key_hash' => hash('sha256', $manageKey),
         ':nome'         => $nome,
         ':cognome'      => $cognome,
         ':cf'           => $codice_fiscale,
@@ -518,7 +493,7 @@ if ($email) {
         $tipoEsc = htmlspecialchars($tipi_label[$tipo_rifiuto] ?? $tipo_rifiuto);
 
         $htmlEmail = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#333;line-height:1.6;">'
-            . '<div style="background:#54A8C7;padding:20px 24px;border-radius:8px 8px 0 0;">'
+            . '<div style="background:#2f748e;padding:20px 24px;border-radius:8px 8px 0 0;">'
             . '<h1 style="color:#fff;margin:0;font-size:22px;letter-spacing:0.03em;">PlasticPull</h1>'
             . '<p style="color:rgba(255,255,255,0.85);margin:4px 0 0;font-size:13px;">Piattaforma civica per la segnalazione di rifiuti abbandonati</p>'
             . '</div>'
@@ -532,10 +507,10 @@ if ($email) {
             . '<tr style="background:#f0f8fb;"><td style="padding:8px 12px;font-weight:bold;border:1px solid #dee2e6;">Indirizzo</td><td style="padding:8px 12px;border:1px solid #dee2e6;">' . $indirizzoEsc . '</td></tr>'
             . '<tr><td style="padding:8px 12px;font-weight:bold;border:1px solid #dee2e6;">Data</td><td style="padding:8px 12px;border:1px solid #dee2e6;">' . $data_segn . '</td></tr>'
             . '</table>'
-            . '<p><a href="' . htmlspecialchars($urlPub) . '" style="display:inline-block;background:#54A8C7;color:#fff;padding:10px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">Vedi segnalazione</a></p>'
+            . '<p><a href="' . htmlspecialchars($urlPub) . '" style="display:inline-block;background:#2f748e;color:#fff;padding:10px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">Vedi segnalazione</a></p>'
             . '<p style="font-size:13px;color:#888;">In allegato trovi il dossier PDF privato con tutti i dettagli.</p>'
             . '<hr style="border:none;border-top:1px solid #e0e0e0;margin:24px 0;">'
-            . '<p style="font-size:11px;color:#999;">Questa email è stata inviata da <a href="' . htmlspecialchars(BASE_URL) . '" style="color:#54A8C7;">PlasticPull</a>, piattaforma civica promossa da Piantando Società Benefit.</p>'
+            . '<p style="font-size:11px;color:#999;">Questa email è stata inviata da <a href="' . htmlspecialchars(BASE_URL) . '" style="color:#2f748e;">PlasticPull</a>, piattaforma civica promossa da Piantando Società Benefit.</p>'
             . '</div></body></html>';
 
         $sent = $mailer->send(
@@ -563,6 +538,7 @@ header('Content-Type: application/json; charset=utf-8');
 $response = [
     'success'      => true,
     'token'        => $token,
+    'manage_key'   => $manageKey,
     'public_url'   => BASE_URL . urlencode($token),
     'email_sent'   => (bool) $emailSent,
     'pdf_filename' => 'PP_dossier_' . $token . '.pdf',

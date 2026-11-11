@@ -206,17 +206,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'aggio
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Manrope', sans-serif; color: #343F52; background: #f5f7fa; }
         .pp-nav { background: #21262C; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-        .pp-nav-brand { font-size: 18px; font-weight: 700; color: #54A8C7; text-decoration: none; }
+        .pp-nav-brand { font-size: 18px; font-weight: 700; color: #2f748e; text-decoration: none; }
         .pp-nav-links { display: flex; gap: 18px; align-items: center; list-style: none; }
         .pp-nav-links a { color: #CACACA; text-decoration: none; font-size: 14px; }
-        .pp-nav-links a:hover { color: #54A8C7; }
+        .pp-nav-links a:hover { color: #2f748e; }
         .wrap { max-width: 860px; margin: 0 auto; padding: 30px 20px; }
         .card { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.05); }
         .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; color: #21262C; }
         .card p.desc { font-size: 13px; color: #60697B; margin-bottom: 16px; }
-        .card p.desc a { color: #54A8C7; }
+        .card p.desc a { color: #2f748e; }
         .btn { display: inline-block; padding: 8px 18px; border: none; border-radius: 5px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; }
-        .btn-primary { background: #54A8C7; color: #fff; }
+        .btn-primary { background: #2f748e; color: #fff; }
         .btn-secondary { background: #6c757d; color: #fff; }
         .alert { padding: 12px 16px; border-radius: 5px; margin-bottom: 16px; font-size: 14px; }
         .alert-ok { background: #d4edda; color: #155724; }
@@ -260,7 +260,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'aggio
                 <div class="label">Enti totali</div>
             </div>
             <div class="stat-box">
-                <div class="num" style="color:#54A8C7;"><?php echo $count_comuni; ?></div>
+                <div class="num" style="color:#2f748e;"><?php echo $count_comuni; ?></div>
                 <div class="label">Comuni</div>
             </div>
             <div class="stat-box">

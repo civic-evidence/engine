@@ -32,16 +32,23 @@ DirectoryIndex index.php
     # due URL per lo stesso contenuto. Questi 301 portano la versione .php
     # sull'URL pulito, che e' quello dichiarato nel canonical e nella sitemap.
     # URL assoluto: con il target relativo il frontend SSL di OVH aggiunge :443.
+    # Host e schema sono quelli della richiesta, non un dominio fisso.
     # Devono stare prima del passthrough sui file esistenti.
+    # Scheme of the public URL: HTTPS directly or behind a TLS frontend.
+    RewriteRule ^ - [E=PUBLIC_SCHEME:http]
+    RewriteCond %{HTTPS} =on [OR]
+    RewriteCond %{HTTP:X-Forwarded-Proto} =https
+    RewriteRule ^ - [E=PUBLIC_SCHEME:https]
+
     RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
-    RewriteRule ^index\.php$ https://linfa.piantando.it/ [R=301,L,NE]
+    RewriteRule ^index\.php$ %{ENV:PUBLIC_SCHEME}://%{HTTP_HOST}/ [R=301,L,NE]
     RewriteCond %{THE_REQUEST} \s/+(segnala|mappa|guida|cosa-scrivere|riferimenti|termini|comune)\.php[\s?] [NC]
-    RewriteRule ^(segnala|mappa|guida|cosa-scrivere|riferimenti|termini|comune)\.php$ https://linfa.piantando.it/$1 [R=301,L,NE]
+    RewriteRule ^(segnala|mappa|guida|cosa-scrivere|riferimenti|termini|comune)\.php$ %{ENV:PUBLIC_SCHEME}://%{HTTP_HOST}/$1 [R=301,L,NE]
     # La condizione su THE_REQUEST e' indispensabile: /taglio-alberi viene
     # riscritto internamente su luoghi.php e senza la condizione il secondo
     # passaggio di mod_rewrite lo rispedirebbe in redirect, in ciclo.
     RewriteCond %{THE_REQUEST} \s/+luoghi\.php[\s?] [NC]
-    RewriteRule ^luoghi\.php$ https://linfa.piantando.it/taglio-alberi [R=301,L,NE]
+    RewriteRule ^luoghi\.php$ %{ENV:PUBLIC_SCHEME}://%{HTTP_HOST}/taglio-alberi [R=301,L,NE]
 
     # Se il file o la directory esiste, servilo direttamente
     RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -51,7 +58,8 @@ DirectoryIndex index.php
     # URL puliti per token segnalazione: /linfa/LINFA-2026-00001 (case-insensitive)
     RewriteRule ^(LINFA-\d{4}-\d{5})$ segnalazione.php?token=$1 [NC,L,QSA]
 
-    # Sitemap dinamica
+    # robots.txt e sitemap dinamici (URL dall'istanza configurata)
+    RewriteRule ^robots\.txt$ robots.php [L]
     RewriteRule ^sitemap\.xml$ sitemap.xml.php [L]
 
     # 29/09/2026: pagine per comune. /taglio-alberi elenca i comuni,

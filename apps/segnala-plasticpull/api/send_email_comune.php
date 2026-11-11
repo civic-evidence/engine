@@ -26,6 +26,7 @@ if (!pp_rate_limit('send_email_comune', 20, 300)) {
 
 $input = json_decode(file_get_contents('php://input'), true);
 $token      = trim($input['token'] ?? '');
+$manageKey  = (string) ($input['manage_key'] ?? '');
 $nome_ente  = trim($input['nome_comune'] ?? $input['nome_ente'] ?? '');
 $email_dest = trim($input['email_comune'] ?? '');
 
@@ -47,13 +48,26 @@ try {
         exit;
     }
 
+    // Solo chi ha creato la segnalazione possiede la chiave di gestione.
+    if (empty($report['manage_key_hash']) || !hash_equals($report['manage_key_hash'], hash('sha256', $manageKey))) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Non autorizzato']);
+        exit;
+    }
+
     // Resolve recipient: use provided email_comune, or look up by nome_ente, or by address geocode
     $recipient = null;
     $ente_name = '';
 
+    // Il destinatario deve essere un ente presente nell'elenco: nessun indirizzo libero.
     if ($email_dest && filter_var($email_dest, FILTER_VALIDATE_EMAIL)) {
-        $recipient = $email_dest;
-        $ente_name = $nome_ente;
+        $stmtE = $pdo->prepare('SELECT nome_ente FROM enti_pec WHERE email_ordinaria = ? OR pec = ? LIMIT 1');
+        $stmtE->execute([$email_dest, $email_dest]);
+        $found = $stmtE->fetchColumn();
+        if ($found) {
+            $recipient = $email_dest;
+            $ente_name = $found;
+        }
     }
 
     if (!$recipient && $nome_ente) {
@@ -87,25 +101,25 @@ try {
     $html = '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"></head><body style="font-family:Arial,sans-serif;line-height:1.6;color:#333;">';
     $html .= '<div style="max-width:700px;margin:0 auto;padding:20px;">';
 
-    $html .= '<div style="background:#54A8C7;color:#fff;padding:20px;text-align:center;border-radius:5px;">';
+    $html .= '<div style="background:#2f748e;color:#fff;padding:20px;text-align:center;border-radius:5px;">';
     $html .= '<h1 style="margin:0;font-size:22px;">PlasticPull</h1>';
     $html .= '<p style="margin:4px 0 0;">Segnalazione rifiuti abbandonati</p></div>';
 
     $html .= '<div style="background:#fff3cd;border:1px solid #ffc107;padding:15px;margin:20px 0;border-radius:5px;color:#856404;">';
     $html .= '<strong>Segnalazione ufficiale:</strong> Questo comunicato contiene una segnalazione civica di rifiuti abbandonati conforme al D.Lgs. 152/2006.</div>';
 
-    $html .= '<div style="background:#f9f9f9;padding:20px;margin:20px 0;border-left:4px solid #54A8C7;">';
-    $html .= '<h2 style="color:#54A8C7;font-size:16px;margin-top:0;">Informazioni Segnalazione</h2>';
-    $html .= '<p><strong style="color:#54A8C7;">N. pratica:</strong> ' . htmlspecialchars($token) . '</p>';
-    $html .= '<p><strong style="color:#54A8C7;">Data:</strong> ' . date('d/m/Y H:i:s', strtotime($report['created_at'])) . '</p>';
-    $html .= '<p><strong style="color:#54A8C7;">Tipo rifiuti:</strong> ' . htmlspecialchars($tipo_label) . '</p>';
-    $html .= '<p><strong style="color:#54A8C7;">Ubicazione:</strong> ' . htmlspecialchars($report['indirizzo'] ?: 'Lat ' . $report['lat'] . ', Lng ' . $report['lng']) . '</p>';
+    $html .= '<div style="background:#f9f9f9;padding:20px;margin:20px 0;border-left:4px solid #2f748e;">';
+    $html .= '<h2 style="color:#2f748e;font-size:16px;margin-top:0;">Informazioni Segnalazione</h2>';
+    $html .= '<p><strong style="color:#2f748e;">N. pratica:</strong> ' . htmlspecialchars($token) . '</p>';
+    $html .= '<p><strong style="color:#2f748e;">Data:</strong> ' . date('d/m/Y H:i:s', strtotime($report['created_at'])) . '</p>';
+    $html .= '<p><strong style="color:#2f748e;">Tipo rifiuti:</strong> ' . htmlspecialchars($tipo_label) . '</p>';
+    $html .= '<p><strong style="color:#2f748e;">Ubicazione:</strong> ' . htmlspecialchars($report['indirizzo'] ?: 'Lat ' . $report['lat'] . ', Lng ' . $report['lng']) . '</p>';
     if (!empty($report['note'])) {
-        $html .= '<p><strong style="color:#54A8C7;">Descrizione:</strong> ' . nl2br(htmlspecialchars($report['note'])) . '</p>';
+        $html .= '<p><strong style="color:#2f748e;">Descrizione:</strong> ' . nl2br(htmlspecialchars($report['note'])) . '</p>';
     }
     $photos = $report['photo_paths'] ? json_decode($report['photo_paths'], true) : [];
     if ($photos) {
-        $html .= '<p><strong style="color:#54A8C7;">Documentazione fotografica:</strong> ' . count($photos) . ' foto allegate</p>';
+        $html .= '<p><strong style="color:#2f748e;">Documentazione fotografica:</strong> ' . count($photos) . ' foto allegate</p>';
     }
     $html .= '</div>';
 
@@ -116,10 +130,10 @@ try {
     $html .= '<em>Il Comune è tenuto ad adottare le misure necessarie per la rimozione e lo smaltimento.</em></div>';
 
     $html .= '<div style="text-align:center;margin:20px 0;">';
-    $html .= '<a href="' . BASE_URL . '" style="display:inline-block;background:#54A8C7;color:#fff;padding:12px 30px;text-decoration:none;border-radius:5px;">Portale PlasticPull</a></div>';
+    $html .= '<a href="' . BASE_URL . '" style="display:inline-block;background:#2f748e;color:#fff;padding:12px 30px;text-decoration:none;border-radius:5px;">Portale PlasticPull</a></div>';
 
     $html .= '<div style="text-align:center;font-size:11px;color:#999;border-top:1px solid #ddd;padding-top:16px;margin-top:20px;">';
-    $html .= '<a href="' . BASE_URL . '" style="color:#54A8C7;">PlasticPull</a><br>';
+    $html .= '<a href="' . BASE_URL . '" style="color:#2f748e;">PlasticPull</a><br>';
     $html .= 'Comunicato automatico. &copy; ' . date('Y') . ' PlasticPull.</div>';
 
     $html .= '</div></body></html>';

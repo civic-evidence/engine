@@ -2,9 +2,10 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const [adminUser, adminPw] = fs.readFileSync(require('path').join(__dirname, '../../deploy/env/test-admin.txt'), 'utf8').trim().split('\n');
+const last = (k) => { try { return fs.readFileSync(require('path').join(__dirname, '../../deploy/test-results/last_' + k), 'utf8').split(' ')[0]; } catch (e) { return ''; } };
 const apps = {
-  linfa: { base: 'http://localhost:8080/', pages: ['', 'segnala', 'mappa', 'guida', 'cosa-scrivere', 'riferimenti', 'termini', 'comune', 'taglio-alberi', 'LINFA-2026-00002', 'admin/'] },
-  segnala: { base: 'http://localhost:8081/', pages: ['', 'segnala', 'mappa', 'guida', 'riferimenti', 'termini', 'PP-2026-00002', 'admin/'] },
+  linfa: { base: 'http://localhost:8080/', pages: ['', 'segnala', 'mappa', 'guida', 'cosa-scrivere', 'riferimenti', 'termini', 'comune', 'taglio-alberi', last('LINFA'), 'admin/'] },
+  segnala: { base: 'http://localhost:8081/', pages: ['', 'segnala', 'mappa', 'guida', 'riferimenti', 'termini', last('PP'), 'admin/'] },
 };
 (async () => {
   const browser = await chromium.launch();
@@ -44,4 +45,18 @@ const apps = {
   }
   await browser.close();
   fs.writeFileSync(require('path').join(__dirname, '../../deploy/test-results/e2e.json'), JSON.stringify(out, null, 1));
+  // Failures: page status, PHP errors, JavaScript errors (missing images excepted), axe violations, admin login
+  const failures = [];
+  for (const [name, v] of Object.entries(out)) {
+    if (!v.admin.loggedIn) failures.push(`${name}: admin login failed`);
+    for (const [pg, r] of Object.entries(v.pages)) {
+      if (r.status !== 200) failures.push(`${name} ${pg}: HTTP ${r.status}`);
+      if (r.phpErr) failures.push(`${name} ${pg}: PHP error in page`);
+      for (const e of r.errors) if (!/404 \(Not Found\)/.test(e)) failures.push(`${name} ${pg}: ${e}`);
+      for (const a of r.axe) failures.push(`${name} ${pg}: axe ${a}`);
+    }
+  }
+  failures.forEach(f => console.log('FAIL ' + f));
+  console.log(failures.length ? `${failures.length} failures` : 'pages, accessibility and admin: ok');
+  process.exitCode = failures.length ? 1 : 0;
 })();

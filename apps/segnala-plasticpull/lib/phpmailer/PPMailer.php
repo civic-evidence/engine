@@ -91,7 +91,7 @@ class PPMailer
 
     private function sendViaNative($to, $subject, $htmlBody, $attachmentPath = null, $attachmentName = null, $cc = null, $fromEmail = null, $fromName = null)
     {
-        $from = $fromEmail ?: (defined('SMTP_FROM') ? SMTP_FROM : 'noreply@plasticpull.it');
+        $from = $fromEmail ?: ((defined('SMTP_FROM') && SMTP_FROM !== '') ? SMTP_FROM : (defined('SMTP_USER') ? SMTP_USER : ''));
         $name = $fromName  ?: (defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'PlasticPull Segnalazioni');
 
         $boundary = md5(uniqid(time()));
