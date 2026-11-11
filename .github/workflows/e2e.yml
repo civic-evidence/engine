@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -23,15 +23,16 @@ jobs:
           (cd apps/linfa && composer install --no-dev --no-progress)
           (cd apps/segnala-plasticpull && composer install --no-dev --no-progress)
           pip install pillow
-          (cd tests/e2e && npm install --no-audit --no-fund && npx playwright install --with-deps chromium)
+          (cd tests/e2e && npm ci --no-audit --no-fund)
       - name: Test environment
         run: deploy/setup.sh && deploy/init.sh
       - name: HTTP smoke test
         run: sh tests/e2e/smoke.sh
+      # Browser tests run in the Playwright image (browsers and system libraries included)
       - name: Pages, accessibility (axe, WCAG 2.1 AA) and admin
-        run: cd tests/e2e && node run.js
+        run: docker run --rm --network host -v "$PWD:/w" -w /w/tests/e2e mcr.microsoft.com/playwright:v1.65.0-noble node run.js
       - name: Submission and visitor email through the browser
-        run: cd tests/e2e && node ui.js
+        run: docker run --rm --network host -v "$PWD:/w" -w /w/tests/e2e mcr.microsoft.com/playwright:v1.65.0-noble node ui.js
       - name: Logs on failure
         if: failure()
         run: docker compose -f deploy/compose.yml logs --tail=200

@@ -3,5 +3,5 @@
   "private": true,
   "description": "End-to-end and accessibility checks against the local test environment (deploy/)",
   "scripts": { "pages": "node run.js", "submit": "node ui.js" },
-  "devDependencies": { "axe-core": "4.10.2", "playwright": "^1.48.0" }
+  "devDependencies": { "axe-core": "4.10.2", "playwright": "1.65.0" }
 }
