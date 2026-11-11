@@ -12,7 +12,7 @@ Docker with Compose, PHP CLI and Composer on the host (for `composer install` an
 (cd apps/linfa && composer install --no-dev)
 (cd apps/segnala-plasticpull && composer install --no-dev)
 deploy/setup.sh                       # random credentials in deploy/env (git-ignored)
-docker compose -f deploy/compose.yml up -d --build
+deploy/init.sh                        # start, apply migrations, load test admin and test authority
 ```
 
 | Service | URL |
@@ -23,7 +23,7 @@ docker compose -f deploy/compose.yml up -d --build
 
 Admin login: credentials in `deploy/env/test-admin.txt`.
 
-The database is initialised from `apps/*/database` on first start. To reset: `docker compose -f deploy/compose.yml down -v`.
+The database schema is applied by `apps/*/database/migrate.php` (see `docs/database-migrations.md`). To reset: `docker compose -f deploy/compose.yml down -v`, then `deploy/init.sh`.
 
 ## Tests
 
@@ -32,7 +32,7 @@ tests/e2e/smoke.sh                    # HTTP checks, access rules, report submis
 cd tests/e2e && npm install && npm run pages && npm run submit   # browser, axe (WCAG 2.1 AA), admin login
 ```
 
-Results are written to `deploy/test-results/` (git-ignored). Test data is synthetic. The `enti_pec` table is empty: add test rows or run `admin/import_pec.php`.
+Results are written to `deploy/test-results/` (git-ignored). Test data is synthetic; `deploy/fixtures/enti_test.sql` adds one fictitious authority.
 
 ## Limits of the test environment
 

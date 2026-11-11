@@ -4,10 +4,9 @@
 -- ============================================================
 
 -- 1. Nuovi campi nella tabella reports
-ALTER TABLE reports
-ADD COLUMN email VARCHAR(255) NULL AFTER codice_fiscale,
-ADD COLUMN private_pdf_path VARCHAR(255) NULL AFTER public_pdf_path,
-ADD COLUMN email_sent TINYINT(1) NOT NULL DEFAULT 0 AFTER private_pdf_path;
+ALTER TABLE reports ADD COLUMN email VARCHAR(255) NULL AFTER codice_fiscale;
+ALTER TABLE reports ADD COLUMN private_pdf_path VARCHAR(255) NULL AFTER public_pdf_path;
+ALTER TABLE reports ADD COLUMN email_sent TINYINT(1) NOT NULL DEFAULT 0 AFTER private_pdf_path;
 
 -- 2. Default status = approved
 ALTER TABLE reports

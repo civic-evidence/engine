@@ -8,8 +8,6 @@ services:
       MARIADB_ROOT_PASSWORD: ${TEST_DB_ROOT_PASSWORD:-rootpass-local}
     volumes:
       - ./initdb:/docker-entrypoint-initdb.d:ro
-      - ../apps/linfa/database:/schemas/linfa:ro
-      - ../apps/segnala-plasticpull/database:/schemas/segnala:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 3s
