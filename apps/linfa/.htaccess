@@ -1,0 +1,102 @@
+# ============================================================
+# LINFA — .htaccess
+# ============================================================
+
+# --- Imposta index.php come pagina predefinita ---
+DirectoryIndex index.php
+
+# --- Protezione file sensibili ---
+<FilesMatch "^(config\.php|\.env|\.git|\.htaccess)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- Blocca accesso alla cartella database ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Blocca accesso alla cartella database e lib
+    RewriteRule ^database/ - [F,L]
+    RewriteRule ^lib/ - [F,L]
+
+    # 29/09/2026: ogni pagina rispondeva sia su /mappa sia su /mappa.php, con
+    # due URL per lo stesso contenuto. Questi 301 portano la versione .php
+    # sull'URL pulito, che e' quello dichiarato nel canonical e nella sitemap.
+    # URL assoluto: con il target relativo il frontend SSL di OVH aggiunge :443.
+    # Devono stare prima del passthrough sui file esistenti.
+    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+    RewriteRule ^index\.php$ https://linfa.piantando.it/ [R=301,L,NE]
+    RewriteCond %{THE_REQUEST} \s/+(segnala|mappa|guida|cosa-scrivere|riferimenti|termini|comune)\.php[\s?] [NC]
+    RewriteRule ^(segnala|mappa|guida|cosa-scrivere|riferimenti|termini|comune)\.php$ https://linfa.piantando.it/$1 [R=301,L,NE]
+    # La condizione su THE_REQUEST e' indispensabile: /taglio-alberi viene
+    # riscritto internamente su luoghi.php e senza la condizione il secondo
+    # passaggio di mod_rewrite lo rispedirebbe in redirect, in ciclo.
+    RewriteCond %{THE_REQUEST} \s/+luoghi\.php[\s?] [NC]
+    RewriteRule ^luoghi\.php$ https://linfa.piantando.it/taglio-alberi [R=301,L,NE]
+
+    # Se il file o la directory esiste, servilo direttamente
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # URL puliti per token segnalazione: /linfa/LINFA-2026-00001 (case-insensitive)
+    RewriteRule ^(LINFA-\d{4}-\d{5})$ segnalazione.php?token=$1 [NC,L,QSA]
+
+    # Sitemap dinamica
+    RewriteRule ^sitemap\.xml$ sitemap.xml.php [L]
+
+    # 29/09/2026: pagine per comune. /taglio-alberi elenca i comuni,
+    # /taglio-alberi-<slug> mostra le segnalazioni di un comune. URL a un solo
+    # segmento: navbar, footer e fogli di stile usano percorsi relativi.
+    RewriteRule ^taglio-alberi$ luoghi.php [L]
+    RewriteRule ^taglio-alberi-([a-z0-9\-]+)$ luogo.php?slug=$1 [L,QSA]
+
+    # URL puliti per le pagine (senza .php)
+    RewriteRule ^segnala$ segnala.php [L]
+    RewriteRule ^mappa$ mappa.php [L]
+    RewriteRule ^guida$ guida.php [L]
+    RewriteRule ^cosa-scrivere$ cosa-scrivere.php [L]
+    RewriteRule ^riferimenti$ riferimenti.php [L]
+    RewriteRule ^termini$ termini.php [L]
+    RewriteRule ^comune$ comune.php [L]
+</IfModule>
+
+# --- Blocca accesso diretto ai file .sql ---
+<FilesMatch "\.sql$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- Upload: permetti solo immagini e PDF ---
+# (Le cartelle uploads hanno i propri .htaccess)
+
+# --- Compressione GZIP ---
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json
+</IfModule>
+
+# --- Cache per file statici ---
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+</IfModule>
+
+# --- Charset UTF-8 ---
+AddDefaultCharset UTF-8
+
+# --- Impedisci listing directory ---
+Options -Indexes

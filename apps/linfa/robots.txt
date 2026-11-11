@@ -1,0 +1,11 @@
+# LINFA — robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /lib/
+Disallow: /uploads/pdf_private/
+Disallow: /database/
+
+Sitemap: https://linfa.piantando.it/sitemap.xml

@@ -4,3 +4,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  - package-ecosystem: composer
+    directory: /apps/linfa
+    schedule:
+      interval: weekly
+  - package-ecosystem: composer
+    directory: /apps/segnala-plasticpull
+    schedule:
+      interval: weekly

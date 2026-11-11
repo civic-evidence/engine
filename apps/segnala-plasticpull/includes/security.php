@@ -1,0 +1,171 @@
+<?php
+/**
+ * ============================================================
+ * PlasticPull — Security helpers
+ * - CSRF token generation/validation
+ * - Rate limiting (file-based, no Redis needed)
+ * - Security headers
+ * ============================================================
+ */
+
+// Session hardening
+if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'domain'   => '',
+        'secure'   => true,
+        'httponly'  => true,
+        'samesite' => 'Strict',
+    ]);
+    session_start();
+}
+
+// ───────────────────────────────────────────────────────────────
+// Security Headers
+// ───────────────────────────────────────────────────────────────
+function pp_security_headers()
+{
+    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Content-Type-Options: nosniff');
+    header('X-XSS-Protection: 1; mode=block');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: geolocation=(self), camera=(self)');
+    header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    $csp  = "default-src 'self'; ";
+    $csp .= "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net unpkg.com www.google.com www.gstatic.com; ";
+    $csp .= "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net unpkg.com; ";
+    $csp .= "img-src 'self' data: blob: https:; ";
+    $csp .= "font-src 'self' cdn.jsdelivr.net; ";
+    $csp .= "connect-src 'self' nominatim.openstreetmap.org www.google.com www.gstatic.com *.basemaps.cartocdn.com *.tile.openstreetmap.org unpkg.com cdnjs.cloudflare.com; ";
+    $csp .= "frame-src www.google.com; ";
+    $csp .= "frame-ancestors 'self'";
+    header("Content-Security-Policy: $csp");
+}
+
+// ───────────────────────────────────────────────────────────────
+// CSRF Token
+// ───────────────────────────────────────────────────────────────
+function pp_csrf_token()
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function pp_csrf_field()
+{
+    return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars(pp_csrf_token()) . '">';
+}
+
+function pp_csrf_verify()
+{
+    $token = $_POST['csrf_token'] ?? '';
+    if (!$token || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+        return false;
+    }
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    return true;
+}
+
+// ───────────────────────────────────────────────────────────────
+// Admin CSRF Token
+// ───────────────────────────────────────────────────────────────
+function pp_csrf_token_admin()
+{
+    if (empty($_SESSION['csrf_admin_token'])) {
+        $_SESSION['csrf_admin_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_admin_token'];
+}
+
+function pp_csrf_field_admin()
+{
+    return '<input type="hidden" name="csrf_admin_token" value="' . htmlspecialchars(pp_csrf_token_admin()) . '">';
+}
+
+function pp_csrf_verify_admin()
+{
+    $token = $_POST['csrf_admin_token'] ?? '';
+    if (!$token || !hash_equals($_SESSION['csrf_admin_token'] ?? '', $token)) {
+        return false;
+    }
+    $_SESSION['csrf_admin_token'] = bin2hex(random_bytes(32));
+    return true;
+}
+
+// ───────────────────────────────────────────────────────────────
+// Session Management
+// ───────────────────────────────────────────────────────────────
+function pp_session_login()
+{
+    session_regenerate_id(true);
+}
+
+// ───────────────────────────────────────────────────────────────
+// Rate Limiting (file-based, per IP)
+// ───────────────────────────────────────────────────────────────
+function pp_rate_limit($action = 'default', $maxAttempts = 10, $windowSeconds = 300)
+{
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+    $dir = sys_get_temp_dir() . '/pp_ratelimit';
+    if (!is_dir($dir)) @mkdir($dir, 0755, true);
+
+    $file = $dir . '/' . md5($action . '_' . $ip) . '.json';
+
+    $data = ['attempts' => [], 'blocked_until' => 0];
+    if (file_exists($file)) {
+        $data = json_decode(file_get_contents($file), true) ?: $data;
+    }
+
+    $now = time();
+
+    if ($data['blocked_until'] > $now) {
+        return false;
+    }
+
+    $data['attempts'] = array_filter($data['attempts'], function ($t) use ($now, $windowSeconds) {
+        return ($now - $t) < $windowSeconds;
+    });
+
+    if (count($data['attempts']) >= $maxAttempts) {
+        $data['blocked_until'] = $now + $windowSeconds;
+        file_put_contents($file, json_encode($data));
+        return false;
+    }
+
+    $data['attempts'][] = $now;
+    file_put_contents($file, json_encode($data));
+    return true;
+}
+
+// ───────────────────────────────────────────────────────────────
+// Settings helper
+// ───────────────────────────────────────────────────────────────
+function pp_get_setting($pdo, $key, $default = null)
+{
+    static $cache = [];
+    if (isset($cache[$key])) return $cache[$key];
+    try {
+        $stmt = $pdo->prepare("SELECT setting_value FROM pp_settings WHERE setting_key = ? LIMIT 1");
+        $stmt->execute([$key]);
+        $val = $stmt->fetchColumn();
+        $cache[$key] = ($val !== false) ? $val : $default;
+    } catch (Exception $e) {
+        $cache[$key] = $default;
+    }
+    return $cache[$key];
+}
+
+function pp_set_setting($pdo, $key, $value)
+{
+    try {
+        $stmt = $pdo->prepare("INSERT INTO pp_settings (setting_key, setting_value) VALUES (?, ?)
+                               ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");
+        $stmt->execute([$key, $value]);
+        return true;
+    } catch (Exception $e) {
+        return false;
+    }
+}

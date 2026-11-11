@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /uploads/pdf_private/
+Disallow: /lib/
+Disallow: /includes/
+
+Sitemap: https://segnala.plasticpull.it/sitemap.xml

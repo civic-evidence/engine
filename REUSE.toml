@@ -4,3 +4,9 @@ version = 1
 path = [".github/**", ".editorconfig", ".gitignore", "**/*.md", ".env.example", "CITATION.cff", "REUSE.toml", "publiccode.yml", "mkdocs.yml", "docs/**"]
 SPDX-FileCopyrightText = "2026 Piantando S.r.l. Societa Benefit and contributors"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["apps/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Piantando S.r.l. Societa Benefit and contributors"
+SPDX-License-Identifier = "EUPL-1.2"
