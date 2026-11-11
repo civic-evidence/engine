@@ -1,0 +1,8 @@
+site_name: civic-evidence
+repo_url: https://github.com/civic-evidence/engine
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Self-hosting: self-hosting.md
+  - Privacy: privacy.md
+  - Decisions: adr/

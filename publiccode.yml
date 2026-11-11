@@ -1,0 +1,57 @@
+publiccodeYmlVersion: "0.4"
+name: civic-evidence
+url: "https://github.com/civic-evidence/engine"
+landingURL: "https://linfa.piantando.it"
+platforms:
+  - web
+categories:
+  - digital-citizenship
+  - data-collection
+  - geographic-information-systems
+developmentStatus: development
+softwareType: "standalone/web"
+description:
+  it:
+    shortDescription: "Segnalazioni civiche di danni ambientali con dossier di prova verificabile e invio all'ente competente."
+    longDescription: >
+      civic-evidence è il motore aperto di LINFA e Segnala PlasticPull. Il cittadino fotografa
+      un danno ambientale (taglio o capitozzatura di alberi, abbandono di rifiuti); il sistema
+      registra posizione e data, genera un dossier PDF con codice univoco, impronte crittografiche
+      e marca temporale, individua le PEC del Comune e degli altri enti competenti e consente
+      l'invio con valore di raccomandata. Una mappa pubblica anonima e un feed di dati aperti
+      rendono visibili i casi senza esporre dati personali.
+    features:
+      - Segnalazione da smartphone con posizione GPS e foto
+      - Dossier di prova verificabile anche offline
+      - Individuazione automatica degli enti competenti
+      - Invio tramite PEC, email o API Open311
+      - Mappa pubblica anonima e dati aperti
+  en:
+    shortDescription: "Citizen reports of environmental damage with verifiable evidence dossiers delivered to the competent authority."
+    longDescription: >
+      civic-evidence is the open engine behind LINFA and Segnala PlasticPull. A citizen photographs
+      environmental damage (felling or topping of trees, illegal waste dumping); the system records
+      position and time, builds a PDF dossier with a unique code, cryptographic hashes and a trusted
+      timestamp, resolves the competent authorities and delivers the report by certified email,
+      email or Open311. An anonymised public map and open data feed make cases visible without
+      exposing personal data.
+    features:
+      - Smartphone reporting with GPS position and photos
+      - Evidence dossier verifiable offline
+      - Automatic resolution of competent authorities
+      - Delivery by certified email, email or Open311 API
+      - Anonymised public map and open data
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: "Piantando S.r.l. Societa Benefit"
+  repoOwner: "Piantando S.r.l. Societa Benefit"
+maintenance:
+  type: internal
+  contacts:
+    - name: Andrea Evangelista
+      email: progetti@piantando.it
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - it
+    - en

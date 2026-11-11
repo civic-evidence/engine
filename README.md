@@ -1,0 +1,56 @@
+# civic-evidence engine
+
+Open, self-hostable toolkit that turns a citizen's photo of environmental damage into a **verifiable evidence dossier** and delivers it to the **competent authority**.
+
+It is the shared engine behind two civic services operated by Piantando Societa Benefit in Italy:
+
+| Instance | Incident profile | URL |
+|---|---|---|
+| LINFA | Felling and topping of urban trees | https://linfa.piantando.it |
+| Segnala PlasticPull | Illegal waste dumping | https://segnala.plasticpull.it |
+
+> Status: **pre-release**. The code of the existing services is being consolidated into this repository. See [ROADMAP.md](ROADMAP.md).
+
+## How it works
+
+1. A citizen takes up to three photos; the device records position and time.
+2. The report is validated against an open [incident report specification](https://github.com/civic-evidence/incident-report-spec).
+3. Photos and metadata are hashed and timestamped into a tamper-evident **evidence package**, which can be verified offline.
+4. The competent authorities for that location are resolved from an open [authorities directory](https://github.com/civic-evidence/authorities-directory).
+5. The dossier is delivered through an adapter (certified email PEC in Italy, signed email, Open311).
+6. An anonymised record is published on a public map and in an open data feed. Personal data never leaves the private dossier.
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `apps/web` | Reporting web application |
+| `packages/core` | Data model, reporting flow, dossier generation |
+| `packages/profiles` | Incident profiles (`urban-trees`, `waste-dumping`) |
+| `packages/evidence` | Evidence package (hashing, RFC 3161 timestamps, C2PA) |
+| `packages/verifier-cli` | Offline dossier verifier |
+| `packages/adapters` | Delivery adapters (`pec`, `email`, `open311`) |
+| `packages/i18n` | Translations and per-jurisdiction legal reference templates |
+| `instances` | Configuration and branding of the operated instances |
+| `deploy` | Container image and self-hosting setup |
+| `docs` | Architecture, self-hosting guide, Architecture Decision Records |
+
+## Self-hosting
+
+A container image and a `compose.yml` will be provided in `deploy/`. Copy `.env.example` to `.env` and set your values. Never commit `.env`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: [SECURITY.md](SECURITY.md).
+
+## License
+
+Code: [EUPL-1.2](LICENSE). Documentation and configuration: CC0-1.0, see `REUSE.toml`. The project is [REUSE](https://reuse.software/) compliant.
+
+Instance names and logos are not covered by the code license, see [TRADEMARKS.md](TRADEMARKS.md).
+
+---
+
+## In italiano
+
+**civic-evidence** è il motore aperto e installabile in proprio di LINFA (segnalazione di tagli e capitozzature di alberi) e Segnala PlasticPull (segnalazione di abbandono di rifiuti). Trasforma la foto di un cittadino in un dossier di prova verificabile e lo invia, via PEC o altri canali, all'autorità competente. I dati personali restano nel dossier privato; la mappa pubblica e i dati aperti sono anonimi. Licenza EUPL-1.2.
