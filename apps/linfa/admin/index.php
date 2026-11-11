@@ -82,7 +82,7 @@ if (empty($_SESSION['admin_logged'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINFA — Admin Login</title>
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/theme.css">
     <link rel="stylesheet" href="../style.css">
@@ -385,7 +385,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINFA — Pannello Admin</title>
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/theme.css">
     <link rel="stylesheet" href="../style.css">

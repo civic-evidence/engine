@@ -495,9 +495,9 @@
     border-radius: 3px;
 }
 .map-sidebar__tipo--plastica { background: #e0f2fe; color: #0270a9; }
-.map-sidebar__tipo--ingombranti { background: #fff7ed; color: #ea580c; }
+.map-sidebar__tipo--ingombranti { background: #fff7ed; color: #c3490a; }
 .map-sidebar__tipo--edili { background: #fef9c3; color: #a16207; }
-.map-sidebar__tipo--organici { background: #E8F5F8; color: #11813b; }
+.map-sidebar__tipo--organici { background: #E8F5F8; color: #107c39; }
 .map-sidebar__tipo--pericolosi { background: #fef2f2; color: #d52222; }
 .map-sidebar__tipo--misti { background: #f3e8ff; color: #7c3aed; }
 .map-sidebar__tipo--altro { background: #f0f9ff; color: #0270a9; }
@@ -1567,7 +1567,7 @@
 }
 .guida-illustration__label--good {
     background: #E8F5F8;
-    color: #11813b;
+    color: #107c39;
 }
 .guida-illustration__label--bad {
     background: #fef2f2;

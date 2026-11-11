@@ -592,7 +592,7 @@
     border-radius: 0.3rem;
 }
 .map-card__tipo--taglio { background: #fef2f2; color: #d52222; }
-.map-card__tipo--capitozzatura { background: #fff7ed; color: #ea580c; }
+.map-card__tipo--capitozzatura { background: #fff7ed; color: #c3490a; }
 .map-card__tipo--altro { background: #f0f9ff; color: #0270a9; }
 .map-card__date {
     font-size: 0.75rem;

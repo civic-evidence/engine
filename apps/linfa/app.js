@@ -128,7 +128,7 @@
 
     // GPS → indirizzo (reverse geocoding)
     function reverseGeocode(lat, lng) {
-        var url = 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' +
+        var url = window.APP_CONFIG.geocoderUrl + '/reverse?format=json&lat=' +
                   encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lng) +
                   '&zoom=10&addressdetails=1&accept-language=it';
 
@@ -184,10 +184,10 @@
         // o non trova nulla, si prova con Photon, che e' anch'esso su dati
         // OpenStreetMap. L'intestazione User-Agent e' stata tolta: nel browser
         // e' vietata e veniva comunque ignorata.
-        var urlNominatim = 'https://nominatim.openstreetmap.org/search?format=json&q=' +
+        var urlNominatim = window.APP_CONFIG.geocoderUrl + '/search?format=json&q=' +
                   encodeURIComponent(indirizzo) +
                   '&countrycodes=it&limit=1&addressdetails=1&accept-language=it';
-        var urlPhoton = 'https://photon.komoot.io/api/?q=' +
+        var urlPhoton = window.APP_CONFIG.geocoderFallback + '/api/?q=' +
                   encodeURIComponent(indirizzo) + '&limit=1&lang=default';
 
         var controller = new AbortController();
@@ -596,14 +596,14 @@
             return;
         }
 
-        // Verifica reCAPTCHA (se presente nella pagina)
-        var recaptchaWidget = document.querySelector('.g-recaptcha');
-        if (recaptchaWidget && typeof grecaptcha !== 'undefined') {
-            var recaptchaResponse = grecaptcha.getResponse();
-            if (!recaptchaResponse) {
+        // Verifica anti-spam ALTCHA (se presente nella pagina)
+        var altchaWidget = document.querySelector('altcha-widget');
+        var altchaField = document.querySelector('input[name="altcha"]');
+        if (altchaWidget) {
+            if (!altchaField || !altchaField.value) {
                 var errRc = document.getElementById('errRecaptcha');
                 if (errRc) errRc.style.setProperty('display', 'block', 'important');
-                mostraAlertMsg('Completa la verifica reCAPTCHA prima di inviare.', 'danger');
+                mostraAlertMsg('Completa la verifica anti-spam prima di inviare.', 'danger');
                 return;
             }
         }
@@ -627,12 +627,9 @@
             }
         }
 
-        // reCAPTCHA token
-        if (typeof grecaptcha !== 'undefined') {
-            var rcResponse = grecaptcha.getResponse();
-            if (rcResponse) {
-                formData.append('g-recaptcha-response', rcResponse);
-            }
+        // Token anti-spam ALTCHA
+        if (altchaField && altchaField.value) {
+            formData.append('altcha', altchaField.value);
         }
 
         selectedFiles.forEach(function (file) {

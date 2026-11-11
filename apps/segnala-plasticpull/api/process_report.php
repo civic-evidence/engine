@@ -115,42 +115,14 @@ class PlasticPullPDF extends FPDF
 }
 
 // ─────────────────────────────────────────────────────────────
-// 0. Verifica reCAPTCHA (se configurato)
+// 0. Verifica anti-spam ALTCHA (se configurata)
 // ─────────────────────────────────────────────────────────────
-if (defined('RECAPTCHA_SECRET_KEY') && RECAPTCHA_SECRET_KEY !== '') {
-    $recaptchaResponse = $_POST['g-recaptcha-response'] ?? '';
-    if (empty($recaptchaResponse)) {
-        http_response_code(400);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => 'Completa la verifica reCAPTCHA.']);
-        exit;
-    }
-
-    $verifyUrl = 'https://www.google.com/recaptcha/api/siteverify';
-    $verifyData = http_build_query([
-        'secret'   => RECAPTCHA_SECRET_KEY,
-        'response' => $recaptchaResponse,
-        'remoteip' => $_SERVER['REMOTE_ADDR'] ?? ''
-    ]);
-
-    $ctx = stream_context_create([
-        'http' => [
-            'method'  => 'POST',
-            'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
-            'content' => $verifyData,
-            'timeout' => 10
-        ]
-    ]);
-
-    $verifyResult = @file_get_contents($verifyUrl, false, $ctx);
-    $recaptchaData = $verifyResult ? json_decode($verifyResult, true) : null;
-
-    if (!$recaptchaData || empty($recaptchaData['success'])) {
-        http_response_code(400);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => 'Verifica reCAPTCHA fallita. Riprova.']);
-        exit;
-    }
+require_once __DIR__ . '/../includes/captcha.php';
+if (!captcha_verify($_POST['altcha'] ?? null)) {
+    http_response_code(400);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => 'Verifica anti-spam non riuscita. Riprova.']);
+    exit;
 }
 
 // ─────────────────────────────────────────────────────────────

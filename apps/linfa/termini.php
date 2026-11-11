@@ -20,7 +20,7 @@ $currentPage = 'termini';
         'url'         => BASE_URL . 'termini',
     ]); ?>
     <meta name="description" content="Termini e condizioni d'uso della piattaforma LINFA per la segnalazione di danni al verde urbano.">
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">

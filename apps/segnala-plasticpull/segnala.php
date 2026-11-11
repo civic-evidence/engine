@@ -8,13 +8,10 @@ require_once __DIR__ . '/config.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PlasticPull</title>
     <meta name="description" content="Segnala rifiuti abbandonati sul territorio. Compila il modulo e genera un dossier PDF con token univoco, pronto per l'invio al Comune via PEC.">
-    <link rel="shortcut icon" href="https://plasticpull.it/assets/img/favicon.png" type="image/png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
-    <?php if (defined('RECAPTCHA_SITE_KEY') && RECAPTCHA_SITE_KEY !== ''): ?>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <?php endif; ?>
 </head>
 <body>
 
@@ -233,12 +230,12 @@ require_once __DIR__ . '/config.php';
                                 La segnalazione comparir&agrave; immediatamente sulla mappa pubblica.
                             </div>
 
-                            <?php if (defined('RECAPTCHA_SITE_KEY') && RECAPTCHA_SITE_KEY !== ''): ?>
-                            <div class="mb-4 d-flex justify-content-center">
-                                <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars(RECAPTCHA_SITE_KEY) ?>"></div>
+                            <?php require_once __DIR__ . '/includes/captcha.php'; if (captcha_enabled()): ?>
+                            <div class=\"mb-4 d-flex justify-content-center\">
+                                <?= captcha_widget() ?>
                             </div>
                             <div class="invalid-feedback d-block text-center" id="errRecaptcha" style="display: none !important;">
-                                Completa la verifica reCAPTCHA prima di inviare.
+                                Completa la verifica anti-spam prima di inviare.
                             </div>
                             <?php endif; ?>
 
@@ -305,6 +302,7 @@ require_once __DIR__ . '/config.php';
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
+    <?php require __DIR__ . '/includes/client-config.php'; ?>
     <script src="app.js"></script>
 </body>
 </html>

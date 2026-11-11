@@ -9,7 +9,7 @@
     <meta name="language" content="it">
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="https://plasticpull.it/assets/img/favicon.png" type="image/png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
     <!-- Fonts -->
 

@@ -52,12 +52,11 @@ $totale = (int) $stats['totale'];
         ],
     ]); ?>
     
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 </head>
 <body>
 
@@ -164,8 +163,8 @@ $totale = (int) $stats['totale'];
         <?php include __DIR__ . '/includes/footer.php'; ?>
     </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <?php require __DIR__ . '/includes/client-config.php'; ?>
+    <script src="assets/leaflet/leaflet.js"></script>
     <script src="map.js"></script>
     
     <script>

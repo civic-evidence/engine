@@ -14,13 +14,22 @@ for port in 8080 8081; do
   for p in config.php .env database/schema.sql lib/ includes/env.php vendor/autoload.php composer.json uploads/pdf_private/x.pdf; do check 403 "http://localhost:$port/$p"; done
 done
 submit() {
+  alt=$(python3 ../tests/e2e/altcha_solve.py "http://localhost:$1/")
   curl -s -X POST "http://localhost:$1/api/process_report.php" -F nome=Test -F cognome=Prova \
     -F codice_fiscale=RSSMRA80A01H501U -F email=cittadino@example.test -F accetta_email=1 \
-    -F lat=45.4642 -F lng=9.19 -F "indirizzo=Piazza del Duomo, Milano" -F "$2" -F "note=Smoke test" \
+    -F lat=45.4642 -F lng=9.19 -F "indirizzo=Piazza del Duomo, Milano" -F "$2" -F "note=Smoke test" -F "altcha=$alt" \
     -F "photos[]=@test-results/test.jpg;type=image/jpeg" | python3 -c "import sys,json; d=json.load(sys.stdin); (print('ok   submit', d['token'], 'email_sent', d['email_sent']), open('test-results/last_'+d['token'].split('-')[0], 'w').write(d['token']+' '+d['manage_key'])) if d.get('success') else (print('FAIL submit', d), sys.exit(1))" || fail=1
 }
 submit 8080 tipo_danno=taglio
 submit 8081 tipo_rifiuto=plastica
+# Anti-spam: submission without a solved challenge is refused when ALTCHA is enabled
+for port in 8080 8081; do
+  if curl -s -o /dev/null -w '%{http_code}' "http://localhost:$port/api/altcha_challenge.php" | grep -q 200; then
+    r=$(curl -s -X POST "http://localhost:$port/api/process_report.php" -F nome=Test -F cognome=Prova -F codice_fiscale=RSSMRA80A01H501U)
+    echo "$r" | grep -q 'anti-spam' && echo "ok   $port submission without captcha refused" || { echo "FAIL $port submission without captcha: $r"; fail=1; }
+  fi
+done
+
 # Dossier email to an authority: key required, recipient must be in enti_pec
 for spec in "8080 LINFA" "8081 PP"; do
   set -- $spec

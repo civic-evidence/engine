@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")"
 mkdir -p env
 rnd() { python3 -c "import secrets;print(secrets.token_urlsafe(12))"; }
-DBPW=$(rnd); ADMINPW=$(rnd)
+DBPW=$(rnd); ADMINPW=$(rnd); ALTCHAKEY=$(python3 -c "import secrets;print(secrets.token_hex(32))")
 cat > initdb/00-databases.sql <<SQL
 CREATE DATABASE IF NOT EXISTS linfa CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE DATABASE IF NOT EXISTS segnala CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -35,6 +35,7 @@ SMTP_SECURE=none
 SMTP_USER=test
 SMTP_PASS=test
 SMTP_FROM=noreply@example.test
+ALTCHA_HMAC_KEY=$ALTCHAKEY
 ENV
 done
 printf 'admin@example.test\n%s\n' "$ADMINPW" > env/test-admin.txt

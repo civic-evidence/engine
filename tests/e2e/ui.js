@@ -16,8 +16,29 @@ const { chromium } = require('playwright');
     await p.click('#step2 button:has-text("Avanti")'); await p.waitForTimeout(800);
     errs.push('step3 visible=' + await p.isVisible('#step3'));
     const fi = await p.$('input[type=file]'); if (fi) await fi.setInputFiles(require('path').join(__dirname, '../../deploy/test-results/test.jpg')); else errs.push('no file input');
+    if (await p.$('altcha-widget')) {
+      await p.click('altcha-widget input[type=checkbox]');
+      await p.waitForFunction(() => { const f = document.querySelector('input[name=altcha]'); return f && f.value; }, null, { timeout: 30000 });
+    }
     await p.click('#btnSubmit'); await p.waitForTimeout(5000);
     await p.screenshot({ path: require('path').join(__dirname, '../../deploy/test-results/ui_') + base.slice(-5, -1) + '.png' });
+    const token = (await p.innerText('body')).match(/(LINFA|PP)-2026-\d{5}/)?.[0];
+    // visitor form on the public report page
+    const v = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    const external = new Set(); v.on('request', r => { const h = new URL(r.url()).hostname; if (h !== 'localhost') external.add(h); });
+    v.on('dialog', d => d.accept());
+    let vis = null; v.on('response', async r => { if (r.url().includes('send_email_visitor')) vis = r.status() + ' ' + (await r.text()).slice(0, 140); });
+    await v.goto(base + token); await v.waitForTimeout(1500);
+    if (await v.$('#vis_nome')) {
+      await v.fill('#vis_nome', 'Visitatore'); await v.fill('#vis_cognome', 'Prova'); await v.fill('#vis_cf', 'VRDLGU80A01F205X');
+      if (await v.$('#vis_email')) await v.fill('#vis_email', 'visitatore@example.test');
+      if (await v.$('altcha-widget')) {
+        await v.click('altcha-widget input[type=checkbox]');
+        await v.waitForFunction(() => { const f = document.querySelector('input[name=altcha]'); return f && f.value; }, null, { timeout: 30000 });
+      }
+      await v.click('#visitorEmailBtn'); await v.waitForTimeout(3000);
+    } else vis = 'form not shown';
+    console.log(base, '| visitor:', vis, '| external hosts:', [...external]);
     console.log(base, '| api:', api, '| errs:', errs, '| url:', p.url(), '| text:', (await p.innerText('body')).replace(/\s+/g, ' ').match(/(LINFA|PP)-2026-\d{5}[^.]{0,80}/)?.[0]);
   }
   await b.close();

@@ -8,7 +8,7 @@
  *   nome              — nome del visitatore
  *   cognome           — cognome del visitatore
  *   codice_fiscale    — CF del visitatore
- *   g-recaptcha-response — reCAPTCHA token
+ *   altcha                — ALTCHA anti-spam payload
  * ============================================================
  */
 
@@ -42,7 +42,6 @@ $nome      = trim($input['nome'] ?? '');
 $cognome   = trim($input['cognome'] ?? '');
 $email     = trim($input['email'] ?? '');
 $cf        = strtoupper(trim($input['codice_fiscale'] ?? ''));
-$captcha   = $input['g-recaptcha-response'] ?? '';
 
 // Validazione
 $errori = [];
@@ -51,7 +50,6 @@ if (mb_strlen($nome) < 2)    $errori[] = 'Nome troppo corto.';
 if (mb_strlen($cognome) < 2) $errori[] = 'Cognome troppo corto.';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errori[] = 'Email non valida.';
 if (!preg_match('/^[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]$/i', $cf)) $errori[] = 'Codice fiscale non valido.';
-if (!$captcha) $errori[] = 'Completa il captcha.';
 
 if (!empty($errori)) {
     http_response_code(400);
@@ -59,26 +57,11 @@ if (!empty($errori)) {
     exit;
 }
 
-// Verifica reCAPTCHA
-$recaptchaUrl = 'https://www.google.com/recaptcha/api/siteverify';
-$recaptchaData = [
-    'secret'   => RECAPTCHA_SECRET_KEY,
-    'response' => $captcha,
-    'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
-];
-$recaptchaCtx = stream_context_create([
-    'http' => [
-        'method'  => 'POST',
-        'header'  => 'Content-Type: application/x-www-form-urlencoded',
-        'content' => http_build_query($recaptchaData),
-        'timeout' => 10,
-    ]
-]);
-$recaptchaResult = @file_get_contents($recaptchaUrl, false, $recaptchaCtx);
-$recaptchaJson = $recaptchaResult ? json_decode($recaptchaResult, true) : [];
-if (empty($recaptchaJson['success'])) {
+// Verifica anti-spam ALTCHA
+require_once __DIR__ . '/../includes/captcha.php';
+if (!captcha_verify($input['altcha'] ?? null)) {
     http_response_code(400);
-    echo json_encode(['error' => 'Verifica captcha fallita. Riprova.']);
+    echo json_encode(['error' => 'Verifica anti-spam non riuscita. Riprova.']);
     exit;
 }
 
@@ -125,7 +108,7 @@ try {
 $comuneNome = '';
 $pecComune = null;
 try {
-    $nominatimUrl = 'https://nominatim.openstreetmap.org/reverse?format=json'
+    $nominatimUrl = GEOCODER_URL . '/reverse?format=json'
         . '&lat=' . urlencode($report['lat'])
         . '&lon=' . urlencode($report['lng'])
         . '&zoom=10&addressdetails=1&accept-language=it';

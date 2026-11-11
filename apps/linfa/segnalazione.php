@@ -55,7 +55,7 @@ $comuneNome = '';
 if ($report && $report['lat'] && $report['lng']) {
     try {
         // Reverse geocoding con Nominatim per ottenere il nome esatto del comune
-        $nominatimUrl = 'https://nominatim.openstreetmap.org/reverse?format=json'
+        $nominatimUrl = GEOCODER_URL . '/reverse?format=json'
             . '&lat=' . urlencode($report['lat'])
             . '&lon=' . urlencode($report['lng'])
             . '&zoom=10&addressdetails=1&accept-language=it';
@@ -197,13 +197,12 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     </script>
     <?php endif; ?>
     
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
     <?php if ($report): ?>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="assets/leaflet/leaflet.css">
     <?php endif; ?>
 </head>
 <body>
@@ -386,7 +385,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                                    maxlength="16" placeholder="RSSMRA85M01H501Z" style="text-transform:uppercase;">
                         </div>
                         <div class="mb-3">
-                            <div class="g-recaptcha" data-sitekey="<?= RECAPTCHA_SITE_KEY ?>"></div>
+                            <?php require_once __DIR__ . '/includes/captcha.php'; echo captcha_widget(); ?>
                         </div>
                         <div id="visitorEmailFeedback" style="display:none; font-size:0.82rem; margin-bottom:0.75rem;"></div>
                         <button type="submit" id="visitorEmailBtn" class="btn btn-sm fw-bold"
@@ -448,9 +447,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
 <?php if ($report): ?>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <?php require __DIR__ . '/includes/client-config.php'; ?>
+    <script src="assets/leaflet/leaflet.js"></script>
     <script>
     (function () {
         var lat = <?= (float) $report['lat'] ?>;
@@ -466,8 +464,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
         }).setView([lat, lng], 16);
         // 29/09/2026: le mappe CARTO ora richiedono una chiave e le tessere
         // arrivano con la scritta "API KEY REQUIRED". Si usano le tessere OSM.
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        L.tileLayer(window.APP_CONFIG.tileUrl, {
+            attribution: window.APP_CONFIG.tileAttribution,
             maxZoom: 19
         }).addTo(map);
         L.marker([lat, lng]).addTo(map)
@@ -499,7 +497,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
         var email = document.getElementById('vis_email').value.trim();
         var cf = document.getElementById('vis_cf').value.trim().toUpperCase();
         var captchaResponse = '';
-        try { captchaResponse = grecaptcha.getResponse(); } catch(ex) {}
+        var altchaField = document.querySelector('input[name="altcha"]');
+        captchaResponse = altchaField ? altchaField.value : '';
 
         if (!nome || !cognome || !email || !cf) {
             fb.style.display = 'block';
@@ -507,7 +506,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             fb.textContent = 'Compila tutti i campi.';
             return false;
         }
-        if (!captchaResponse) {
+        if (document.querySelector('altcha-widget') && !captchaResponse) {
             fb.style.display = 'block';
             fb.style.color = '#dc3545';
             fb.textContent = 'Completa il captcha prima di inviare.';
@@ -528,7 +527,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
         data.append('cognome', cognome);
         data.append('email', email);
         data.append('codice_fiscale', cf);
-        data.append('g-recaptcha-response', captchaResponse);
+        data.append('altcha', captchaResponse);
 
         fetch('api/send_email_visitor.php', {
             method: 'POST',
@@ -549,7 +548,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                 fb.textContent = json.error || 'Errore nell\'invio.';
                 btn.disabled = false;
                 btn.textContent = 'Riprova invio';
-                try { grecaptcha.reset(); } catch(ex) {}
+                try { document.querySelector('altcha-widget').reset(); } catch(ex) {}
             }
         })
         .catch(function(err) {
@@ -558,7 +557,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             fb.textContent = 'Errore di rete. Riprova.';
             btn.disabled = false;
             btn.textContent = 'Riprova invio';
-            try { grecaptcha.reset(); } catch(ex) {}
+            try { document.querySelector('altcha-widget').reset(); } catch(ex) {}
         });
 
         return false;

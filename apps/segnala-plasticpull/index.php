@@ -9,7 +9,7 @@ require_once __DIR__ . '/config.php';
     <title>PlasticPull</title>
     <meta name="description" content="PlasticPull: piattaforma civica gratuita per segnalare abbandoni di rifiuti con valore legale. Genera dossier PDF e invia alle autorità competenti.">
     <meta name="keywords" content="segnalazione rifiuti abbandonati, discarica abusiva, abbandono rifiuti, bonifica, segnalazione ambientale, PEC comune rifiuti">
-    <link rel="shortcut icon" href="https://plasticpull.it/assets/img/favicon.png" type="image/png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">

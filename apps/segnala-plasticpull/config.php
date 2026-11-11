@@ -43,10 +43,18 @@ define('UPLOAD_PDF_DIR',          __DIR__ . '/uploads/pdf_public/');
 define('UPLOAD_PDF_PRIVATE_DIR',  __DIR__ . '/uploads/pdf_private/');
 
 // ═══════════════════════════════════════════════════════════════
-// GOOGLE reCAPTCHA v2 — Usa le stesse chiavi di LINFA o creane di nuove
+// ANTI-SPAM (ALTCHA, self-hosted). Empty key disables the check.
+// Generate with: php -r "echo bin2hex(random_bytes(32));"
 // ═══════════════════════════════════════════════════════════════
-define('RECAPTCHA_SITE_KEY', env('RECAPTCHA_SITE_KEY', ''));
-define('RECAPTCHA_SECRET_KEY', env('RECAPTCHA_SECRET_KEY', ''));
+define('ALTCHA_HMAC_KEY', env('ALTCHA_HMAC_KEY', ''));
+
+// ═══════════════════════════════════════════════════════════════
+// MAP AND GEOCODING SERVICES (respect the usage policy of each service)
+// ═══════════════════════════════════════════════════════════════
+define('MAP_TILE_URL', env('MAP_TILE_URL', 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'));
+define('MAP_TILE_ATTRIBUTION', env('MAP_TILE_ATTRIBUTION', '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'));
+define('GEOCODER_URL', rtrim(env('GEOCODER_URL', 'https://nominatim.openstreetmap.org'), '/'));
+define('GEOCODER_FALLBACK_URL', rtrim(env('GEOCODER_FALLBACK_URL', 'https://photon.komoot.io'), '/'));
 
 // ═══════════════════════════════════════════════════════════════
 // EMAIL (SMTP)
