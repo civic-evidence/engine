@@ -8,8 +8,9 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.segnala\.plasticpull\.it$ [NC]
 RewriteRule ^(.*)$ https://segnala.plasticpull.it/$1 [R=301,L]
 
-# Force HTTPS
+# Force HTTPS (except local test hosts)
 RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # Clean URLs: /segnala → segnala.php
@@ -24,6 +25,10 @@ RewriteRule ^(PP-[0-9]{4}-[0-9]{5})$ segnalazione.php?token=$1 [L,QSA]
 
 # Block access to uploads/pdf_private
 RewriteRule ^uploads/pdf_private/ - [F,L]
+
+# Security: block internal folders and files
+RewriteRule ^(database|lib|vendor|includes)/ - [F,L]
+RewriteRule ^(config\.php|composer\.(json|lock))$ - [F,L]
 
 # Security: block dotfiles
 RewriteRule (^\.|/\.) - [F,L]

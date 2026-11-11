@@ -55,7 +55,15 @@ class PPMailer
             $mail->SMTPAuth   = true;
             $mail->Username   = SMTP_USER;
             $mail->Password   = SMTP_PASS;
-            $mail->SMTPSecure = SMTP_PORT == 465 ? 'ssl' : 'tls';
+            $secure = defined('SMTP_SECURE') ? SMTP_SECURE : '';
+            if ($secure === 'none') {
+                $mail->SMTPSecure  = '';
+                $mail->SMTPAutoTLS = false;
+            } elseif ($secure === 'smtps' || ($secure === '' && SMTP_PORT == 465)) {
+                $mail->SMTPSecure = 'ssl';
+            } else {
+                $mail->SMTPSecure = 'tls';
+            }
             $mail->CharSet    = 'UTF-8';
 
             $mail->setFrom(

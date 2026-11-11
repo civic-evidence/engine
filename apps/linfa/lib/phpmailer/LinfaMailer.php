@@ -76,7 +76,15 @@ class LinfaMailer
             $mail->AuthType   = 'LOGIN';
             $mail->Username   = $this->smtpUser;
             $mail->Password   = $this->smtpPass;
-            $mail->SMTPSecure = ($this->smtpPort === 465) ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
+            $secure = defined('SMTP_SECURE') ? SMTP_SECURE : '';
+            if ($secure === 'none') {
+                $mail->SMTPSecure  = '';
+                $mail->SMTPAutoTLS = false;
+            } elseif ($secure === 'smtps' || ($secure === '' && $this->smtpPort === 465)) {
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            } else {
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            }
             $mail->Timeout    = 20;
             $mail->CharSet    = 'UTF-8';
 

@@ -53,6 +53,8 @@ define('RECAPTCHA_SECRET_KEY', env('RECAPTCHA_SECRET_KEY', ''));
 // ═══════════════════════════════════════════════════════════════
 define('SMTP_HOST', env('SMTP_HOST', ''));
 define('SMTP_PORT', (int) env('SMTP_PORT', 587));
+// SMTP_SECURE: starttls (default), smtps, or none (local test relay only).
+define('SMTP_SECURE', env('SMTP_SECURE', ''));
 define('SMTP_USER', env('SMTP_USER', ''));
 define('SMTP_PASS', env('SMTP_PASS', ''));
 define('SMTP_FROM', env('SMTP_FROM', 'noreply@plasticpull.it'));

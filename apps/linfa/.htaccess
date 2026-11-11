@@ -24,6 +24,9 @@ DirectoryIndex index.php
     # Blocca accesso alla cartella database e lib
     RewriteRule ^database/ - [F,L]
     RewriteRule ^lib/ - [F,L]
+    RewriteRule ^(vendor|includes)/ - [F,L]
+    RewriteRule ^composer\.(json|lock)$ - [F,L]
+    RewriteRule ^uploads/pdf_private/ - [F,L]
 
     # 29/09/2026: ogni pagina rispondeva sia su /mappa sia su /mappa.php, con
     # due URL per lo stesso contenuto. Questi 301 portano la versione .php

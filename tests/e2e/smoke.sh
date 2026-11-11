@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Piantando S.r.l. Societa Benefit and contributors
+# SPDX-License-Identifier: EUPL-1.2
+# HTTP smoke test against the local test environment. Synthetic data only.
+set -u
+cd "$(dirname "$0")/../../deploy"
+mkdir -p test-results
+python3 -c "from PIL import Image; Image.new('RGB',(800,600),(40,120,60)).save('test-results/test.jpg')"
+fail=0
+check() { got=$(curl -s -o /dev/null -w '%{http_code}' "$2"); [ "$got" = "$1" ] && echo "ok   $1 $2" || { echo "FAIL $got (expected $1) $2"; fail=1; }; }
+for p in "" segnala mappa guida cosa-scrivere riferimenti termini comune taglio-alberi admin/; do check 200 "http://localhost:8080/$p"; done
+for p in "" segnala mappa guida riferimenti termini admin/; do check 200 "http://localhost:8081/$p"; done
+for port in 8080 8081; do
+  for p in config.php .env database/schema.sql lib/ includes/env.php vendor/autoload.php composer.json uploads/pdf_private/x.pdf; do check 403 "http://localhost:$port/$p"; done
+done
+submit() {
+  curl -s -X POST "http://localhost:$1/api/process_report.php" -F nome=Test -F cognome=Prova \
+    -F codice_fiscale=RSSMRA80A01H501U -F email=cittadino@example.test -F accetta_email=1 \
+    -F lat=45.4642 -F lng=9.19 -F "indirizzo=Piazza del Duomo, Milano" -F "$2" -F "note=Smoke test" \
+    -F "photos[]=@test-results/test.jpg;type=image/jpeg" | python3 -c "import sys,json; d=json.load(sys.stdin); print('ok   submit', d['token'], 'email_sent', d['email_sent']) if d.get('success') else (print('FAIL submit', d), sys.exit(1))" || fail=1
+}
+submit 8080 tipo_danno=taglio
+submit 8081 tipo_rifiuto=plastica
+exit $fail

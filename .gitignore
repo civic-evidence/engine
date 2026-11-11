@@ -25,3 +25,9 @@ apps/*/vendor/
 .DS_Store
 .idea/
 .vscode/
+
+# Local test environment (deploy/setup.sh)
+deploy/env/
+deploy/initdb/00-databases.sql
+deploy/initdb/20-test-admin.sql
+deploy/test-results/
