@@ -26,6 +26,7 @@ if (!pp_rate_limit('send_email_comune', 20, 300)) {
 
 $input = json_decode(file_get_contents('php://input'), true);
 $token      = trim($input['token'] ?? '');
+$manageKey  = (string) ($input['manage_key'] ?? '');
 $nome_ente  = trim($input['nome_comune'] ?? $input['nome_ente'] ?? '');
 $email_dest = trim($input['email_comune'] ?? '');
 
@@ -47,13 +48,26 @@ try {
         exit;
     }
 
+    // Solo chi ha creato la segnalazione possiede la chiave di gestione.
+    if (empty($report['manage_key_hash']) || !hash_equals($report['manage_key_hash'], hash('sha256', $manageKey))) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Non autorizzato']);
+        exit;
+    }
+
     // Resolve recipient: use provided email_comune, or look up by nome_ente, or by address geocode
     $recipient = null;
     $ente_name = '';
 
+    // Il destinatario deve essere un ente presente nell'elenco: nessun indirizzo libero.
     if ($email_dest && filter_var($email_dest, FILTER_VALIDATE_EMAIL)) {
-        $recipient = $email_dest;
-        $ente_name = $nome_ente;
+        $stmtE = $pdo->prepare('SELECT nome_ente FROM enti_pec WHERE email_ordinaria = ? OR pec = ? LIMIT 1');
+        $stmtE->execute([$email_dest, $email_dest]);
+        $found = $stmtE->fetchColumn();
+        if ($found) {
+            $recipient = $email_dest;
+            $ente_name = $found;
+        }
     }
 
     if (!$recipient && $nome_ente) {

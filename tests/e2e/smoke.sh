@@ -17,8 +17,19 @@ submit() {
   curl -s -X POST "http://localhost:$1/api/process_report.php" -F nome=Test -F cognome=Prova \
     -F codice_fiscale=RSSMRA80A01H501U -F email=cittadino@example.test -F accetta_email=1 \
     -F lat=45.4642 -F lng=9.19 -F "indirizzo=Piazza del Duomo, Milano" -F "$2" -F "note=Smoke test" \
-    -F "photos[]=@test-results/test.jpg;type=image/jpeg" | python3 -c "import sys,json; d=json.load(sys.stdin); print('ok   submit', d['token'], 'email_sent', d['email_sent']) if d.get('success') else (print('FAIL submit', d), sys.exit(1))" || fail=1
+    -F "photos[]=@test-results/test.jpg;type=image/jpeg" | python3 -c "import sys,json; d=json.load(sys.stdin); (print('ok   submit', d['token'], 'email_sent', d['email_sent']), open('test-results/last_'+d['token'].split('-')[0], 'w').write(d['token']+' '+d['manage_key'])) if d.get('success') else (print('FAIL submit', d), sys.exit(1))" || fail=1
 }
 submit 8080 tipo_danno=taglio
 submit 8081 tipo_rifiuto=plastica
+# Dossier email to an authority: key required, recipient must be in enti_pec
+for spec in "8080 LINFA" "8081 PP"; do
+  set -- $spec
+  read tok key < "test-results/last_$2"
+  r=$(curl -s -X POST "http://localhost:$1/api/send_email_comune.php" -H 'Content-Type: application/json' \
+      -d "{\"token\":\"$tok\",\"email_comune\":\"someone@example.test\"}")
+  echo "$r" | grep -q '"success":true' && { echo "FAIL $2 email without key accepted"; fail=1; } || echo "ok   $2 email without key refused"
+  r=$(curl -s -X POST "http://localhost:$1/api/send_email_comune.php" -H 'Content-Type: application/json' \
+      -d "{\"token\":\"$tok\",\"manage_key\":\"$key\",\"email_comune\":\"someone@example.test\"}")
+  echo "$r" | grep -q '"success":true' && { echo "FAIL $2 recipient outside enti_pec accepted"; fail=1; } || echo "ok   $2 recipient outside enti_pec refused"
+done
 exit $fail

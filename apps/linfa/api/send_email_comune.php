@@ -5,6 +5,7 @@
  * ============================================================
  * POST con JSON body:
  *   token             — token della segnalazione (LINFA-YYYY-NNNNN)
+ *   manage_key        — chiave restituita al segnalante da process_report.php
  *   email_utente      — email del segnalante (sarà in CC)
  *   email_comune      — email ordinaria del comune (destinatario)
  *   nome_comune       — nome del comune (es. "Comune di Roma")
@@ -37,6 +38,7 @@ if (strpos($contentType, 'application/json') !== false) {
 }
 
 $token        = trim($input['token'] ?? '');
+$manageKey    = (string) ($input['manage_key'] ?? '');
 $emailUtente  = trim($input['email_utente'] ?? '');
 $emailComune  = trim($input['email_comune'] ?? '');
 $nomeComune   = trim($input['nome_comune'] ?? '');
@@ -44,9 +46,8 @@ $nomeComune   = trim($input['nome_comune'] ?? '');
 // Validazione
 $errori = [];
 if (!preg_match('/^LINFA-\d{4}-\d{5}$/', $token)) $errori[] = 'Token non valido.';
-if (!filter_var($emailUtente, FILTER_VALIDATE_EMAIL)) $errori[] = 'Email utente non valida.';
+if (!preg_match('/^[0-9a-f]{32}$/', $manageKey)) $errori[] = 'Chiave di gestione mancante.';
 if (!filter_var($emailComune, FILTER_VALIDATE_EMAIL)) $errori[] = 'Email comune non valida.';
-if ($nomeComune === '') $errori[] = 'Nome comune mancante.';
 
 if (!empty($errori)) {
     http_response_code(400);
@@ -57,7 +58,7 @@ if (!empty($errori)) {
 // Cerca la segnalazione nel DB
 try {
     $stmt = $pdo->prepare("
-        SELECT token, nome, cognome, codice_fiscale, lat, lng, indirizzo, tipo_danno, note,
+        SELECT token, manage_key_hash, email, nome, cognome, codice_fiscale, lat, lng, indirizzo, tipo_danno, note,
                photo_paths, private_pdf_path, created_at
         FROM reports
         WHERE token = ? AND status = 'approved'
@@ -74,6 +75,31 @@ try {
 if (!$report) {
     http_response_code(404);
     echo json_encode(['error' => 'Segnalazione non trovata.']);
+    exit;
+}
+
+// Solo chi ha creato la segnalazione possiede la chiave di gestione.
+if (empty($report['manage_key_hash']) || !hash_equals($report['manage_key_hash'], hash('sha256', $manageKey))) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Non autorizzato.']);
+    exit;
+}
+
+// Il destinatario deve essere un ente presente nell'elenco: nessun indirizzo libero.
+$stmtEnte = $pdo->prepare('SELECT nome_ente FROM enti_pec WHERE email_ordinaria = ? OR pec = ? LIMIT 1');
+$stmtEnte->execute([$emailComune, $emailComune]);
+$nomeComune = $stmtEnte->fetchColumn();
+if (!$nomeComune) {
+    http_response_code(400);
+    echo json_encode(['error' => 'Destinatario non presente nell\'elenco degli enti.']);
+    exit;
+}
+
+// Copia e mittente: l'email registrata con la segnalazione.
+$emailUtente = (string) ($report['email'] ?? '');
+if (!filter_var($emailUtente, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(400);
+    echo json_encode(['error' => 'La segnalazione non ha un indirizzo email del segnalante.']);
     exit;
 }
 

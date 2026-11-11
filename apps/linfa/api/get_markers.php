@@ -52,7 +52,8 @@ try {
 } catch (PDOException $e) {
     http_response_code(500);
     if (APP_ENV === 'local') {
-        echo json_encode(['error' => 'Errore database: ' . $e->getMessage()]);
+        error_log('DB error: ' . $e->getMessage());
+        echo json_encode(['error' => 'Errore interno.']);
     } else {
         echo json_encode(['error' => 'Errore interno.']);
     }

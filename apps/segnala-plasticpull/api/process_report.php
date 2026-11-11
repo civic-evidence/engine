@@ -459,12 +459,15 @@ $emailSent = 0;
 try {
     $expiryDays = (int) pp_get_setting($pdo, 'report_expiry_days', 30);
 
+    // Secret returned once to the reporter; required to send the dossier to an authority.
+    $manageKey = bin2hex(random_bytes(16));
     $stmt = $pdo->prepare('
-        INSERT INTO reports (token, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_rifiuto, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count)
-        VALUES (:token, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_rifiuto, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0)
+        INSERT INTO reports (token, manage_key_hash, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_rifiuto, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count)
+        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_rifiuto, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0)
     ');
     $stmt->execute([
         ':token'        => $token,
+        ':manage_key_hash' => hash('sha256', $manageKey),
         ':nome'         => $nome,
         ':cognome'      => $cognome,
         ':cf'           => $codice_fiscale,
@@ -563,6 +566,7 @@ header('Content-Type: application/json; charset=utf-8');
 $response = [
     'success'      => true,
     'token'        => $token,
+    'manage_key'   => $manageKey,
     'public_url'   => BASE_URL . urlencode($token),
     'email_sent'   => (bool) $emailSent,
     'pdf_filename' => 'PP_dossier_' . $token . '.pdf',

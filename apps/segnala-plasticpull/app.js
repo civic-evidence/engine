@@ -608,7 +608,7 @@
                 }
 
                 // Mostra successo con token
-                mostraSuccessoConPec(data.token, data.public_url, data.email_sent);
+                mostraSuccessoConPec(data.token, data.public_url, data.email_sent, data.manage_key);
             } else {
                 mostraAlertMsg('Errore: ' + (data.error || 'Errore sconosciuto.'), 'danger');
             }
@@ -623,7 +623,7 @@
     // =====================================================
     // SCHERMATA SUCCESSO CON TOKEN + PEC
     // =====================================================
-    function mostraSuccessoConPec(token, publicUrl, emailSent) {
+    function mostraSuccessoConPec(token, publicUrl, emailSent, manageKey) {
         form.style.display = 'none';
         stepper.style.display = 'none';
         nascondiAlert();
@@ -694,7 +694,7 @@
                             '&#9888;&#65039; L\'email ordinaria non ha valore legale come la PEC. Per segnalazioni con valore di raccomandata, usa la PEC.' +
                         '</div>' +
                         '<button type="button" class="success-action-card__btn success-action-card__btn--send" id="btnSendEmailComune" ' +
-                            'onclick="inviaEmailComune(\'' + escapeHtml(token) + '\', \'' + escapeHtml(userEmail) + '\', \'' + escapeHtml(pecData.comune.email_ordinaria) + '\', \'' + escapeHtml(pecData.comune.nome_ente) + '\')">' +
+                            'onclick="inviaEmailComune(\'' + escapeHtml(token) + '\', \'' + escapeHtml(manageKey || '') + '\', \'' + escapeHtml(userEmail) + '\', \'' + escapeHtml(pecData.comune.email_ordinaria) + '\', \'' + escapeHtml(pecData.comune.nome_ente) + '\')">' +
                             '&#9993; Invia email al Comune' +
                         '</button>' +
                         '<div id="emailComuneFeedback" style="display:none;"></div>' +
@@ -832,7 +832,7 @@
     };
 
     // Funzione globale per inviare email al comune
-    window.inviaEmailComune = function(token, emailUtente, emailComune, nomeComune) {
+    window.inviaEmailComune = function(token, manageKey, emailUtente, emailComune, nomeComune) {
         var btn = document.getElementById('btnSendEmailComune');
         var feedback = document.getElementById('emailComuneFeedback');
 
@@ -848,6 +848,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 token: token,
+                manage_key: manageKey,
                 email_utente: emailUtente,
                 email_comune: emailComune,
                 nome_comune: nomeComune
