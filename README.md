@@ -55,7 +55,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and the [
 
 ## Use of generative AI
 
-In November 2026, before publication, a large language model coding assistant (Claude by Anthropic, through Claude Code) was used extensively in this repository to prepare the existing LINFA and Segnala PlasticPull code for publication: security audit and removal of secrets, replacement of a commercial theme with Bootstrap, accessibility fixes, the test environment and end-to-end tests, continuous integration, the database migration runner and most of the English documentation. The original applications were written by Piantando; generative AI was used there to review errors. The maintainers are responsible for the result and review the changes.
+A large language model coding assistant was used in preparing this repository for publication (code, tests and documentation) and, in the original applications, to review errors. The maintainers are responsible for the result and review the changes.
 
 Rules for new contributions are in [CONTRIBUTING.md](CONTRIBUTING.md#generative-ai).
 
