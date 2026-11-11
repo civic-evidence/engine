@@ -20,7 +20,7 @@
 
     <style>
         :root {
-            --color-primary: #54A8C7;
+            --color-primary: #2f748e;
             --color-dark: #1a1a1a;
             --color-light: #f5f5f5;
             --color-text: #333;
@@ -192,7 +192,7 @@
             </p>
             <div class="info-box">
                 <p><strong>Piantando Società Benefit s.r.l.</strong></p>
-                <p>Email: <a href="mailto:privacy@piantando.it">privacy@piantando.it</a></p>
+                <p>Email: <a href="mailto:privacy@piantando.it" style="color: #2f748e;">privacy@piantando.it</a></p>
             </div>
             <h3>1.2 Base Legale del Trattamento</h3>
             <p>

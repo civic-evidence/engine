@@ -64,26 +64,26 @@ try {
     // ── Build HTML email ──
     $html = '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"></head><body style="font-family:Arial,sans-serif;line-height:1.6;color:#333;">';
     $html .= '<div style="max-width:600px;margin:0 auto;padding:20px;">';
-    $html .= '<div style="background:#54A8C7;color:#fff;padding:20px;text-align:center;border-radius:5px;">';
+    $html .= '<div style="background:#2f748e;color:#fff;padding:20px;text-align:center;border-radius:5px;">';
     $html .= '<h1 style="margin:0;font-size:22px;">PlasticPull</h1>';
     $html .= '<p style="margin:4px 0 0;">Conferma della tua segnalazione</p></div>';
 
-    $html .= '<div style="background:#f9f9f9;padding:20px;margin:20px 0;border-left:4px solid #54A8C7;">';
+    $html .= '<div style="background:#f9f9f9;padding:20px;margin:20px 0;border-left:4px solid #2f748e;">';
     $html .= '<p>Grazie per aver segnalato una problematica di rifiuti abbandonati. La tua segnalazione è stata registrata.</p>';
-    $html .= '<p><strong style="color:#54A8C7;">Numero pratica:</strong> ' . htmlspecialchars($token) . '</p>';
-    $html .= '<p><strong style="color:#54A8C7;">Tipo rifiuti:</strong> ' . htmlspecialchars($tipo_label) . '</p>';
-    $html .= '<p><strong style="color:#54A8C7;">Ubicazione:</strong> ' . htmlspecialchars($report['indirizzo'] ?? 'N/D') . '</p>';
+    $html .= '<p><strong style="color:#2f748e;">Numero pratica:</strong> ' . htmlspecialchars($token) . '</p>';
+    $html .= '<p><strong style="color:#2f748e;">Tipo rifiuti:</strong> ' . htmlspecialchars($tipo_label) . '</p>';
+    $html .= '<p><strong style="color:#2f748e;">Ubicazione:</strong> ' . htmlspecialchars($report['indirizzo'] ?? 'N/D') . '</p>';
     if (!empty($report['note'])) {
-        $html .= '<p><strong style="color:#54A8C7;">Note:</strong> ' . nl2br(htmlspecialchars($report['note'])) . '</p>';
+        $html .= '<p><strong style="color:#2f748e;">Note:</strong> ' . nl2br(htmlspecialchars($report['note'])) . '</p>';
     }
-    $html .= '<p><strong style="color:#54A8C7;">Data:</strong> ' . date('d/m/Y H:i', strtotime($report['created_at'])) . '</p>';
+    $html .= '<p><strong style="color:#2f748e;">Data:</strong> ' . date('d/m/Y H:i', strtotime($report['created_at'])) . '</p>';
     $html .= '</div>';
 
     $html .= '<div style="background:#f0f0f0;padding:15px;border-radius:5px;font-size:12px;margin:15px 0;">';
     $html .= '<strong>Base normativa:</strong> D.Lgs. 152/2006 (Art. 192, 255, 256) — L. 68/2015 (ecoreati).</div>';
 
     $html .= '<div style="text-align:center;margin:20px 0;font-size:12px;color:#999;border-top:1px solid #ddd;padding-top:16px;">';
-    $html .= '<a href="' . BASE_URL . '" style="color:#54A8C7;">PlasticPull</a><br>';
+    $html .= '<a href="' . BASE_URL . '" style="color:#2f748e;">PlasticPull</a><br>';
     $html .= 'Questa è un\'email automatica. Non rispondere.</div>';
     $html .= '</div></body></html>';
 

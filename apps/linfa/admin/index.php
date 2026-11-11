@@ -531,7 +531,7 @@ try {
                                 <?php if (!empty($r['email'])): ?>
                                     <br><small class="text-muted"><?= htmlspecialchars($r['email']) ?></small>
                                 <?php endif; ?>
-                                <br><code style="font-size:0.68rem;color:var(--bs-gray-500);"><?= htmlspecialchars($r['codice_fiscale']) ?></code>
+                                <br><code style="font-size:0.68rem;color:var(--bs-gray-700);"><?= htmlspecialchars($r['codice_fiscale']) ?></code>
                             </td>
                             <td class="admin-cell-truncate" title="<?= htmlspecialchars($r['indirizzo']) ?>"><?= htmlspecialchars($r['indirizzo']) ?></td>
                             <td><?= htmlspecialchars($tipi[$r['tipo_danno']] ?? $r['tipo_danno']) ?></td>
@@ -779,7 +779,7 @@ try {
             </div>
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm text-center p-4">
-                    <div style="font-size: 2rem; font-weight: 800; color: #069999;"><?= $count_pec ?></div>
+                    <div style="font-size: 2rem; font-weight: 800; color: #057777;"><?= $count_pec ?></div>
                     <div class="text-muted" style="font-size: 0.8rem;">Enti PEC nel DB</div>
                 </div>
             </div>
@@ -888,7 +888,7 @@ try {
         <div class="row g-4 mb-4">
             <div class="col-md-4">
                 <div class="card border-0 shadow-sm text-center p-4">
-                    <div style="font-size: 2rem; font-weight: 800; color: #069999;"><?= $count_emails_total ?></div>
+                    <div style="font-size: 2rem; font-weight: 800; color: #057777;"><?= $count_emails_total ?></div>
                     <div class="text-muted" style="font-size: 0.8rem;">Email totali inviate</div>
                 </div>
             </div>
@@ -969,7 +969,7 @@ try {
                         <tbody>
                         <?php foreach ($emailByReport as $er):
                             $pct = min(100, round(($er['email_count'] / $maxEmailsSetting) * 100));
-                            $barColor = $pct >= 100 ? '#dc3545' : ($pct >= 70 ? '#ffc107' : '#069999');
+                            $barColor = $pct >= 100 ? '#dc3545' : ($pct >= 70 ? '#ffc107' : '#057777');
                         ?>
                             <tr>
                                 <td>
@@ -1194,7 +1194,7 @@ try {
                         </div>
                         <?php endif; ?>
 
-                        <h4 class="h6 fw-bold mb-3" style="font-size:0.88rem;color:#069999;">Aggiungi nuovo utente</h4>
+                        <h4 class="h6 fw-bold mb-3" style="font-size:0.88rem;color:#057777;">Aggiungi nuovo utente</h4>
                         <form method="POST" class="admin-user-form">
                             <input type="hidden" name="action" value="add_admin_user">
                             <?= linfa_csrf_field_admin() ?>

@@ -12,12 +12,12 @@
                     Seguici su Instagram
                 </a>
                 <a href="https://t.me/CanaleLinfa" target="_blank" rel="noopener" class="site-footer__tg" aria-label="Resta aggiornato su Telegram">
-                    <svg class="site-footer__tg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#26A5E4"/><path d="M6.5 12.3l2.1.8 .8 2.6c.1.3.4.3.6.1l1.2-1 2.4 1.8c.4.3.8.1.9-.3l1.6-7.8c.1-.5-.2-.8-.7-.6L6.5 11.5c-.5.2-.5.5 0 .8z" fill="#fff"/></svg>
+                    <svg class="site-footer__tg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#167caf"/><path d="M6.5 12.3l2.1.8 .8 2.6c.1.3.4.3.6.1l1.2-1 2.4 1.8c.4.3.8.1.9-.3l1.6-7.8c.1-.5-.2-.8-.7-.6L6.5 11.5c-.5.2-.5.5 0 .8z" fill="#fff"/></svg>
                     Resta aggiornato
                 </a>
             </p>
             <p class="mb-1" style="font-size: 0.7rem;"><a href="termini" style="color: rgba(255,255,255,0.6);">Termini e Condizioni d&rsquo;Uso</a></p>
-            <p class="mb-0" style="font-size: 0.65rem; opacity: 0.5;">
+            <p class="mb-0" style="font-size: 0.65rem;">
                 Promossa da <a href="https://piantando.it" target="_blank" rel="noopener">Piantando Societ&agrave; Benefit</a>
             </p>
         </div>

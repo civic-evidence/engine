@@ -166,7 +166,7 @@ require_once __DIR__ . '/includes/seo.php';
             <p><strong>Gratuito, anonimo sulla mappa, aperto a tutti.</strong></p>
             <a href="segnala" class="linfa-welcome__btn">Crea la tua prima segnalazione &rarr;</a>
             <a href="https://t.me/CanaleLinfa" target="_blank" rel="noopener" class="linfa-welcome__tg">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-3px;margin-right:4px;"><circle cx="12" cy="12" r="10" fill="#26A5E4"/><path d="M6.5 12.3l2.1.8 .8 2.6c.1.3.4.3.6.1l1.2-1 2.4 1.8c.4.3.8.1.9-.3l1.6-7.8c.1-.5-.2-.8-.7-.6L6.5 11.5c-.5.2-.5.5 0 .8z" fill="#fff"/></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-3px;margin-right:4px;"><circle cx="12" cy="12" r="10" fill="#167caf"/><path d="M6.5 12.3l2.1.8 .8 2.6c.1.3.4.3.6.1l1.2-1 2.4 1.8c.4.3.8.1.9-.3l1.6-7.8c.1-.5-.2-.8-.7-.6L6.5 11.5c-.5.2-.5.5 0 .8z" fill="#fff"/></svg>
                 Resta aggiornato su Telegram
             </a>
         </div>

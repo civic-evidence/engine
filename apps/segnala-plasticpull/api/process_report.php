@@ -521,7 +521,7 @@ if ($email) {
         $tipoEsc = htmlspecialchars($tipi_label[$tipo_rifiuto] ?? $tipo_rifiuto);
 
         $htmlEmail = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#333;line-height:1.6;">'
-            . '<div style="background:#54A8C7;padding:20px 24px;border-radius:8px 8px 0 0;">'
+            . '<div style="background:#2f748e;padding:20px 24px;border-radius:8px 8px 0 0;">'
             . '<h1 style="color:#fff;margin:0;font-size:22px;letter-spacing:0.03em;">PlasticPull</h1>'
             . '<p style="color:rgba(255,255,255,0.85);margin:4px 0 0;font-size:13px;">Piattaforma civica per la segnalazione di rifiuti abbandonati</p>'
             . '</div>'
@@ -535,10 +535,10 @@ if ($email) {
             . '<tr style="background:#f0f8fb;"><td style="padding:8px 12px;font-weight:bold;border:1px solid #dee2e6;">Indirizzo</td><td style="padding:8px 12px;border:1px solid #dee2e6;">' . $indirizzoEsc . '</td></tr>'
             . '<tr><td style="padding:8px 12px;font-weight:bold;border:1px solid #dee2e6;">Data</td><td style="padding:8px 12px;border:1px solid #dee2e6;">' . $data_segn . '</td></tr>'
             . '</table>'
-            . '<p><a href="' . htmlspecialchars($urlPub) . '" style="display:inline-block;background:#54A8C7;color:#fff;padding:10px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">Vedi segnalazione</a></p>'
+            . '<p><a href="' . htmlspecialchars($urlPub) . '" style="display:inline-block;background:#2f748e;color:#fff;padding:10px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">Vedi segnalazione</a></p>'
             . '<p style="font-size:13px;color:#888;">In allegato trovi il dossier PDF privato con tutti i dettagli.</p>'
             . '<hr style="border:none;border-top:1px solid #e0e0e0;margin:24px 0;">'
-            . '<p style="font-size:11px;color:#999;">Questa email è stata inviata da <a href="' . htmlspecialchars(BASE_URL) . '" style="color:#54A8C7;">PlasticPull</a>, piattaforma civica promossa da Piantando Società Benefit.</p>'
+            . '<p style="font-size:11px;color:#999;">Questa email è stata inviata da <a href="' . htmlspecialchars(BASE_URL) . '" style="color:#2f748e;">PlasticPull</a>, piattaforma civica promossa da Piantando Società Benefit.</p>'
             . '</div></body></html>';
 
         $sent = $mailer->send(

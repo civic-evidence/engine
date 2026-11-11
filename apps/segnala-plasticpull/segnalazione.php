@@ -183,7 +183,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                 <div class="col-md-6">
                     <div class="card h-100 border-0 shadow-sm">
                         <div class="card-body">
-                            <h3 class="h6 fw-bold mb-3" style="color: #54A8C7;">Dettagli</h3>
+                            <h3 class="h6 fw-bold mb-3" style="color: #2f748e;">Dettagli</h3>
                             <table class="table table-sm table-borderless mb-0" style="font-size: 0.85rem;">
                                 <tr><td class="fw-medium text-muted" style="width:40%">Token</td><td><code><?= htmlspecialchars($report['token']) ?></code></td></tr>
                                 <tr><td class="fw-medium text-muted">Tipo</td><td><?= htmlspecialchars($tipi[$report['tipo_rifiuto']] ?? $report['tipo_rifiuto']) ?></td></tr>
@@ -200,7 +200,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                 <div class="col-md-6">
                     <div class="card h-100 border-0 shadow-sm">
                         <div class="card-body">
-                            <h3 class="h6 fw-bold mb-3" style="color: #54A8C7;">Note</h3>
+                            <h3 class="h6 fw-bold mb-3" style="color: #2f748e;">Note</h3>
                             <p class="mb-0" style="font-size: 0.85rem; color: #60697B;">
                                 <?= $report['note'] ? nl2br(htmlspecialchars($report['note'])) : '<em>Nessuna nota aggiuntiva.</em>' ?>
                             </p>
@@ -216,7 +216,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                 if (is_array($decoded)) $photos = $decoded;
             }
             if (!empty($photos)): ?>
-            <h3 class="h5 fw-bold mb-3" style="color: #54A8C7;">Documentazione fotografica</h3>
+            <h3 class="h5 fw-bold mb-3" style="color: #2f748e;">Documentazione fotografica</h3>
             <div class="segnalazione-photos mb-5">
                 <?php foreach ($photos as $photo): ?>
                 <div class="segnalazione-photos__item">
@@ -255,7 +255,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <?php if ($pecComune && !empty($pecComune['email_ordinaria'])): ?>
             <div class="card border-0 shadow-sm mb-4" id="inviaEmailCard">
                 <div class="card-body p-4">
-                    <h3 class="h6 fw-bold mb-1" style="color: #54A8C7;">Invia anche tu una segnalazione al Comune</h3>
+                    <h3 class="h6 fw-bold mb-1" style="color: #2f748e;">Invia anche tu una segnalazione al Comune</h3>
                     <p style="font-size: 0.8rem; color: #60697B; margin-bottom: 0.5rem;">
                         Compila i campi e invia una email a <strong><?= htmlspecialchars($pecComune['nome_ente']) ?></strong>
                         per segnalare lo stesso problema. Pi&ugrave; cittadini segnalano, maggiore &egrave; l'impatto.
@@ -290,7 +290,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                         </div>
                         <div id="visitorEmailFeedback" style="display:none; font-size:0.82rem; margin-bottom:0.75rem;"></div>
                         <button type="submit" id="visitorEmailBtn" class="btn btn-sm fw-bold"
-                                style="background:#54A8C7;color:#fff;padding:0.5rem 1.5rem;border-radius:2rem;">
+                                style="background:#2f748e;color:#fff;padding:0.5rem 1.5rem;border-radius:2rem;">
                             Invia email a <?= htmlspecialchars($pecComune['nome_ente']) ?>
                         </button>
                     </form>
@@ -314,7 +314,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <div class="alert alert-light mb-5" style="font-size: 0.8rem; border: 1px solid #dee2e6;">
                 <strong>Riferimenti normativi:</strong>
                 Art. 192 D.Lgs. 152/2006 &middot; Art. 255-256 &middot; L. 68/2015 (ecoreati)
-                <a href="guida" class="fw-medium" style="color:#54A8C7;">Approfondisci &rarr;</a>
+                <a href="guida" class="fw-medium" style="color:#2f748e;">Approfondisci &rarr;</a>
             </div>
 
             <div class="text-center mb-5">
@@ -401,9 +401,9 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
         .then(function(r) { return r.json(); })
         .then(function(json) {
             if (json.success) {
-                fb.style.display = 'block'; fb.style.color = '#16a34a';
+                fb.style.display = 'block'; fb.style.color = '#11813b';
                 fb.innerHTML = '<strong>Email inviata!</strong> ' + json.message;
-                btn.textContent = 'Email inviata'; btn.style.background = '#16a34a';
+                btn.textContent = 'Email inviata'; btn.style.background = '#11813b';
             } else {
                 fb.style.display = 'block'; fb.style.color = '#dc3545';
                 fb.textContent = json.error || 'Errore.';

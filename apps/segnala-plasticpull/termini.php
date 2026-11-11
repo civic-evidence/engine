@@ -20,7 +20,7 @@
 
     <style>
         :root {
-            --color-primary: #54A8C7;
+            --color-primary: #2f748e;
             --color-dark: #1a1a1a;
             --color-light: #f5f5f5;
             --color-text: #333;

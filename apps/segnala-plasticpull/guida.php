@@ -34,8 +34,8 @@ require_once __DIR__ . '/config.php';
             <div class="guida-tabs" id="guidaTabs">
                 <button class="guida-tab guida-tab--active" data-target="plastica">
                     <svg class="guida-tab__icon" viewBox="0 0 48 48" width="40" height="40">
-                        <rect x="16" y="10" width="16" height="28" rx="4" fill="#0284c7" opacity="0.7"/>
-                        <rect x="20" y="6" width="8" height="6" rx="2" fill="#0284c7" opacity="0.5"/>
+                        <rect x="16" y="10" width="16" height="28" rx="4" fill="#0270a9" opacity="0.7"/>
+                        <rect x="20" y="6" width="8" height="6" rx="2" fill="#0270a9" opacity="0.5"/>
                         <rect x="18" y="22" width="12" height="2" rx="1" fill="#fff" opacity="0.8"/>
                     </svg>
                     <span>Plastica</span>
@@ -51,7 +51,7 @@ require_once __DIR__ . '/config.php';
                 </button>
                 <button class="guida-tab" data-target="pericolosi">
                     <svg class="guida-tab__icon" viewBox="0 0 48 48" width="40" height="40">
-                        <path d="M24 8 L40 36 H8 Z" fill="#dc2626" opacity="0.7"/>
+                        <path d="M24 8 L40 36 H8 Z" fill="#d52222" opacity="0.7"/>
                         <text x="24" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">!</text>
                     </svg>
                     <span>Pericolosi</span>
@@ -191,7 +191,7 @@ require_once __DIR__ . '/config.php';
                         <div class="guida-grid">
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><path d="M18 8 L30 28 H6 Z" fill="#dc2626" opacity="0.5"/><text x="18" y="25" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">!</text></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><path d="M18 8 L30 28 H6 Z" fill="#d52222" opacity="0.5"/><text x="18" y="25" text-anchor="middle" fill="#d52222" font-size="10" font-weight="bold">!</text></svg>
                                 </div>
                                 <h4>Amianto (eternit)</h4>
                                 <p>Lastre ondulate, tubazioni, guarnizioni. Estremamente pericoloso se frammentato: fibre cancerogene. Non toccare, segnalare immediatamente.</p>
@@ -205,14 +205,14 @@ require_once __DIR__ . '/config.php';
                             </div>
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#f0f9ff"/><circle cx="18" cy="18" r="8" fill="#6b7280" opacity="0.4"/><circle cx="18" cy="18" r="4" fill="#dc2626" opacity="0.5"/></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#f0f9ff"/><circle cx="18" cy="18" r="8" fill="#6b7280" opacity="0.4"/><circle cx="18" cy="18" r="4" fill="#d52222" opacity="0.5"/></svg>
                                 </div>
                                 <h4>Oli esausti e batterie</h4>
                                 <p>Olio motore, batterie auto, pile. Un litro di olio esausto contamina un milione di litri d'acqua.</p>
                             </div>
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><rect x="14" y="12" width="8" height="14" rx="1" fill="#dc2626" opacity="0.4"/><line x1="18" y1="8" x2="18" y2="12" stroke="#dc2626" stroke-width="2"/></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><rect x="14" y="12" width="8" height="14" rx="1" fill="#d52222" opacity="0.4"/><line x1="18" y1="8" x2="18" y2="12" stroke="#d52222" stroke-width="2"/></svg>
                                 </div>
                                 <h4>Rifiuti sanitari</h4>
                                 <p>Siringhe, garze, medicinali scaduti, contenitori contaminati. Rischio biologico e sanitario.</p>
@@ -259,7 +259,7 @@ require_once __DIR__ . '/config.php';
                             </div>
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#E8F5F8"/><ellipse cx="18" cy="20" rx="10" ry="6" fill="#16a34a" opacity="0.4"/><path d="M14 18 Q18 10 22 18" fill="none" stroke="#16a34a" stroke-width="2"/></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#E8F5F8"/><ellipse cx="18" cy="20" rx="10" ry="6" fill="#11813b" opacity="0.4"/><path d="M14 18 Q18 10 22 18" fill="none" stroke="#11813b" stroke-width="2"/></svg>
                                 </div>
                                 <h4>Rifiuti organici</h4>
                                 <p>Sfalci di giardino, potature, rifiuti alimentari in grandi quantit&agrave;. Causano odori, attraggono animali e insetti.</p>
@@ -273,7 +273,7 @@ require_once __DIR__ . '/config.php';
                             </div>
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#f0f9ff"/><circle cx="18" cy="18" r="8" fill="#0284c7" opacity="0.3"/><circle cx="14" cy="16" r="3" fill="#0284c7" opacity="0.4"/><circle cx="22" cy="20" r="3" fill="#0284c7" opacity="0.4"/></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#f0f9ff"/><circle cx="18" cy="18" r="8" fill="#0270a9" opacity="0.3"/><circle cx="14" cy="16" r="3" fill="#0270a9" opacity="0.4"/><circle cx="22" cy="20" r="3" fill="#0270a9" opacity="0.4"/></svg>
                                 </div>
                                 <h4>Scarichi abusivi</h4>
                                 <p>Liquami, acque reflue, scarichi industriali in corsi d'acqua, fossi o terreni. Inquinamento diretto delle risorse idriche.</p>
@@ -287,7 +287,7 @@ require_once __DIR__ . '/config.php';
                             </div>
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><rect x="12" y="10" width="12" height="20" rx="3" fill="#6b7280" opacity="0.4"/><rect x="10" y="14" width="16" height="3" rx="1" fill="#dc2626" opacity="0.3"/></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><rect x="12" y="10" width="12" height="20" rx="3" fill="#6b7280" opacity="0.4"/><rect x="10" y="14" width="16" height="3" rx="1" fill="#d52222" opacity="0.3"/></svg>
                                 </div>
                                 <h4>Veicoli abbandonati</h4>
                                 <p>Auto, moto, furgoni in stato di abbandono. Contengono oli, batterie e fluidi pericolosi che contaminano il suolo.</p>
@@ -376,7 +376,7 @@ require_once __DIR__ . '/config.php';
 
             <!-- CTA finale -->
             <div class="text-center" style="margin-top: 2.5rem; padding-bottom: 1rem;">
-                <p style="font-size: 0.92rem; color: var(--bs-gray-600); margin-bottom: 1rem;">Hai individuato uno di questi abbandoni?</p>
+                <p style="font-size: 0.92rem; color: var(--bs-gray-700); margin-bottom: 1rem;">Hai individuato uno di questi abbandoni?</p>
                 <a href="segnala" class="home-hero__btn" style="font-size: 1rem; padding: 0.85rem 2.5rem;">
                     Crea una segnalazione &rarr;
                 </a>

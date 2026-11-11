@@ -163,13 +163,13 @@ $htmlEmail .= '<p>Si fa presente che tale danno potrebbe configurare una violazi
     . '<p>Si chiede pertanto a codesto Ente di voler disporre gli opportuni accertamenti e di adottare i provvedimenti '
     . 'necessari a tutela del patrimonio arboreo, ai sensi della normativa vigente e della Legge 241/1990 sul procedimento amministrativo.</p>'
     . '<p>Il dossier completo con documentazione fotografica e geolocalizzazione è consultabile al seguente link:<br>'
-    . '<a href="' . htmlspecialchars($publicUrl) . '" style="color:#069999;">' . htmlspecialchars($publicUrl) . '</a></p>'
+    . '<a href="' . htmlspecialchars($publicUrl) . '" style="color:#057777;">' . htmlspecialchars($publicUrl) . '</a></p>'
     . '<p>In attesa di cortese riscontro, si porgono distinti saluti.</p>'
     . '<p style="margin-top:24px;"><strong>' . htmlspecialchars($nomeCompleto) . '</strong><br>'
     . '<span style="font-size:13px;color:#666;">Email: ' . htmlspecialchars($emailUtente) . '</span></p>'
     . '<hr style="border:none;border-top:1px solid #e0e0e0;margin:24px 0;">'
     . '<p style="font-size:11px;color:#999;">Questa segnalazione è stata generata tramite '
-    . '<a href="' . htmlspecialchars(BASE_URL) . '" style="color:#069999;">LINFA</a>, '
+    . '<a href="' . htmlspecialchars(BASE_URL) . '" style="color:#057777;">LINFA</a>, '
     . 'piattaforma civica per la tutela del verde urbano promossa da Piantando Società Benefit.</p>'
     . '</div></body></html>';
 

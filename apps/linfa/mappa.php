@@ -107,7 +107,7 @@ $totale = (int) $stats['totale'];
             
             <?php if (empty($segnalazioni)): ?>
             <div class="map-list__empty">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#069999" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#057777" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <p>Nessuna segnalazione ancora.</p>
                 <a href="segnala" class="map-list__empty-btn">Sii il primo a segnalare &rarr;</a>
             </div>

@@ -389,19 +389,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'test_
                         <div class="col-md-4">
                             <div style="background: #f0fdf4; border-radius: 0.5rem; padding: 1rem; text-align: center;">
                                 <div style="font-size: 1.5rem; font-weight: 800; color: #1a3a2a;"><?= $current_count ?></div>
-                                <div style="font-size: 0.75rem; color: var(--bs-gray-600);">Enti totali nel DB</div>
+                                <div style="font-size: 0.75rem; color: var(--bs-gray-700);">Enti totali nel DB</div>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div style="background: #f0f9ff; border-radius: 0.5rem; padding: 1rem; text-align: center;">
-                                <div style="font-size: 1.5rem; font-weight: 800; color: #069999;"><?= $count_comuni ?></div>
-                                <div style="font-size: 0.75rem; color: var(--bs-gray-600);">Comuni</div>
+                                <div style="font-size: 1.5rem; font-weight: 800; color: #057777;"><?= $count_comuni ?></div>
+                                <div style="font-size: 0.75rem; color: var(--bs-gray-700);">Comuni</div>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div style="background: #fffbeb; border-radius: 0.5rem; padding: 1rem; text-align: center;">
                                 <div style="font-size: 1.5rem; font-weight: 800; color: #b8860b;"><?= $count_sovr ?></div>
-                                <div style="font-size: 0.75rem; color: var(--bs-gray-600);">Sovrintendenze</div>
+                                <div style="font-size: 0.75rem; color: var(--bs-gray-700);">Sovrintendenze</div>
                             </div>
                         </div>
                     </div>

@@ -265,7 +265,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                     <div class="card h-100 border-0 shadow-sm">
                         <div class="card-body">
                             <h3 class="h6 fw-bold mb-3" style="color: var(--bs-secondary);">Note</h3>
-                            <p class="mb-0" style="font-size: 0.85rem; color: var(--bs-gray-600);">
+                            <p class="mb-0" style="font-size: 0.85rem; color: var(--bs-gray-700);">
                                 <?= $report['note'] ? nl2br(htmlspecialchars($report['note'])) : '<em>Nessuna nota aggiuntiva.</em>' ?>
                             </p>
                         </div>
@@ -294,7 +294,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <div class="card border-0 shadow-sm mb-4" style="background: #fff;">
                 <div class="card-body p-4">
                     <h3 class="h6 fw-bold mb-1" style="color: #1a3a2a;">Enti competenti per questa zona</h3>
-                    <p style="font-size: 0.8rem; color: var(--bs-gray-500); margin-bottom: 1rem;">
+                    <p style="font-size: 0.8rem; color: var(--bs-gray-700); margin-bottom: 1rem;">
                         Indirizzi PEC a cui inviare il dossier tramite la tua casella PEC.
                     </p>
                     <div class="pec-enti-list">
@@ -335,8 +335,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <?php if ($is_expired && $pecComune && !empty($pecComune['email_ordinaria'])): ?>
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-body p-4">
-                    <h3 class="h6 fw-bold mb-2" style="color: #069999;">Invio al Comune non piu disponibile</h3>
-                    <p style="font-size: 0.85rem; color: var(--bs-gray-500); margin-bottom: 1rem;">
+                    <h3 class="h6 fw-bold mb-2" style="color: #057777;">Invio al Comune non piu disponibile</h3>
+                    <p style="font-size: 0.85rem; color: var(--bs-gray-700); margin-bottom: 1rem;">
                         Questa segnalazione &egrave; archiviata, quindi non &egrave; pi&ugrave; possibile
                         inviare email al Comune da questa pagina. Se il danno &egrave; ancora in corso
                         o si &egrave; ripetuto, conviene aprire una segnalazione nuova con fotografie aggiornate.
@@ -348,12 +348,12 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <?php if (!$is_expired && $pecComune && !empty($pecComune['email_ordinaria'])): ?>
             <div class="card border-0 shadow-sm mb-4" id="inviaEmailCard">
                 <div class="card-body p-4">
-                    <h3 class="h6 fw-bold mb-1" style="color: #069999;">Invia anche tu una segnalazione al Comune</h3>
-                    <p style="font-size: 0.8rem; color: var(--bs-gray-500); margin-bottom: 0.5rem;">
+                    <h3 class="h6 fw-bold mb-1" style="color: #057777;">Invia anche tu una segnalazione al Comune</h3>
+                    <p style="font-size: 0.8rem; color: var(--bs-gray-700); margin-bottom: 0.5rem;">
                         Compila i campi sottostanti e invia una email a <strong><?= htmlspecialchars($pecComune['nome_ente']) ?></strong>
                         per segnalare lo stesso danno. Pi&ugrave; cittadini segnalano, maggiore &egrave; l'impatto.
                     </p>
-                    <p style="font-size: 0.75rem; color: var(--bs-gray-400); margin-bottom: 1rem;">
+                    <p style="font-size: 0.75rem; color: var(--bs-gray-700); margin-bottom: 1rem;">
                         Email inviate per questa segnalazione: <strong><?= $emailsSent ?>/<?= $maxEmailsPerReport ?></strong>
                     </p>
                     <?php if ($emailLimitReached): ?>
@@ -390,7 +390,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                         </div>
                         <div id="visitorEmailFeedback" style="display:none; font-size:0.82rem; margin-bottom:0.75rem;"></div>
                         <button type="submit" id="visitorEmailBtn" class="btn btn-sm fw-bold"
-                                style="background:#069999;color:#fff;padding:0.5rem 1.5rem;border-radius:2rem;">
+                                style="background:#057777;color:#fff;padding:0.5rem 1.5rem;border-radius:2rem;">
                             Invia email a <?= htmlspecialchars($pecComune['nome_ente']) ?>
                         </button>
                     </form>
@@ -406,8 +406,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <?php if (!empty($report['comune_slug'])): ?>
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-body p-4">
-                    <h3 class="h6 fw-bold mb-2" style="color: #069999;">Altre segnalazioni a <?= htmlspecialchars($report['comune']) ?></h3>
-                    <p style="font-size: 0.85rem; color: var(--bs-gray-500); margin-bottom: 1rem;">
+                    <h3 class="h6 fw-bold mb-2" style="color: #057777;">Altre segnalazioni a <?= htmlspecialchars($report['comune']) ?></h3>
+                    <p style="font-size: 0.85rem; color: var(--bs-gray-700); margin-bottom: 1rem;">
                         Vedi tutte le segnalazioni di tagli e capitozzature a
                         <?= htmlspecialchars($report['comune']) ?>, a chi inviare la segnalazione in questo
                         comune e quali norme si applicano.
@@ -420,7 +420,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <div class="card border-0 shadow-sm mb-5" style="background: #f0fdf4; border: 1px solid #bbf7d0 !important;">
                 <div class="card-body p-4 text-center">
                     <h3 class="h6 fw-bold mb-2" style="color: #1a3a2a;">Hai visto lo stesso danno?</h3>
-                    <p style="font-size: 0.85rem; color: var(--bs-gray-600); margin-bottom: 1rem;">
+                    <p style="font-size: 0.85rem; color: var(--bs-gray-700); margin-bottom: 1rem;">
                         Pi&ugrave; persone segnalano lo stesso danno, maggiore &egrave; l'impatto.
                         Crea la tua segnalazione personale in pochi minuti.
                     </p>
@@ -538,10 +538,10 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
         .then(function(json) {
             if (json.success) {
                 fb.style.display = 'block';
-                fb.style.color = '#16a34a';
+                fb.style.color = '#11813b';
                 fb.innerHTML = '<strong>Email inviata con successo!</strong> ' + json.message;
                 btn.textContent = 'Email inviata';
-                btn.style.background = '#16a34a';
+                btn.style.background = '#11813b';
                 form.querySelectorAll('input').forEach(function(inp) { inp.disabled = true; });
             } else {
                 fb.style.display = 'block';

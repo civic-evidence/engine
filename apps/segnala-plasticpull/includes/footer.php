@@ -16,8 +16,8 @@
                     Instagram
                 </a>
             </p>
-            <p class="mb-1" style="font-size: 0.7rem;"><a href="termini" style="color: rgba(202,202,202,0.6);">Termini e Condizioni d&rsquo;Uso</a></p>
-            <p class="mb-0" style="font-size: 0.65rem; opacity: 0.5;">
+            <p class="mb-1" style="font-size: 0.7rem;"><a href="termini" style="color: rgba(202,202,202,0.85);">Termini e Condizioni d&rsquo;Uso</a></p>
+            <p class="mb-0" style="font-size: 0.65rem;">
                 Un progetto di <a href="https://plasticpull.it" target="_blank" rel="noopener">PlasticPull</a> — promosso da <a href="https://piantando.it" target="_blank" rel="noopener">Piantando Societ&agrave; Benefit</a>
             </p>
         </div>
