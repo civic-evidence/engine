@@ -1,0 +1,107 @@
+<?php
+// SPDX-FileCopyrightText: 2026 Piantando S.r.l. Societa Benefit and contributors
+// SPDX-License-Identifier: EUPL-1.2
+// Configuration is read from environment variables or from a .env file
+// next to this file. Never commit .env. See .env.example.
+require_once __DIR__ . '/includes/env.php';
+/**
+ * ============================================================
+ * SEGNALA PlasticPull — Configurazione Centrale
+ * ============================================================
+ * Piattaforma civica per segnalare rifiuti abbandonati
+ * sul territorio ai Comuni competenti.
+ * ============================================================
+ */
+
+// Database
+define('DB_HOST', env('DB_HOST', ''));
+define('DB_PORT', (int) env('DB_PORT', 3306));
+define('DB_NAME', env('DB_NAME', ''));
+define('DB_USER', env('DB_USER', ''));
+define('DB_PASS', env('DB_PASS', ''));
+
+// ═══════════════════════════════════════════════════════════════
+// URL BASE DEL SITO
+// ═══════════════════════════════════════════════════════════════
+define('BASE_URL', env('BASE_URL', 'https://segnala.plasticpull.it/'));
+
+// ═══════════════════════════════════════════════════════════════
+// INSTANCE IDENTITY (operator, contacts). Defaults: Piantando instance.
+// ═══════════════════════════════════════════════════════════════
+define('OPERATOR_NAME', env('OPERATOR_NAME', 'Piantando Società Benefit'));
+define('OPERATOR_URL', env('OPERATOR_URL', 'https://piantando.it'));
+define('CONTACT_EMAIL', env('CONTACT_EMAIL', 'progetti@piantando.it'));
+define('PRIVACY_EMAIL', env('PRIVACY_EMAIL', 'privacy@piantando.it'));
+// Optional internal copy of every dossier sent to an authority (empty = none).
+define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', ''));
+
+// ═══════════════════════════════════════════════════════════════
+// AMBIENTE
+// ═══════════════════════════════════════════════════════════════
+define('APP_ENV', env('APP_ENV', 'production'));
+
+// ═══════════════════════════════════════════════════════════════
+// PASSWORD ADMIN — CAMBIARE IN PRODUZIONE!
+// ═══════════════════════════════════════════════════════════════
+// 21/09/2026: ADMIN_PASSWORD rimossa (accesso di riserva eliminato da admin/index.php)
+
+// ═══════════════════════════════════════════════════════════════
+// PERCORSI UPLOAD
+// ═══════════════════════════════════════════════════════════════
+define('UPLOAD_PHOTOS_DIR',       __DIR__ . '/uploads/photos/');
+define('UPLOAD_PDF_DIR',          __DIR__ . '/uploads/pdf_public/');
+define('UPLOAD_PDF_PRIVATE_DIR',  __DIR__ . '/uploads/pdf_private/');
+
+// ═══════════════════════════════════════════════════════════════
+// ANTI-SPAM (ALTCHA, self-hosted). Empty key disables the check.
+// Generate with: php -r "echo bin2hex(random_bytes(32));"
+// ═══════════════════════════════════════════════════════════════
+define('ALTCHA_HMAC_KEY', env('ALTCHA_HMAC_KEY', ''));
+
+// ═══════════════════════════════════════════════════════════════
+// MAP AND GEOCODING SERVICES (respect the usage policy of each service)
+// ═══════════════════════════════════════════════════════════════
+define('MAP_TILE_URL', env('MAP_TILE_URL', 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'));
+define('MAP_TILE_ATTRIBUTION', env('MAP_TILE_ATTRIBUTION', '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'));
+define('GEOCODER_URL', rtrim(env('GEOCODER_URL', 'https://nominatim.openstreetmap.org'), '/'));
+define('GEOCODER_FALLBACK_URL', rtrim(env('GEOCODER_FALLBACK_URL', 'https://photon.komoot.io'), '/'));
+
+// ═══════════════════════════════════════════════════════════════
+// EMAIL (SMTP)
+// ═══════════════════════════════════════════════════════════════
+define('SMTP_HOST', env('SMTP_HOST', ''));
+define('SMTP_PORT', (int) env('SMTP_PORT', 587));
+// SMTP_SECURE: starttls (default), smtps, or none (local test relay only).
+define('SMTP_SECURE', env('SMTP_SECURE', ''));
+define('SMTP_USER', env('SMTP_USER', ''));
+define('SMTP_PASS', env('SMTP_PASS', ''));
+define('SMTP_FROM', env('SMTP_FROM', ''));
+define('SMTP_FROM_NAME', env('SMTP_FROM_NAME', 'PlasticPull'));
+
+// ═══════════════════════════════════════════════════════════════
+// SICUREZZA — CSRF, Rate Limiting, Headers
+// ═══════════════════════════════════════════════════════════════
+require_once __DIR__ . '/includes/security.php';
+pp_security_headers();
+
+// ═══════════════════════════════════════════════════════════════
+// CONNESSIONE PDO — NON MODIFICARE
+// ═══════════════════════════════════════════════════════════════
+try {
+    $pdo = new PDO(
+        'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+        DB_USER,
+        DB_PASS,
+        [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ]
+    );
+} catch (PDOException $e) {
+    if (APP_ENV === 'local') {
+        die('Errore di connessione al database: ' . $e->getMessage());
+    } else {
+        die('Errore interno del server. Riprovare pi&ugrave; tardi.');
+    }
+}

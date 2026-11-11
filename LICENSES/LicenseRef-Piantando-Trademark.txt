@@ -1,0 +1,6 @@
+Piantando brand assets
+
+Logos and icons of Piantando S.r.l. Societa Benefit, including those of the
+LINFA and PlasticPull services. All rights reserved. They are distributed with
+this repository only to run the instances operated by Piantando and are not
+covered by the licence of the code. See TRADEMARKS.md.
