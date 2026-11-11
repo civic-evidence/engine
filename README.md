@@ -53,6 +53,12 @@ Leave `RECAPTCHA_SECRET_KEY` empty to disable the captcha check. A container ima
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: [SECURITY.md](SECURITY.md).
 
+## Use of generative AI
+
+In November 2026, before publication, a large language model coding assistant (Claude by Anthropic, through Claude Code) was used extensively in this repository to prepare the existing LINFA and Segnala PlasticPull code for publication: security audit and removal of secrets, replacement of a commercial theme with Bootstrap, accessibility fixes, the test environment and end-to-end tests, continuous integration, the database migration runner and most of the English documentation. The original applications were written by Piantando; generative AI was used there to review errors. The maintainers are responsible for the result and review the changes.
+
+Rules for new contributions are in [CONTRIBUTING.md](CONTRIBUTING.md#generative-ai).
+
 ## License
 
 Code: [EUPL-1.2](LICENSE). Documentation and configuration: CC0-1.0, see `REUSE.toml`. The project is [REUSE](https://reuse.software/) compliant.
