@@ -4,7 +4,7 @@
 # Generates local test configuration with random credentials (never committed).
 set -e
 cd "$(dirname "$0")"
-mkdir -p env
+mkdir -p env initdb
 rnd() { python3 -c "import secrets;print(secrets.token_urlsafe(12))"; }
 DBPW=$(rnd); ADMINPW=$(rnd); ALTCHAKEY=$(python3 -c "import secrets;print(secrets.token_hex(32))")
 cat > initdb/00-databases.sql <<SQL
