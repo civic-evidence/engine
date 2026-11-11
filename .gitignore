@@ -31,3 +31,8 @@ deploy/env/
 deploy/initdb/00-databases.sql
 
 deploy/test-results/
+
+# Instance images (see apps/*/img/README.md)
+apps/*/img/*
+!apps/*/img/.gitkeep
+!apps/*/img/README.md

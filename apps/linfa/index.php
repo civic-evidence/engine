@@ -17,7 +17,7 @@ require_once __DIR__ . '/includes/seo.php';
         'schema'      => linfa_schema_homepage(),
     ]); ?>
     
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
@@ -26,7 +26,7 @@ require_once __DIR__ . '/includes/seo.php';
 
     <?php $currentPage = 'home'; include __DIR__ . '/includes/navbar.php'; ?>
     
-    <section class="home-hero">
+    <section class="home-hero"<?= is_file(__DIR__ . '/img/home.png') ? ' style="--hero-image: url(img/home.png)"' : '' ?>>
         <div class="container">
             <p class="home-hero__label">Piattaforma civica open-source</p>
             <h1 class="home-hero__title">Documenta i danni<br>al verde urbano</h1>
@@ -64,9 +64,9 @@ require_once __DIR__ . '/includes/seo.php';
         <div class="container">
             <div class="home-problem__layout">
                 <div class="home-problem__photos">
-                    <img src="img/foto-1.jpg" alt="Operaio su piattaforma che capitozza un albero con motosega">
-                    <img src="img/foto-2.jpg" alt="Alberi capitozzati lungo un viale a Roma">
-                    <img src="img/foto-3.jpg" alt="Area urbana con alberi abbattuti e detriti">
+                    <?php if (is_file(__DIR__ . '/img/foto-1.jpg')): ?><img src="img/foto-1.jpg" alt="Operaio su piattaforma che capitozza un albero con motosega"><?php endif; ?>
+                    <?php if (is_file(__DIR__ . '/img/foto-2.jpg')): ?><img src="img/foto-2.jpg" alt="Alberi capitozzati lungo un viale a Roma"><?php endif; ?>
+                    <?php if (is_file(__DIR__ . '/img/foto-3.jpg')): ?><img src="img/foto-3.jpg" alt="Area urbana con alberi abbattuti e detriti"><?php endif; ?>
                 </div>
                 <div class="home-problem__text">
                     <p>

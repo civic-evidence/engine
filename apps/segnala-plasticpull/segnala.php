@@ -8,7 +8,7 @@ require_once __DIR__ . '/config.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PlasticPull</title>
     <meta name="description" content="Segnala rifiuti abbandonati sul territorio. Compila il modulo e genera un dossier PDF con token univoco, pronto per l'invio al Comune via PEC.">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">

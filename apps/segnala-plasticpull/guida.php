@@ -9,7 +9,7 @@ require_once __DIR__ . '/config.php';
     <title>PlasticPull</title>
     <meta name="description" content="Guida completa per riconoscere discariche abusive, abbandoni di rifiuti e segnalarli ai comuni competenti. Cosa dice la legge italiana e come fare una segnalazione.">
     <meta name="keywords" content="rifiuti abbandonati, discarica abusiva, abbandono rifiuti normativa, legge tutela ambiente Italia, segnalazione rifiuti">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">

@@ -16,7 +16,7 @@ require_once __DIR__ . '/includes/seo.php';
         'url'         => BASE_URL . 'cosa-scrivere',
         'type'        => 'article',
     ]); ?>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
