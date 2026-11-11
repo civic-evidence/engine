@@ -329,7 +329,7 @@ require_once __DIR__ . '/includes/seo.php';
                 <p><strong>Conservazione:</strong> l'indirizzo email verr&agrave; conservato nel database della piattaforma
                    al solo fine di poter certificare l'avvenuto invio del dossier.</p>
                 <p><strong>Cancellazione:</strong> puoi richiedere la cancellazione del tuo indirizzo email in qualsiasi momento
-                   scrivendo a <a href="mailto:privacy@piantando.it">privacy@piantando.it</a>.</p>
+                   scrivendo a <a href="mailto:<?= htmlspecialchars(PRIVACY_EMAIL) ?>"><?= htmlspecialchars(PRIVACY_EMAIL) ?></a>.</p>
                 <p><strong>Titolare del trattamento:</strong> Piantando Societ&agrave; Benefit.</p>
             </div>
             <div class="linfa-modal__footer">

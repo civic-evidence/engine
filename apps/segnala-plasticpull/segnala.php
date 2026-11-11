@@ -288,7 +288,7 @@ require_once __DIR__ . '/config.php';
                 <p><strong>Conservazione:</strong> l'indirizzo email verr&agrave; conservato nel database della piattaforma
                    al solo fine di poter certificare l'avvenuto invio del dossier.</p>
                 <p><strong>Cancellazione:</strong> puoi richiedere la cancellazione del tuo indirizzo email in qualsiasi momento
-                   scrivendo a <a href="mailto:progetti@piantando.it">progetti@piantando.it</a>.</p>
+                   scrivendo a <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>"><?= htmlspecialchars(CONTACT_EMAIL) ?></a>.</p>
                 <p><strong>Titolare del trattamento:</strong> Piantando Societ&agrave; Benefit / PlasticPull.</p>
             </div>
             <div class="pp-modal__footer">

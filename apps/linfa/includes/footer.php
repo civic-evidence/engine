@@ -5,7 +5,7 @@
                 LINFA &egrave; una piattaforma civica gratuita e open-source che permette a ogni cittadino
                 di documentare e segnalare danni al patrimonio arboreo urbano alle autorit&agrave; competenti.
             </p>
-            <p class="site-footer__contact">Contatti: <a href="mailto:linfa@piantando.it">linfa@piantando.it</a></p>
+            <p class="site-footer__contact">Contatti: <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>"><?= htmlspecialchars(CONTACT_EMAIL) ?></a></p>
             <p class="site-footer__social">
                 <a href="https://www.instagram.com/piantando/" target="_blank" rel="noopener" class="site-footer__ig" aria-label="Seguici su Instagram">
                     <svg class="site-footer__ig-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg>
@@ -18,7 +18,7 @@
             </p>
             <p class="mb-1" style="font-size: 0.7rem;"><a href="termini" style="color: rgba(255,255,255,0.6);">Termini e Condizioni d&rsquo;Uso</a></p>
             <p class="mb-0" style="font-size: 0.65rem;">
-                Promossa da <a href="https://piantando.it" target="_blank" rel="noopener">Piantando Societ&agrave; Benefit</a>
+                Promossa da <a href="<?= htmlspecialchars(OPERATOR_URL) ?>" target="_blank" rel="noopener"><?= htmlspecialchars(OPERATOR_NAME) ?></a>
             </p>
         </div>
     </footer>

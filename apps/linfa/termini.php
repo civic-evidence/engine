@@ -47,8 +47,8 @@ $currentPage = 'termini';
                     <div style="background: #f0fdf4; border-left: 4px solid #1a3a2a; padding: 12px 16px; border-radius: 0 4px 4px 0; margin-bottom: 1rem;">
                         <strong>Piantando Societ&agrave; Benefit</strong><br>
                         Sede legale: Milano (MI), Italia<br>
-                        Email: <a href="mailto:linfa@piantando.it" style="color:#057777;">linfa@piantando.it</a><br>
-                        Sito web: <a href="https://piantando.it" target="_blank" rel="noopener" style="color:#057777;">piantando.it</a>
+                        Email: <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a><br>
+                        Sito web: <a href="<?= htmlspecialchars(OPERATOR_URL) ?>" target="_blank" rel="noopener" style="color:#057777;"><?= htmlspecialchars(preg_replace("#^https?://#", "", OPERATOR_URL)) ?></a>
                     </div>
                     <p>Piantando Societ&agrave; Benefit &egrave; il Titolare del trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003 (Codice Privacy), come modificato dal D.Lgs. 101/2018.</p>
 
@@ -129,7 +129,7 @@ $currentPage = 'termini';
                         <li>richiedere la portabilit&agrave; dei dati;</li>
                         <li>revocare il consenso in qualsiasi momento, senza pregiudizio per la liceit&agrave; del trattamento basato sul consenso prestato prima della revoca.</li>
                     </ul>
-                    <p>Per esercitare i propri diritti, l&rsquo;interessato pu&ograve; scrivere a <a href="mailto:linfa@piantando.it" style="color:#057777;">linfa@piantando.it</a>.</p>
+                    <p>Per esercitare i propri diritti, l&rsquo;interessato pu&ograve; scrivere a <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a>.</p>
                     <p>L&rsquo;interessato ha inoltre il diritto di proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" style="color:#057777;">www.garanteprivacy.it</a>).</p>
 
                     <h2 style="font-size: 1.1rem; color: #1a3a2a; font-weight: 700; margin: 1.5rem 0 1rem;">6. Cookie e Tecnologie di Tracciamento</h2>
@@ -175,7 +175,7 @@ $currentPage = 'termini';
 
                     <h2 style="font-size: 1.1rem; color: #1a3a2a; font-weight: 700; margin: 1.5rem 0 1rem;">12. Contatti</h2>
                     <p>Per qualsiasi domanda relativa ai presenti Termini, al trattamento dei dati personali o al funzionamento della Piattaforma, &egrave; possibile contattare il Titolare all&rsquo;indirizzo:</p>
-                    <p style="text-align:center;"><a href="mailto:linfa@piantando.it" style="color:#057777;font-weight:600;font-size:1rem;">linfa@piantando.it</a></p>
+                    <p style="text-align:center;"><a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;font-weight:600;font-size:1rem;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a></p>
 
                 </div>
             </div>

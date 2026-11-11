@@ -71,8 +71,8 @@ function linfa_schema_homepage()
         ],
         'creator' => [
             '@type' => 'Organization',
-            'name' => 'Piantando Società Benefit',
-            'url' => 'https://piantando.it',
+            'name' => OPERATOR_NAME,
+            'url' => OPERATOR_URL,
         ],
         'inLanguage' => 'it',
         'keywords' => 'segnalazione taglio alberi, capitozzatura, danni verde urbano, tutela alberi, patrimonio arboreo, segnalazione ambientale',
@@ -178,8 +178,8 @@ function linfa_schema_segnalazione($report, $tipoLabel)
         ],
         'publisher' => [
             '@type' => 'Organization',
-            'name'  => 'Piantando Societa Benefit',
-            'url'   => 'https://piantando.it',
+            'name'  => OPERATOR_NAME,
+            'url'   => OPERATOR_URL,
         ],
         'isPartOf' => [
             '@type' => 'WebSite',

@@ -170,7 +170,7 @@
                 Ai fini dei presenti Termini e Condizioni d'Uso, si intende:
             </p>
             <ul>
-                <li><strong>"Piattaforma":</strong> La piattaforma web PlasticPull accessibile all'indirizzo segnala.plasticpull.it</li>
+                <li><strong>"Piattaforma":</strong> La piattaforma web PlasticPull accessibile all'indirizzo <?= htmlspecialchars(parse_url(BASE_URL, PHP_URL_HOST) ?: '') ?></li>
                 <li><strong>"Utente":</strong> Qualsiasi persona fisica che accede e utilizza la Piattaforma</li>
                 <li><strong>"Segnalazione":</strong> La comunicazione di un presunto abbandono di rifiuti effettuata attraverso la Piattaforma</li>
                 <li><strong>"Gestore":</strong> Piantando Società Benefit s.r.l., responsabile della Piattaforma</li>
@@ -277,7 +277,7 @@
                 Per domande o chiarimenti riguardanti i presenti Termini, contattare:
             </p>
             <p>
-                <strong>Email:</strong> <a href="mailto:progetti@piantando.it">progetti@piantando.it</a>
+                <strong>Email:</strong> <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>"><?= htmlspecialchars(CONTACT_EMAIL) ?></a>
             </p>
             <p>
                 <strong>Responsabile:</strong> Piantando Società Benefit s.r.l.

@@ -444,7 +444,7 @@ $luogo = ['comune' => null, 'comune_slug' => null, 'provincia' => null,
 try {
     $ctx = stream_context_create(['http' => [
         'timeout' => 6,
-        'header'  => "User-Agent: Piantando-LINFA/1.0 (progetti@piantando.it)\r\n",
+        'header'  => "User-Agent: LINFA/1.0 (" . CONTACT_EMAIL . ")\r\n",
     ]]);
     $rev = @file_get_contents(
         // zoom=10 restituisce il comune, zoom=14 la frazione: con 14 una
@@ -643,7 +643,7 @@ if ($email) {
             . '<div style="background:#f8f9fa;padding:16px 24px;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 8px 8px;">'
             . '<p style="font-size:11px;color:#888;margin:0;">Questo messaggio &egrave; stato inviato perch&eacute; hai acconsentito a ricevere il PDF della tua segnalazione. '
             . 'Non utilizziamo la tua email per altri scopi.<br>'
-            . '<a href="' . htmlspecialchars(BASE_URL) . '" style="color:#057777;">LINFA</a> &mdash; Piattaforma civica promossa da <a href="https://piantando.it" style="color:#057777;">Piantando Societ&agrave; Benefit</a>.</p>'
+            . '<a href="' . htmlspecialchars(BASE_URL) . '" style="color:#057777;">LINFA</a> &mdash; Piattaforma civica promossa da <a href="' . htmlspecialchars(OPERATOR_URL) . '" style="color:#057777;">' . htmlspecialchars(OPERATOR_NAME) . '</a>.</p>'
             . '</div></body></html>';
 
         $sent = $mailer->send(

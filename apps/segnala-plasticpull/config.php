@@ -26,6 +26,16 @@ define('DB_PASS', env('DB_PASS', ''));
 define('BASE_URL', env('BASE_URL', 'https://segnala.plasticpull.it/'));
 
 // ═══════════════════════════════════════════════════════════════
+// INSTANCE IDENTITY (operator, contacts). Defaults: Piantando instance.
+// ═══════════════════════════════════════════════════════════════
+define('OPERATOR_NAME', env('OPERATOR_NAME', 'Piantando Società Benefit'));
+define('OPERATOR_URL', env('OPERATOR_URL', 'https://piantando.it'));
+define('CONTACT_EMAIL', env('CONTACT_EMAIL', 'progetti@piantando.it'));
+define('PRIVACY_EMAIL', env('PRIVACY_EMAIL', 'privacy@piantando.it'));
+// Optional internal copy of every dossier sent to an authority (empty = none).
+define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', ''));
+
+// ═══════════════════════════════════════════════════════════════
 // AMBIENTE
 // ═══════════════════════════════════════════════════════════════
 define('APP_ENV', env('APP_ENV', 'production'));
@@ -65,7 +75,7 @@ define('SMTP_PORT', (int) env('SMTP_PORT', 587));
 define('SMTP_SECURE', env('SMTP_SECURE', ''));
 define('SMTP_USER', env('SMTP_USER', ''));
 define('SMTP_PASS', env('SMTP_PASS', ''));
-define('SMTP_FROM', env('SMTP_FROM', 'noreply@plasticpull.it'));
+define('SMTP_FROM', env('SMTP_FROM', ''));
 define('SMTP_FROM_NAME', env('SMTP_FROM_NAME', 'PlasticPull'));
 
 // ═══════════════════════════════════════════════════════════════

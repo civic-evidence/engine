@@ -210,7 +210,7 @@ $htmlEmail .= '<p>Si fa presente che tale danno potrebbe configurare una violazi
     . 'piattaforma civica per la tutela del verde urbano promossa da Piantando Societ&agrave; Benefit.</p>'
     . '</div></body></html>';
 
-// Invio email: al Comune, CC al visitatore, BCC a linfa@piantando.it
+// Invio email: al Comune, CC al visitatore, BCC facoltativa (ARCHIVE_BCC_EMAIL)
 // From/Reply-To: email del visitatore (così il Comune risponde a lui)
 try {
     require_once __DIR__ . '/../lib/phpmailer/LinfaMailer.php';
@@ -225,7 +225,7 @@ try {
         null,
         $email,               // From: email del visitatore
         $nomeCompleto,        // From name: nome e cognome del visitatore
-        'linfa@piantando.it'  // BCC: copia interna a LINFA
+        ARCHIVE_BCC_EMAIL ?: null  // BCC: copia interna facoltativa
     );
 
     if ($sent) {

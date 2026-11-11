@@ -94,7 +94,7 @@ $currentPage = 'comune';
                             <li><strong>Rispondete al cittadino</strong> spiegando se l&rsquo;intervento &egrave; stato autorizzato e da quale atto (ordinanza, delibera, ecc.)</li>
                             <li>Se l&rsquo;intervento era a norma, <strong>allegate la documentazione</strong> (copia dell&rsquo;ordinanza, perizia agronomica, ecc.)</li>
                             <li>Se l&rsquo;intervento non era autorizzato, avviate le verifiche interne e comunicate l&rsquo;esito al cittadino</li>
-                            <li>In caso di dubbi sulla piattaforma, contattateci a <a href="mailto:linfa@piantando.it" style="color:#057777;">linfa@piantando.it</a></li>
+                            <li>In caso di dubbi sulla piattaforma, contattateci a <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a></li>
                         </ol>
                     </div>
                 </div>
@@ -152,7 +152,7 @@ $currentPage = 'comune';
                     </p>
                     <p style="font-size: 0.88rem; line-height: 1.8; color: #333;">
                         Se ritenete che una segnalazione sia palesemente falsa o diffamatoria, vi invitiamo a contattarci
-                        all&rsquo;indirizzo <a href="mailto:linfa@piantando.it" style="color:#057777;">linfa@piantando.it</a>
+                        all&rsquo;indirizzo <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a>
                         e valuteremo il caso specifico.
                     </p>
                 </div>
@@ -165,7 +165,7 @@ $currentPage = 'comune';
                         Per qualsiasi chiarimento, siamo a disposizione. Vi chiediamo per&ograve; di <strong>rispondere prima ai cittadini</strong>
                         che vi hanno scritto.
                     </p>
-                    <a href="mailto:linfa@piantando.it" class="home-hero__btn" style="font-size: 0.88rem;">Scrivici: linfa@piantando.it</a>
+                    <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" class="home-hero__btn" style="font-size: 0.88rem;">Scrivici: <?= htmlspecialchars(CONTACT_EMAIL) ?></a>
                 </div>
             </div>
 

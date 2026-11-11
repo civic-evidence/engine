@@ -30,7 +30,7 @@ class LinfaMailer
         $this->smtpUser     = defined('SMTP_USER') ? SMTP_USER : '';
         $this->smtpPass     = defined('SMTP_PASS') ? SMTP_PASS : '';
         $this->smtpPort     = defined('SMTP_PORT') ? (int) SMTP_PORT : 587;
-        $this->smtpFrom     = defined('SMTP_FROM') ? SMTP_FROM : 'noreply@piantando.it';
+        $this->smtpFrom     = (defined('SMTP_FROM') && SMTP_FROM !== '') ? SMTP_FROM : (defined('SMTP_USER') ? SMTP_USER : '');
         $this->smtpFromName = defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'LINFA';
     }
 

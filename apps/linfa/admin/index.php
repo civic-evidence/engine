@@ -1274,15 +1274,15 @@ try {
                         <p style="font-size:0.82rem;color:#666;margin-bottom:1rem;">Template pronti per messaggi frequenti. Clicca per compilare il campo sopra.</p>
                         <div class="d-flex flex-column gap-2">
                             <button type="button" class="btn btn-outline-secondary btn-sm text-start" onclick="document.querySelector('textarea[name=tg_message]').value = this.dataset.msg"
-                                data-msg="&#x1f6a8; *Aggiornamento LINFA*&#10;&#10;Nuove funzionalità disponibili sulla piattaforma! Visita il sito per scoprirle.&#10;&#10;&#x1f449; https://linfa.piantando.it">
+                                data-msg="&#x1f6a8; *Aggiornamento LINFA*&#10;&#10;Nuove funzionalità disponibili sulla piattaforma! Visita il sito per scoprirle.&#10;&#10;&#x1f449; <?= htmlspecialchars(rtrim(BASE_URL, '/')) ?>">
                                 Annuncio aggiornamento
                             </button>
                             <button type="button" class="btn btn-outline-secondary btn-sm text-start" onclick="document.querySelector('textarea[name=tg_message]').value = this.dataset.msg"
-                                data-msg="&#x1f333; *Aiutaci a proteggere il verde urbano!*&#10;&#10;Se vedi un albero danneggiato, capitozzato o tagliato illegalmente, segnalalo su LINFA in 2 minuti.&#10;&#10;&#x1f449; https://linfa.piantando.it/segnala">
+                                data-msg="&#x1f333; *Aiutaci a proteggere il verde urbano!*&#10;&#10;Se vedi un albero danneggiato, capitozzato o tagliato illegalmente, segnalalo su LINFA in 2 minuti.&#10;&#10;&#x1f449; <?= htmlspecialchars(rtrim(BASE_URL, '/')) ?>/segnala">
                                 Invito a segnalare
                             </button>
                             <button type="button" class="btn btn-outline-secondary btn-sm text-start" onclick="document.querySelector('textarea[name=tg_message]').value = this.dataset.msg"
-                                data-msg="&#x1f5fa; *Mappa aggiornata!*&#10;&#10;Consulta le ultime segnalazioni nella tua citt&agrave;:&#10;&#10;&#x1f449; https://linfa.piantando.it/mappa">
+                                data-msg="&#x1f5fa; *Mappa aggiornata!*&#10;&#10;Consulta le ultime segnalazioni nella tua citt&agrave;:&#10;&#10;&#x1f449; <?= htmlspecialchars(rtrim(BASE_URL, '/')) ?>/mappa">
                                 Mappa aggiornata
                             </button>
                         </div>

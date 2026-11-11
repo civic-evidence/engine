@@ -191,7 +191,7 @@ try {
         file_exists($pdfPath) ? $pdfName : null,
         $emailUtente,         // From: l'email dell'utente
         $nomeCompleto,        // From name: nome e cognome dell'utente
-        'linfa@piantando.it'  // BCC: copia interna a LINFA
+        ARCHIVE_BCC_EMAIL ?: null  // BCC: copia interna facoltativa
     );
 
     if ($sent) {
