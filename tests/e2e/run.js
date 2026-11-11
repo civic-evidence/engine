@@ -45,4 +45,18 @@ const apps = {
   }
   await browser.close();
   fs.writeFileSync(require('path').join(__dirname, '../../deploy/test-results/e2e.json'), JSON.stringify(out, null, 1));
+  // Failures: page status, PHP errors, JavaScript errors (missing images excepted), axe violations, admin login
+  const failures = [];
+  for (const [name, v] of Object.entries(out)) {
+    if (!v.admin.loggedIn) failures.push(`${name}: admin login failed`);
+    for (const [pg, r] of Object.entries(v.pages)) {
+      if (r.status !== 200) failures.push(`${name} ${pg}: HTTP ${r.status}`);
+      if (r.phpErr) failures.push(`${name} ${pg}: PHP error in page`);
+      for (const e of r.errors) if (!/404 \(Not Found\)/.test(e)) failures.push(`${name} ${pg}: ${e}`);
+      for (const a of r.axe) failures.push(`${name} ${pg}: axe ${a}`);
+    }
+  }
+  failures.forEach(f => console.log('FAIL ' + f));
+  console.log(failures.length ? `${failures.length} failures` : 'pages, accessibility and admin: ok');
+  process.exitCode = failures.length ? 1 : 0;
 })();

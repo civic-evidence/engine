@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+let failed = 0;
 (async () => {
   const b = await chromium.launch();
   for (const [base, sel, val] of [['http://localhost:8080/', '#tipo_danno', 'capitozzatura'], ['http://localhost:8081/', '#tipo_rifiuto', 'ingombranti']]) {
@@ -7,7 +8,7 @@ const { chromium } = require('playwright');
     let api = null; p.on('response', async r => { if (r.url().includes('process_report')) { api = r.status() + ' ' + (await r.text()).slice(0, 120); } });
     await p.goto(base + 'segnala'); await p.waitForTimeout(2000);
     await p.fill('#nome', 'Test'); await p.fill('#cognome', 'Interfaccia'); await p.fill('#codice_fiscale', 'RSSMRA80A01H501U');
-    await p.check('#accettoTermini').catch(e => errs.push('terms ' + e.message.slice(0, 80)));
+    if (await p.isVisible('#accettoTermini')) await p.check('#accettoTermini');
     await p.click('#step1 button:has-text("Avanti")'); await p.waitForTimeout(800);
     await p.fill('#indirizzo', 'Via di prova 1, Milano');
     await p.evaluate(() => { document.getElementById('lat').value = '45.47'; document.getElementById('lng').value = '9.18'; });
@@ -39,7 +40,10 @@ const { chromium } = require('playwright');
       await v.click('#visitorEmailBtn'); await v.waitForTimeout(3000);
     } else vis = 'form not shown';
     console.log(base, '| visitor:', vis, '| external hosts:', [...external]);
+    if (!vis || !vis.startsWith('200')) { console.log('FAIL visitor email', base); failed++; }
+    if (!api || !api.startsWith('200')) { console.log('FAIL submission', base); failed++; }
     console.log(base, '| api:', api, '| errs:', errs, '| url:', p.url(), '| text:', (await p.innerText('body')).replace(/\s+/g, ' ').match(/(LINFA|PP)-2026-\d{5}[^.]{0,80}/)?.[0]);
   }
   await b.close();
+  process.exitCode = failed ? 1 : 0;
 })();
