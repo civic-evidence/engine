@@ -15,3 +15,5 @@ jobs:
       - uses: italia/publiccode-parser-action@v1
         with:
           publiccode: publiccode.yml
+          # Remote checks need a public repository; set to false at publication
+          no-network: true
