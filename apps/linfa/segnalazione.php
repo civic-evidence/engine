@@ -198,7 +198,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     <?php endif; ?>
     
     <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
     <?php if ($report): ?>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"

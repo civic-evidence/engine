@@ -41,7 +41,8 @@ if (empty($_SESSION['admin_logged'])) {
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINFA — Import Comuni</title>
     <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/theme.css">
     <link rel="stylesheet" href="../style.css">
 </head>
 <body class="bg-light">
@@ -340,7 +341,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'test_
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINFA — Strumenti Admin</title>
     <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/theme.css">
     <link rel="stylesheet" href="../style.css">
 </head>
 <body class="bg-light">

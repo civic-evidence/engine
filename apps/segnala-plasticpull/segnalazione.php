@@ -135,7 +135,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     <meta property="og:locale" content="it_IT">
     <?php endif; ?>
     <link rel="shortcut icon" href="https://plasticpull.it/assets/img/favicon.png" type="image/png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
     <?php if ($report): ?>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"

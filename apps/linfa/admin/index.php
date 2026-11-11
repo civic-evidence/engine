@@ -83,7 +83,8 @@ if (empty($_SESSION['admin_logged'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINFA — Admin Login</title>
     <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/theme.css">
     <link rel="stylesheet" href="../style.css">
 </head>
 <body class="bg-light">
@@ -385,7 +386,8 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINFA — Pannello Admin</title>
     <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/theme.css">
     <link rel="stylesheet" href="../style.css">
 </head>
 <body class="bg-light">
