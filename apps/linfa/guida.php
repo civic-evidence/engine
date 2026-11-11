@@ -16,8 +16,9 @@ require_once __DIR__ . '/includes/seo.php';
         'url'         => BASE_URL . 'guida',
         'type'        => 'article',
     ]); ?>
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
     <script type="application/ld+json">
     <?= json_encode(linfa_schema_faq([
@@ -47,7 +48,7 @@ require_once __DIR__ . '/includes/seo.php';
                 <button class="guida-tab guida-tab--active" data-target="capitozzatura">
                     <svg class="guida-tab__icon" viewBox="0 0 48 48" width="40" height="40">
                         <rect x="20" y="16" width="8" height="24" rx="2" fill="#8B5E3C"/>
-                        <rect x="14" y="14" width="20" height="4" rx="2" fill="#dc2626" opacity="0.7"/>
+                        <rect x="14" y="14" width="20" height="4" rx="2" fill="#d52222" opacity="0.7"/>
                         <line x1="16" y1="16" x2="16" y2="8" stroke="#8B5E3C" stroke-width="3" stroke-linecap="round"/>
                         <line x1="32" y1="16" x2="32" y2="8" stroke="#8B5E3C" stroke-width="3" stroke-linecap="round"/>
                         <line x1="24" y1="14" x2="24" y2="6" stroke="#8B5E3C" stroke-width="3" stroke-linecap="round"/>
@@ -59,14 +60,14 @@ require_once __DIR__ . '/includes/seo.php';
                         <ellipse cx="24" cy="38" rx="10" ry="3" fill="#a3a3a3" opacity="0.3"/>
                         <rect x="20" y="32" width="8" height="6" rx="1" fill="#8B5E3C"/>
                         <ellipse cx="24" cy="32" rx="6" ry="2" fill="#D4A574"/>
-                        <path d="M18 32 L12 20 C10 16 14 14 16 18 L20 28" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        <path d="M18 32 L12 20 C10 16 14 14 16 18 L20 28" fill="none" stroke="#d52222" stroke-width="1.5" stroke-dasharray="3 2"/>
                     </svg>
                     <span>Taglio abusivo</span>
                 </button>
                 <button class="guida-tab" data-target="potatura">
                     <svg class="guida-tab__icon" viewBox="0 0 48 48" width="40" height="40">
                         <rect x="21" y="18" width="6" height="22" rx="2" fill="#8B5E3C"/>
-                        <circle cx="24" cy="14" r="12" fill="#16a34a" opacity="0.75"/>
+                        <circle cx="24" cy="14" r="12" fill="#11813b" opacity="0.75"/>
                         <circle cx="18" cy="18" r="6" fill="#22c55e" opacity="0.6"/>
                         <circle cx="30" cy="18" r="6" fill="#22c55e" opacity="0.6"/>
                         <circle cx="24" cy="10" r="5" fill="#4ade80" opacity="0.5"/>
@@ -76,7 +77,7 @@ require_once __DIR__ . '/includes/seo.php';
                 <button class="guida-tab" data-target="altri">
                     <svg class="guida-tab__icon" viewBox="0 0 48 48" width="40" height="40">
                         <rect x="21" y="18" width="6" height="22" rx="2" fill="#8B5E3C"/>
-                        <circle cx="24" cy="14" r="11" fill="#16a34a" opacity="0.5"/>
+                        <circle cx="24" cy="14" r="11" fill="#11813b" opacity="0.5"/>
                         <circle cx="24" cy="28" r="3" fill="#f59e0b"/>
                         <path d="M24 23 L24 26" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
                     </svg>
@@ -110,7 +111,7 @@ require_once __DIR__ . '/includes/seo.php';
                             <svg viewBox="0 0 180 220" width="180" height="220">
                                 
                                 <rect x="80" y="110" width="20" height="90" rx="4" fill="#8B5E3C"/>
-                                <ellipse cx="90" cy="80" rx="55" ry="55" fill="#16a34a" opacity="0.85"/>
+                                <ellipse cx="90" cy="80" rx="55" ry="55" fill="#11813b" opacity="0.85"/>
                                 <ellipse cx="70" cy="90" rx="30" ry="28" fill="#22c55e" opacity="0.6"/>
                                 <ellipse cx="110" cy="90" rx="28" ry="26" fill="#22c55e" opacity="0.6"/>
                                 <ellipse cx="90" cy="55" rx="25" ry="22" fill="#4ade80" opacity="0.5"/>
@@ -133,9 +134,9 @@ require_once __DIR__ . '/includes/seo.php';
                                 <line x1="90" y1="110" x2="125" y2="85" stroke="#8B5E3C" stroke-width="5" stroke-linecap="round"/>
                                 <line x1="90" y1="100" x2="90" y2="70" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round"/>
                                 
-                                <circle cx="55" cy="84" r="5" fill="#dc2626" opacity="0.7"/>
-                                <circle cx="125" cy="84" r="5" fill="#dc2626" opacity="0.7"/>
-                                <circle cx="90" cy="69" r="5" fill="#dc2626" opacity="0.7"/>
+                                <circle cx="55" cy="84" r="5" fill="#d52222" opacity="0.7"/>
+                                <circle cx="125" cy="84" r="5" fill="#d52222" opacity="0.7"/>
+                                <circle cx="90" cy="69" r="5" fill="#d52222" opacity="0.7"/>
                                 
                                 <line x1="56" y1="82" x2="48" y2="65" stroke="#86efac" stroke-width="1.5"/>
                                 <line x1="56" y1="82" x2="60" y2="62" stroke="#86efac" stroke-width="1.5"/>
@@ -190,7 +191,7 @@ require_once __DIR__ . '/includes/seo.php';
                         <div class="guida-illustration__panel guida-illustration__panel--before">
                             <svg viewBox="0 0 180 220" width="180" height="220">
                                 <rect x="80" y="110" width="20" height="90" rx="4" fill="#8B5E3C"/>
-                                <ellipse cx="90" cy="80" rx="55" ry="55" fill="#16a34a" opacity="0.85"/>
+                                <ellipse cx="90" cy="80" rx="55" ry="55" fill="#11813b" opacity="0.85"/>
                                 <ellipse cx="70" cy="90" rx="30" ry="28" fill="#22c55e" opacity="0.6"/>
                                 <ellipse cx="110" cy="90" rx="28" ry="26" fill="#22c55e" opacity="0.6"/>
                                 <line x1="90" y1="110" x2="55" y2="80" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round"/>
@@ -214,8 +215,8 @@ require_once __DIR__ . '/includes/seo.php';
                                 <circle cx="105" cy="199" r="1.5" fill="#D4A574" opacity="0.6"/>
                                 <circle cx="112" cy="197" r="1" fill="#D4A574" opacity="0.6"/>
                                 
-                                <line x1="75" y1="140" x2="105" y2="170" stroke="#dc2626" stroke-width="3" opacity="0.4"/>
-                                <line x1="105" y1="140" x2="75" y2="170" stroke="#dc2626" stroke-width="3" opacity="0.4"/>
+                                <line x1="75" y1="140" x2="105" y2="170" stroke="#d52222" stroke-width="3" opacity="0.4"/>
+                                <line x1="105" y1="140" x2="75" y2="170" stroke="#d52222" stroke-width="3" opacity="0.4"/>
                                 <ellipse cx="90" cy="200" rx="50" ry="6" fill="#a3a3a3" opacity="0.15"/>
                             </svg>
                             <span class="guida-illustration__label guida-illustration__label--bad">Dopo</span>
@@ -261,7 +262,7 @@ require_once __DIR__ . '/includes/seo.php';
                             <svg viewBox="0 0 180 220" width="180" height="220">
                                 
                                 <rect x="80" y="110" width="20" height="90" rx="4" fill="#8B5E3C"/>
-                                <ellipse cx="90" cy="78" rx="50" ry="48" fill="#16a34a" opacity="0.8"/>
+                                <ellipse cx="90" cy="78" rx="50" ry="48" fill="#11813b" opacity="0.8"/>
                                 <ellipse cx="72" cy="88" rx="25" ry="22" fill="#22c55e" opacity="0.6"/>
                                 <ellipse cx="108" cy="88" rx="23" ry="20" fill="#22c55e" opacity="0.6"/>
                                 <ellipse cx="90" cy="56" rx="22" ry="18" fill="#4ade80" opacity="0.5"/>
@@ -270,7 +271,7 @@ require_once __DIR__ . '/includes/seo.php';
                                 <line x1="90" y1="110" x2="120" y2="85" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round"/>
                                 <line x1="90" y1="100" x2="90" y2="55" stroke="#8B5E3C" stroke-width="3" stroke-linecap="round"/>
                                 
-                                <circle cx="60" cy="85" r="3" fill="#16a34a" opacity="0.8"/>
+                                <circle cx="60" cy="85" r="3" fill="#11813b" opacity="0.8"/>
                                 
                                 <text x="58" y="88" font-size="6" fill="#fff" font-weight="bold">&#10003;</text>
                                 <ellipse cx="90" cy="200" rx="50" ry="6" fill="#a3a3a3" opacity="0.15"/>
@@ -285,9 +286,9 @@ require_once __DIR__ . '/includes/seo.php';
                                 <line x1="90" y1="110" x2="55" y2="85" stroke="#8B5E3C" stroke-width="5" stroke-linecap="round"/>
                                 <line x1="90" y1="110" x2="125" y2="85" stroke="#8B5E3C" stroke-width="5" stroke-linecap="round"/>
                                 <line x1="90" y1="100" x2="90" y2="70" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round"/>
-                                <circle cx="55" cy="84" r="5" fill="#dc2626" opacity="0.7"/>
-                                <circle cx="125" cy="84" r="5" fill="#dc2626" opacity="0.7"/>
-                                <circle cx="90" cy="69" r="5" fill="#dc2626" opacity="0.7"/>
+                                <circle cx="55" cy="84" r="5" fill="#d52222" opacity="0.7"/>
+                                <circle cx="125" cy="84" r="5" fill="#d52222" opacity="0.7"/>
+                                <circle cx="90" cy="69" r="5" fill="#d52222" opacity="0.7"/>
                                 <ellipse cx="90" cy="200" rx="50" ry="6" fill="#a3a3a3" opacity="0.15"/>
                             </svg>
                             <span class="guida-illustration__label guida-illustration__label--bad">Capitozzatura</span>
@@ -338,7 +339,7 @@ require_once __DIR__ . '/includes/seo.php';
                         <div class="guida-grid">
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><path d="M12 28 L12 12 Q18 8 24 12 L24 28" fill="none" stroke="#8B5E3C" stroke-width="2"/><circle cx="18" cy="20" r="4" fill="#dc2626" opacity="0.5"/><text x="18" y="23" text-anchor="middle" fill="#dc2626" font-size="8" font-weight="bold">&#9888;</text></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><path d="M12 28 L12 12 Q18 8 24 12 L24 28" fill="none" stroke="#8B5E3C" stroke-width="2"/><circle cx="18" cy="20" r="4" fill="#d52222" opacity="0.5"/><text x="18" y="23" text-anchor="middle" fill="#d52222" font-size="8" font-weight="bold">&#9888;</text></svg>
                                 </div>
                                 <h4>Avvelenamento</h4>
                                 <p>Erbicidi, sale o acidi alla base. Segni: fogliame ingiallito, corteccia annerita, terreno sterile attorno.</p>
@@ -352,21 +353,21 @@ require_once __DIR__ . '/includes/seo.php';
                             </div>
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#f0f9ff"/><rect x="15" y="8" width="6" height="14" rx="2" fill="#8B5E3C"/><rect x="6" y="22" width="24" height="6" rx="1" fill="#6b7280" opacity="0.4"/><line x1="10" y1="22" x2="10" y2="28" stroke="#dc2626" stroke-width="1" stroke-dasharray="2"/></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#f0f9ff"/><rect x="15" y="8" width="6" height="14" rx="2" fill="#8B5E3C"/><rect x="6" y="22" width="24" height="6" rx="1" fill="#6b7280" opacity="0.4"/><line x1="10" y1="22" x2="10" y2="28" stroke="#d52222" stroke-width="1" stroke-dasharray="2"/></svg>
                                 </div>
                                 <h4>Danni alle radici</h4>
                                 <p>Scavi, asfaltature o compattamento nella zona radicale. Segni: lavori recenti entro pochi metri dal tronco.</p>
                             </div>
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><rect x="15" y="6" width="6" height="24" rx="2" fill="#8B5E3C"/><ellipse cx="18" cy="18" rx="8" ry="1.5" fill="none" stroke="#dc2626" stroke-width="2"/></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fef2f2"/><rect x="15" y="6" width="6" height="24" rx="2" fill="#8B5E3C"/><ellipse cx="18" cy="18" rx="8" ry="1.5" fill="none" stroke="#d52222" stroke-width="2"/></svg>
                                 </div>
                                 <h4>Cercinatura</h4>
                                 <p>Incisione ad anello intorno al tronco che interrompe la linfa. Atto doloso che provoca la morte lenta dell'albero.</p>
                             </div>
                             <div class="guida-grid__item">
                                 <div class="guida-grid__item-icon">
-                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fff7ed"/><rect x="15" y="12" width="6" height="18" rx="2" fill="#8B5E3C"/><circle cx="18" cy="10" r="7" fill="#16a34a" opacity="0.4"/><line x1="12" y1="8" x2="24" y2="14" stroke="#ea580c" stroke-width="2"/></svg>
+                                    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fff7ed"/><rect x="15" y="12" width="6" height="18" rx="2" fill="#8B5E3C"/><circle cx="18" cy="10" r="7" fill="#11813b" opacity="0.4"/><line x1="12" y1="8" x2="24" y2="14" stroke="#ea580c" stroke-width="2"/></svg>
                                 </div>
                                 <h4>Potatura selvaggia</h4>
                                 <p>Tagli maldestri che rimuovono porzioni eccessive di chioma: strappi, monconi, tagli non al collare.</p>
@@ -457,7 +458,7 @@ require_once __DIR__ . '/includes/seo.php';
             </div>
             
             <div class="text-center" style="margin-top: 2.5rem; padding-bottom: 1rem;">
-                <p style="font-size: 0.92rem; color: var(--bs-gray-600); margin-bottom: 1rem;">Hai riconosciuto uno di questi danni?</p>
+                <p style="font-size: 0.92rem; color: var(--bs-gray-700); margin-bottom: 1rem;">Hai riconosciuto uno di questi danni?</p>
                 <a href="segnala" class="home-hero__btn" style="font-size: 1rem; padding: 0.85rem 2.5rem;">
                     Crea una segnalazione &rarr;
                 </a>

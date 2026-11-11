@@ -69,12 +69,10 @@ require_once __DIR__ . '/includes/seo.php';
         ],
     ]); ?>
     
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
-    <?php if (defined('RECAPTCHA_SITE_KEY') && RECAPTCHA_SITE_KEY !== ''): ?>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <?php endif; ?>
 </head>
 <body>
 
@@ -276,12 +274,12 @@ require_once __DIR__ . '/includes/seo.php';
                                 La segnalazione comparir&agrave; immediatamente sulla mappa pubblica.
                             </div>
 
-                            <?php if (defined('RECAPTCHA_SITE_KEY') && RECAPTCHA_SITE_KEY !== ''): ?>
-                            <div class="mb-4 d-flex justify-content-center">
-                                <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars(RECAPTCHA_SITE_KEY) ?>"></div>
+                            <?php require_once __DIR__ . '/includes/captcha.php'; if (captcha_enabled()): ?>
+                            <div class=\"mb-4 d-flex justify-content-center\">
+                                <?= captcha_widget() ?>
                             </div>
                             <div class="invalid-feedback d-block text-center" id="errRecaptcha" style="display: none !important;">
-                                Completa la verifica reCAPTCHA prima di inviare.
+                                Completa la verifica anti-spam prima di inviare.
                             </div>
                             <?php endif; ?>
 
@@ -331,7 +329,7 @@ require_once __DIR__ . '/includes/seo.php';
                 <p><strong>Conservazione:</strong> l'indirizzo email verr&agrave; conservato nel database della piattaforma
                    al solo fine di poter certificare l'avvenuto invio del dossier.</p>
                 <p><strong>Cancellazione:</strong> puoi richiedere la cancellazione del tuo indirizzo email in qualsiasi momento
-                   scrivendo a <a href="mailto:privacy@piantando.it">privacy@piantando.it</a>.</p>
+                   scrivendo a <a href="mailto:<?= htmlspecialchars(PRIVACY_EMAIL) ?>"><?= htmlspecialchars(PRIVACY_EMAIL) ?></a>.</p>
                 <p><strong>Titolare del trattamento:</strong> Piantando Societ&agrave; Benefit.</p>
             </div>
             <div class="linfa-modal__footer">
@@ -345,6 +343,7 @@ require_once __DIR__ . '/includes/seo.php';
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
+    <?php require __DIR__ . '/includes/client-config.php'; ?>
     <script src="app.js"></script>
 </body>
 </html>

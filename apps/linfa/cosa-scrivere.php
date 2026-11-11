@@ -16,8 +16,9 @@ require_once __DIR__ . '/includes/seo.php';
         'url'         => BASE_URL . 'cosa-scrivere',
         'type'        => 'article',
     ]); ?>
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -59,7 +60,7 @@ require_once __DIR__ . '/includes/seo.php';
                     </div>
                     <div class="template-card__field">
                         <label>Corpo del messaggio:</label>
-<div class="template-card__copyable template-card__copyable--body" id="corpo-comune">Spett.le [NOME COMUNE],
+<div class="template-card__copyable template-card__copyable--body" id="corpo-comune" tabindex="0" role="region" aria-label="Testo del messaggio">Spett.le [NOME COMUNE],
 
 con la presente, il/la sottoscritto/a [NOME COGNOME], residente in [INDIRIZZO RESIDENZA], C.F. [CODICE FISCALE], in qualit&agrave; di cittadino/a attento/a alla tutela del patrimonio arboreo e del verde urbano, segnala quanto segue.
 
@@ -115,7 +116,7 @@ In fede,
                     </div>
                     <div class="template-card__field">
                         <label>Corpo del messaggio:</label>
-<div class="template-card__copyable template-card__copyable--body" id="corpo-sovrintendenza">Spett.le Soprintendenza [NOME SOPRINTENDENZA],
+<div class="template-card__copyable template-card__copyable--body" id="corpo-sovrintendenza" tabindex="0" role="region" aria-label="Testo del messaggio">Spett.le Soprintendenza [NOME SOPRINTENDENZA],
 
 con la presente, il/la sottoscritto/a [NOME COGNOME], residente in [INDIRIZZO RESIDENZA], C.F. [CODICE FISCALE], segnala un intervento che appare lesivo del patrimonio arboreo e paesaggistico.
 
@@ -163,7 +164,7 @@ In fede,
                     </div>
                     <div class="template-card__field">
                         <label>Corpo del messaggio:</label>
-<div class="template-card__copyable template-card__copyable--body" id="corpo-forze">Spett.le Comando [Polizia Locale di COMUNE / Carabinieri Forestali di PROVINCIA],
+<div class="template-card__copyable template-card__copyable--body" id="corpo-forze" tabindex="0" role="region" aria-label="Testo del messaggio">Spett.le Comando [Polizia Locale di COMUNE / Carabinieri Forestali di PROVINCIA],
 
 il/la sottoscritto/a [NOME COGNOME], nato/a a [LUOGO DI NASCITA] il [DATA DI NASCITA], residente in [INDIRIZZO RESIDENZA], C.F. [CODICE FISCALE], presenta il seguente esposto.
 
@@ -241,7 +242,7 @@ Allegati:
             </div>
             
             <div class="text-center" style="margin-top: 2.5rem; padding-bottom: 1rem;">
-                <p style="font-size: 0.92rem; color: var(--bs-gray-600); margin-bottom: 1rem;">Non hai ancora creato il dossier?</p>
+                <p style="font-size: 0.92rem; color: var(--bs-gray-700); margin-bottom: 1rem;">Non hai ancora creato il dossier?</p>
                 <a href="segnala" class="home-hero__btn" style="font-size: 1rem; padding: 0.85rem 2.5rem;">
                     Crea una segnalazione &rarr;
                 </a>

@@ -9,17 +9,18 @@
     <meta name="language" content="it">
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="https://plasticpull.it/assets/img/favicon.png" type="image/png">
+    <link rel="icon" href="favicon.png" type="image/png">
 
     <!-- Fonts -->
 
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
 
     <style>
         :root {
-            --color-primary: #54A8C7;
+            --color-primary: #2f748e;
             --color-dark: #1a1a1a;
             --color-light: #f5f5f5;
             --color-text: #333;
@@ -191,7 +192,7 @@
             </p>
             <div class="info-box">
                 <p><strong>Piantando Società Benefit s.r.l.</strong></p>
-                <p>Email: <a href="mailto:privacy@piantando.it">privacy@piantando.it</a></p>
+                <p>Email: <a href="mailto:<?= htmlspecialchars(PRIVACY_EMAIL) ?>" style="color: #2f748e;"><?= htmlspecialchars(PRIVACY_EMAIL) ?></a></p>
             </div>
             <h3>1.2 Base Legale del Trattamento</h3>
             <p>
@@ -271,7 +272,7 @@
                 <li><strong>Diritto di non essere sottoposto a decisioni automatizzate:</strong> Esclusivamente basate su decisioni automatizzate</li>
             </ul>
             <p>
-                Per esercitare i suddetti diritti, contattare <a href="mailto:privacy@piantando.it" style="color: var(--color-primary); font-weight: 600;">privacy@piantando.it</a>
+                Per esercitare i suddetti diritti, contattare <a href="mailto:<?= htmlspecialchars(PRIVACY_EMAIL) ?>" style="color: var(--color-primary); font-weight: 600;"><?= htmlspecialchars(PRIVACY_EMAIL) ?></a>
             </p>
         </div>
 
@@ -344,10 +345,10 @@
                 Per qualsiasi domanda riguardante la privacy, il trattamento dei dati, o per esercitare i diritti GDPR:
             </p>
             <p>
-                <strong>Email Privacy:</strong> <a href="mailto:privacy@piantando.it">privacy@piantando.it</a>
+                <strong>Email Privacy:</strong> <a href="mailto:<?= htmlspecialchars(PRIVACY_EMAIL) ?>"><?= htmlspecialchars(PRIVACY_EMAIL) ?></a>
             </p>
             <p>
-                <strong>Email Generale:</strong> <a href="mailto:progetti@piantando.it">progetti@piantando.it</a>
+                <strong>Email Generale:</strong> <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>"><?= htmlspecialchars(CONTACT_EMAIL) ?></a>
             </p>
             <p>
                 <strong>Responsabile:</strong> Piantando Società Benefit s.r.l.

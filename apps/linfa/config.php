@@ -30,6 +30,16 @@ define('DB_PASS', env('DB_PASS', ''));
 define('BASE_URL', env('BASE_URL', 'https://linfa.piantando.it/'));
 
 // ═══════════════════════════════════════════════════════════════
+// INSTANCE IDENTITY (operator, contacts). Defaults: Piantando instance.
+// ═══════════════════════════════════════════════════════════════
+define('OPERATOR_NAME', env('OPERATOR_NAME', 'Piantando Società Benefit'));
+define('OPERATOR_URL', env('OPERATOR_URL', 'https://piantando.it'));
+define('CONTACT_EMAIL', env('CONTACT_EMAIL', 'linfa@piantando.it'));
+define('PRIVACY_EMAIL', env('PRIVACY_EMAIL', 'privacy@piantando.it'));
+// Optional internal copy of every dossier sent to an authority (empty = none).
+define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', 'linfa@piantando.it'));
+
+// ═══════════════════════════════════════════════════════════════
 // AMBIENTE
 // ═══════════════════════════════════════════════════════════════
 define('APP_ENV', env('APP_ENV', 'production'));
@@ -49,10 +59,18 @@ define('UPLOAD_PDF_DIR',          __DIR__ . '/uploads/pdf_public/');
 define('UPLOAD_PDF_PRIVATE_DIR',  __DIR__ . '/uploads/pdf_private/');
 
 // ═══════════════════════════════════════════════════════════════
-// GOOGLE reCAPTCHA v2 — Registra su https://www.google.com/recaptcha/admin
+// ANTI-SPAM (ALTCHA, self-hosted). Empty key disables the check.
+// Generate with: php -r "echo bin2hex(random_bytes(32));"
 // ═══════════════════════════════════════════════════════════════
-define('RECAPTCHA_SITE_KEY', env('RECAPTCHA_SITE_KEY', ''));
-define('RECAPTCHA_SECRET_KEY', env('RECAPTCHA_SECRET_KEY', ''));
+define('ALTCHA_HMAC_KEY', env('ALTCHA_HMAC_KEY', ''));
+
+// ═══════════════════════════════════════════════════════════════
+// MAP AND GEOCODING SERVICES (respect the usage policy of each service)
+// ═══════════════════════════════════════════════════════════════
+define('MAP_TILE_URL', env('MAP_TILE_URL', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'));
+define('MAP_TILE_ATTRIBUTION', env('MAP_TILE_ATTRIBUTION', '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'));
+define('GEOCODER_URL', rtrim(env('GEOCODER_URL', 'https://nominatim.openstreetmap.org'), '/'));
+define('GEOCODER_FALLBACK_URL', rtrim(env('GEOCODER_FALLBACK_URL', 'https://photon.komoot.io'), '/'));
 
 // ═══════════════════════════════════════════════════════════════
 // EMAIL (SMTP) — Compilare per abilitare l'invio email
@@ -61,9 +79,11 @@ define('RECAPTCHA_SECRET_KEY', env('RECAPTCHA_SECRET_KEY', ''));
 // Per PHPMailer: scarica i file in lib/phpmailer/ (vedi README)
 define('SMTP_HOST', env('SMTP_HOST', ''));
 define('SMTP_PORT', (int) env('SMTP_PORT', 587));
+// SMTP_SECURE: starttls (default), smtps, or none (local test relay only).
+define('SMTP_SECURE', env('SMTP_SECURE', ''));
 define('SMTP_USER', env('SMTP_USER', ''));
 define('SMTP_PASS', env('SMTP_PASS', ''));
-define('SMTP_FROM', env('SMTP_FROM', 'noreply@piantando.it'));
+define('SMTP_FROM', env('SMTP_FROM', ''));
 define('SMTP_FROM_NAME', env('SMTP_FROM_NAME', 'LINFA'));
 
 // ═══════════════════════════════════════════════════════════════

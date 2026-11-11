@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Configuration from environment variables with a `.env` loader and `.env.example` per application.
 - Composer manifests for PHPMailer and FPDF.
 - CI: PHP syntax check and secret scanning.
+- Visual theme on top of Bootstrap 5.3 (`assets/theme.css`) reproducing the production appearance, with self-hosted Bootstrap and fonts (Raleway, Libre Franklin, Manrope, OFL-1.1).
 
 ### Removed
 

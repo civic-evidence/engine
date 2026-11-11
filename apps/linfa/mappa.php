@@ -52,11 +52,11 @@ $totale = (int) $stats['totale'];
         ],
     ]); ?>
     
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 </head>
 <body>
 
@@ -106,7 +106,7 @@ $totale = (int) $stats['totale'];
             
             <?php if (empty($segnalazioni)): ?>
             <div class="map-list__empty">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#069999" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#057777" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <p>Nessuna segnalazione ancora.</p>
                 <a href="segnala" class="map-list__empty-btn">Sii il primo a segnalare &rarr;</a>
             </div>
@@ -163,8 +163,8 @@ $totale = (int) $stats['totale'];
         <?php include __DIR__ . '/includes/footer.php'; ?>
     </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <?php require __DIR__ . '/includes/client-config.php'; ?>
+    <script src="assets/leaflet/leaflet.js"></script>
     <script src="map.js"></script>
     
     <script>

@@ -125,7 +125,7 @@
 
     // GPS → indirizzo (reverse geocoding)
     function reverseGeocode(lat, lng) {
-        var url = 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' +
+        var url = window.APP_CONFIG.geocoderUrl + '/reverse?format=json&lat=' +
                   encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lng) +
                   '&zoom=10&addressdetails=1&accept-language=it';
 
@@ -174,7 +174,7 @@
             geoHint.className = 'form-text text-muted';
         }
 
-        var url = 'https://nominatim.openstreetmap.org/search?format=json&q=' +
+        var url = window.APP_CONFIG.geocoderUrl + '/search?format=json&q=' +
                   encodeURIComponent(indirizzo) +
                   '&countrycodes=it&limit=1&addressdetails=1&accept-language=it';
 
@@ -530,14 +530,14 @@
             return;
         }
 
-        // Verifica reCAPTCHA (se presente nella pagina)
-        var recaptchaWidget = document.querySelector('.g-recaptcha');
-        if (recaptchaWidget && typeof grecaptcha !== 'undefined') {
-            var recaptchaResponse = grecaptcha.getResponse();
-            if (!recaptchaResponse) {
+        // Verifica anti-spam ALTCHA (se presente nella pagina)
+        var altchaWidget = document.querySelector('altcha-widget');
+        var altchaField = document.querySelector('input[name="altcha"]');
+        if (altchaWidget) {
+            if (!altchaField || !altchaField.value) {
                 var errRc = document.getElementById('errRecaptcha');
                 if (errRc) errRc.style.setProperty('display', 'block', 'important');
-                mostraAlertMsg('Completa la verifica reCAPTCHA prima di inviare.', 'danger');
+                mostraAlertMsg('Completa la verifica anti-spam prima di inviare.', 'danger');
                 return;
             }
         }
@@ -561,12 +561,9 @@
             }
         }
 
-        // reCAPTCHA token
-        if (typeof grecaptcha !== 'undefined') {
-            var rcResponse = grecaptcha.getResponse();
-            if (rcResponse) {
-                formData.append('g-recaptcha-response', rcResponse);
-            }
+        // Token anti-spam ALTCHA
+        if (altchaField && altchaField.value) {
+            formData.append('altcha', altchaField.value);
         }
 
         selectedFiles.forEach(function (file) {
@@ -608,7 +605,7 @@
                 }
 
                 // Mostra successo con token
-                mostraSuccessoConPec(data.token, data.public_url, data.email_sent);
+                mostraSuccessoConPec(data.token, data.public_url, data.email_sent, data.manage_key);
             } else {
                 mostraAlertMsg('Errore: ' + (data.error || 'Errore sconosciuto.'), 'danger');
             }
@@ -623,7 +620,7 @@
     // =====================================================
     // SCHERMATA SUCCESSO CON TOKEN + PEC
     // =====================================================
-    function mostraSuccessoConPec(token, publicUrl, emailSent) {
+    function mostraSuccessoConPec(token, publicUrl, emailSent, manageKey) {
         form.style.display = 'none';
         stepper.style.display = 'none';
         nascondiAlert();
@@ -694,7 +691,7 @@
                             '&#9888;&#65039; L\'email ordinaria non ha valore legale come la PEC. Per segnalazioni con valore di raccomandata, usa la PEC.' +
                         '</div>' +
                         '<button type="button" class="success-action-card__btn success-action-card__btn--send" id="btnSendEmailComune" ' +
-                            'onclick="inviaEmailComune(\'' + escapeHtml(token) + '\', \'' + escapeHtml(userEmail) + '\', \'' + escapeHtml(pecData.comune.email_ordinaria) + '\', \'' + escapeHtml(pecData.comune.nome_ente) + '\')">' +
+                            'onclick="inviaEmailComune(\'' + escapeHtml(token) + '\', \'' + escapeHtml(manageKey || '') + '\', \'' + escapeHtml(userEmail) + '\', \'' + escapeHtml(pecData.comune.email_ordinaria) + '\', \'' + escapeHtml(pecData.comune.nome_ente) + '\')">' +
                             '&#9993; Invia email al Comune' +
                         '</button>' +
                         '<div id="emailComuneFeedback" style="display:none;"></div>' +
@@ -832,7 +829,7 @@
     };
 
     // Funzione globale per inviare email al comune
-    window.inviaEmailComune = function(token, emailUtente, emailComune, nomeComune) {
+    window.inviaEmailComune = function(token, manageKey, emailUtente, emailComune, nomeComune) {
         var btn = document.getElementById('btnSendEmailComune');
         var feedback = document.getElementById('emailComuneFeedback');
 
@@ -848,6 +845,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 token: token,
+                manage_key: manageKey,
                 email_utente: emailUtente,
                 email_comune: emailComune,
                 nome_comune: nomeComune

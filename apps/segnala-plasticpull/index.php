@@ -9,8 +9,9 @@ require_once __DIR__ . '/config.php';
     <title>PlasticPull</title>
     <meta name="description" content="PlasticPull: piattaforma civica gratuita per segnalare abbandoni di rifiuti con valore legale. Genera dossier PDF e invia alle autorità competenti.">
     <meta name="keywords" content="segnalazione rifiuti abbandonati, discarica abusiva, abbandono rifiuti, bonifica, segnalazione ambientale, PEC comune rifiuti">
-    <link rel="shortcut icon" href="https://plasticpull.it/assets/img/favicon.png" type="image/png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +19,7 @@ require_once __DIR__ . '/config.php';
     <?php $currentPage = 'home'; include __DIR__ . '/includes/navbar.php'; ?>
 
     <!-- Hero semplice -->
-    <section class="home-hero">
+    <section class="home-hero"<?= is_file(__DIR__ . '/img/home.png') ? ' style="--hero-image: url(img/home.png)"' : '' ?>>
         <div class="container">
             <p class="home-hero__label">Piattaforma civica per l'ambiente</p>
             <h1 class="home-hero__title">Segnala i rifiuti<br>abbandonati</h1>
@@ -58,9 +59,9 @@ require_once __DIR__ . '/config.php';
         <div class="container">
             <div class="home-problem__layout">
                 <div class="home-problem__photos">
-                    <img src="img/foto-1.jpg" alt="Rifiuti abbandonati in un'area urbana">
-                    <img src="img/foto-2.jpg" alt="Discarica abusiva in zona rurale">
-                    <img src="img/foto-3.jpg" alt="Rifiuti ingombranti abbandonati in strada">
+                    <?php if (is_file(__DIR__ . '/img/foto-1.jpg')): ?><img src="img/foto-1.jpg" alt="Rifiuti abbandonati in un'area urbana"><?php endif; ?>
+                    <?php if (is_file(__DIR__ . '/img/foto-2.jpg')): ?><img src="img/foto-2.jpg" alt="Discarica abusiva in zona rurale"><?php endif; ?>
+                    <?php if (is_file(__DIR__ . '/img/foto-3.jpg')): ?><img src="img/foto-3.jpg" alt="Rifiuti ingombranti abbandonati in strada"><?php endif; ?>
                 </div>
                 <div class="home-problem__text">
                     <p>

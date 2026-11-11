@@ -17,15 +17,16 @@ require_once __DIR__ . '/includes/seo.php';
         'schema'      => linfa_schema_homepage(),
     ]); ?>
     
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <?php $currentPage = 'home'; include __DIR__ . '/includes/navbar.php'; ?>
     
-    <section class="home-hero">
+    <section class="home-hero"<?= is_file(__DIR__ . '/img/home.png') ? ' style="--hero-image: url(img/home.png)"' : '' ?>>
         <div class="container">
             <p class="home-hero__label">Piattaforma civica open-source</p>
             <h1 class="home-hero__title">Documenta i danni<br>al verde urbano</h1>
@@ -63,9 +64,9 @@ require_once __DIR__ . '/includes/seo.php';
         <div class="container">
             <div class="home-problem__layout">
                 <div class="home-problem__photos">
-                    <img src="img/foto-1.jpg" alt="Operaio su piattaforma che capitozza un albero con motosega">
-                    <img src="img/foto-2.jpg" alt="Alberi capitozzati lungo un viale a Roma">
-                    <img src="img/foto-3.jpg" alt="Area urbana con alberi abbattuti e detriti">
+                    <?php if (is_file(__DIR__ . '/img/foto-1.jpg')): ?><img src="img/foto-1.jpg" alt="Operaio su piattaforma che capitozza un albero con motosega"><?php endif; ?>
+                    <?php if (is_file(__DIR__ . '/img/foto-2.jpg')): ?><img src="img/foto-2.jpg" alt="Alberi capitozzati lungo un viale a Roma"><?php endif; ?>
+                    <?php if (is_file(__DIR__ . '/img/foto-3.jpg')): ?><img src="img/foto-3.jpg" alt="Area urbana con alberi abbattuti e detriti"><?php endif; ?>
                 </div>
                 <div class="home-problem__text">
                     <p>
@@ -165,7 +166,7 @@ require_once __DIR__ . '/includes/seo.php';
             <p><strong>Gratuito, anonimo sulla mappa, aperto a tutti.</strong></p>
             <a href="segnala" class="linfa-welcome__btn">Crea la tua prima segnalazione &rarr;</a>
             <a href="https://t.me/CanaleLinfa" target="_blank" rel="noopener" class="linfa-welcome__tg">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-3px;margin-right:4px;"><circle cx="12" cy="12" r="10" fill="#26A5E4"/><path d="M6.5 12.3l2.1.8 .8 2.6c.1.3.4.3.6.1l1.2-1 2.4 1.8c.4.3.8.1.9-.3l1.6-7.8c.1-.5-.2-.8-.7-.6L6.5 11.5c-.5.2-.5.5 0 .8z" fill="#fff"/></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-3px;margin-right:4px;"><circle cx="12" cy="12" r="10" fill="#167caf"/><path d="M6.5 12.3l2.1.8 .8 2.6c.1.3.4.3.6.1l1.2-1 2.4 1.8c.4.3.8.1.9-.3l1.6-7.8c.1-.5-.2-.8-.7-.6L6.5 11.5c-.5.2-.5.5 0 .8z" fill="#fff"/></svg>
                 Resta aggiornato su Telegram
             </a>
         </div>
