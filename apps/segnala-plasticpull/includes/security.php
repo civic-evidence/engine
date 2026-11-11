@@ -32,13 +32,19 @@ function pp_security_headers()
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('Permissions-Policy: geolocation=(self), camera=(self)');
     header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    $hostOf = static function (string $url): string {
+        $h = parse_url(str_replace(['{s}', '{z}', '{x}', '{y}', '{r}'], ['a', '0', '0', '0', ''], $url), PHP_URL_HOST) ?: '';
+        return preg_replace('/^[a-z]\./', '*.', $h);
+    };
+    $tileHost = defined('MAP_TILE_URL') ? $hostOf(MAP_TILE_URL) : '';
+    $geoHosts = trim((defined('GEOCODER_URL') ? $hostOf(GEOCODER_URL) : '') . ' ' . (defined('GEOCODER_FALLBACK_URL') ? $hostOf(GEOCODER_FALLBACK_URL) : ''));
     $csp  = "default-src 'self'; ";
-    $csp .= "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net unpkg.com www.google.com www.gstatic.com; ";
-    $csp .= "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net unpkg.com; ";
-    $csp .= "img-src 'self' data: blob: https:; ";
-    $csp .= "font-src 'self' cdn.jsdelivr.net; ";
-    $csp .= "connect-src 'self' nominatim.openstreetmap.org www.google.com www.gstatic.com *.basemaps.cartocdn.com *.tile.openstreetmap.org unpkg.com cdnjs.cloudflare.com; ";
-    $csp .= "frame-src www.google.com; ";
+    $csp .= "script-src 'self' 'unsafe-inline'; ";
+    $csp .= "style-src 'self' 'unsafe-inline'; ";
+    $csp .= "img-src 'self' data: blob: $tileHost; ";
+    $csp .= "font-src 'self'; ";
+    $csp .= "connect-src 'self' $geoHosts; ";
+    $csp .= "worker-src 'self' blob:; ";
     $csp .= "frame-ancestors 'self'";
     header("Content-Security-Policy: $csp");
 }

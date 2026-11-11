@@ -309,24 +309,24 @@ function status_badge($s) {
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Manrope', sans-serif; color: #343F52; background: #f5f7fa; }
         .pp-nav { background: #21262C; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-        .pp-nav-brand { font-size: 18px; font-weight: 700; color: #54A8C7; }
+        .pp-nav-brand { font-size: 18px; font-weight: 700; color: #7cc0d9; }
         .pp-nav-links { display: flex; gap: 18px; align-items: center; list-style: none; }
         .pp-nav-links a, .pp-nav-links button { color: #CACACA; text-decoration: none; font-size: 14px; background: none; border: none; cursor: pointer; font-family: inherit; }
-        .pp-nav-links a:hover, .pp-nav-links button:hover { color: #54A8C7; }
+        .pp-nav-links a:hover, .pp-nav-links button:hover { color: #2f748e; }
         .wrap { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
         .tabs { display: flex; gap: 0; border-bottom: 2px solid #e0e0e0; margin-bottom: 24px; }
         .tab-btn { padding: 10px 20px; cursor: pointer; border: none; background: none; font-size: 14px; font-weight: 600; color: #60697B; border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: inherit; }
-        .tab-btn.active { color: #54A8C7; border-bottom-color: #54A8C7; }
+        .tab-btn.active { color: #2f748e; border-bottom-color: #2f748e; }
         .tab { display: none; }
         .tab.active { display: block; }
         .card { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.05); }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 13px; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; font-family: inherit; }
-        .form-group input:focus, .form-group select:focus { outline: none; border-color: #54A8C7; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #2f748e; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .btn { display: inline-block; padding: 8px 18px; border: none; border-radius: 5px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
-        .btn-primary { background: #54A8C7; color: #fff; }
+        .btn-primary { background: #2f748e; color: #fff; }
         .btn-danger { background: #dc3545; color: #fff; }
         .btn-secondary { background: #6c757d; color: #fff; }
         .btn-sm { padding: 5px 10px; font-size: 12px; }
@@ -340,7 +340,7 @@ function status_badge($s) {
         .alert-ok { background: #d4edda; color: #155724; }
         .alert-err { background: #f8d7da; color: #842029; }
         .login-box { max-width: 400px; margin: 60px auto; }
-        .login-brand { text-align: center; font-size: 22px; font-weight: 700; color: #54A8C7; margin-bottom: 24px; }
+        .login-brand { text-align: center; font-size: 22px; font-weight: 700; color: #2f748e; margin-bottom: 24px; }
         footer { text-align: center; padding: 18px; font-size: 12px; color: #60697B; border-top: 1px solid #e0e0e0; margin-top: 40px; }
         @media(max-width:768px) { .form-row { grid-template-columns: 1fr; } .pp-nav { flex-direction: column; gap: 10px; } }
     </style>
@@ -579,7 +579,7 @@ function status_badge($s) {
                         <?php foreach ($pecList as $p): ?>
                         <tr>
                             <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="<?php echo htmlspecialchars($p['nome_ente']); ?>"><?php echo htmlspecialchars($p['nome_ente']); ?></td>
-                            <td style="word-break:break-all;"><a href="mailto:<?php echo htmlspecialchars($p['pec']); ?>" style="color:#54A8C7;text-decoration:none;"><?php echo htmlspecialchars($p['pec']); ?></a></td>
+                            <td style="word-break:break-all;"><a href="mailto:<?php echo htmlspecialchars($p['pec']); ?>" style="color:#2f748e;text-decoration:none;"><?php echo htmlspecialchars($p['pec']); ?></a></td>
                             <td style="word-break:break-all;"><?php echo htmlspecialchars($p['email_ordinaria'] ?: '-'); ?></td>
                             <td><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:12px;background:<?php echo $p['tipo_ente'] === 'comune' ? '#d4edda;color:#155724' : '#cce5ff;color:#004085'; ?>;"><?php echo ucfirst(htmlspecialchars($p['tipo_ente'])); ?></span></td>
                             <td><?php echo htmlspecialchars($p['provincia']); ?></td>
@@ -602,7 +602,7 @@ function status_badge($s) {
                 <div style="display:flex;gap:4px;margin-top:12px;flex-wrap:wrap;">
                     <?php for ($i = 1; $i <= min($totalPagesPec, 20); $i++): ?>
                         <a href="?tab=pec&page=<?php echo $i; ?><?php echo $search_pec ? '&q=' . urlencode($search_pec) : ''; ?><?php echo $filter_tipo ? '&tipo_filter=' . urlencode($filter_tipo) : ''; ?>"
-                           style="display:inline-block;padding:5px 10px;border-radius:4px;font-size:12px;text-decoration:none;<?php echo $i === $page_pec ? 'background:#54A8C7;color:#fff;' : 'background:#f0f0f0;color:#333;'; ?>"><?php echo $i; ?></a>
+                           style="display:inline-block;padding:5px 10px;border-radius:4px;font-size:12px;text-decoration:none;<?php echo $i === $page_pec ? 'background:#2f748e;color:#fff;' : 'background:#f0f0f0;color:#333;'; ?>"><?php echo $i; ?></a>
                     <?php endfor; ?>
                     <?php if ($totalPagesPec > 20): ?>
                         <span style="padding:5px;">...</span>

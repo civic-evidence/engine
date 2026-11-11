@@ -20,7 +20,7 @@ $currentPage = 'comune';
         'description' => 'Informazioni per i Comuni che ricevono segnalazioni di danni al verde urbano tramite LINFA.',
         'url'         => BASE_URL . 'comune',
     ]); ?>
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
@@ -89,12 +89,12 @@ $currentPage = 'comune';
                         pertinente (ordinanza, perizia agronomica, autorizzazione paesaggistica, ecc.).
                     </p>
                     <div style="background: #f8f9fa; border-radius: 6px; padding: 16px; margin-top: 1rem;">
-                        <h3 style="font-size: 0.95rem; color: #069999; font-weight: 600; margin-bottom: 0.5rem;">Cosa consigliamo:</h3>
+                        <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin-bottom: 0.5rem;">Cosa consigliamo:</h3>
                         <ol style="font-size: 0.85rem; color: #333; line-height: 1.8; padding-left: 1.5rem; margin: 0;">
                             <li><strong>Rispondete al cittadino</strong> spiegando se l&rsquo;intervento &egrave; stato autorizzato e da quale atto (ordinanza, delibera, ecc.)</li>
                             <li>Se l&rsquo;intervento era a norma, <strong>allegate la documentazione</strong> (copia dell&rsquo;ordinanza, perizia agronomica, ecc.)</li>
                             <li>Se l&rsquo;intervento non era autorizzato, avviate le verifiche interne e comunicate l&rsquo;esito al cittadino</li>
-                            <li>In caso di dubbi sulla piattaforma, contattateci a <a href="mailto:linfa@piantando.it" style="color:#069999;">linfa@piantando.it</a></li>
+                            <li>In caso di dubbi sulla piattaforma, contattateci a <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a></li>
                         </ol>
                     </div>
                 </div>
@@ -152,7 +152,7 @@ $currentPage = 'comune';
                     </p>
                     <p style="font-size: 0.88rem; line-height: 1.8; color: #333;">
                         Se ritenete che una segnalazione sia palesemente falsa o diffamatoria, vi invitiamo a contattarci
-                        all&rsquo;indirizzo <a href="mailto:linfa@piantando.it" style="color:#069999;">linfa@piantando.it</a>
+                        all&rsquo;indirizzo <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a>
                         e valuteremo il caso specifico.
                     </p>
                 </div>
@@ -161,11 +161,11 @@ $currentPage = 'comune';
             <div class="card border-0 shadow-sm mb-5" style="background: #f0fdf4; border: 1px solid #bbf7d0 !important;">
                 <div class="card-body p-4 text-center">
                     <h2 style="font-size: 1.1rem; color: #1a3a2a; font-weight: 700; margin-bottom: 0.5rem;">Hai bisogno di parlare con noi?</h2>
-                    <p style="font-size: 0.88rem; color: var(--bs-gray-600); margin-bottom: 1rem;">
+                    <p style="font-size: 0.88rem; color: var(--bs-gray-700); margin-bottom: 1rem;">
                         Per qualsiasi chiarimento, siamo a disposizione. Vi chiediamo per&ograve; di <strong>rispondere prima ai cittadini</strong>
                         che vi hanno scritto.
                     </p>
-                    <a href="mailto:linfa@piantando.it" class="home-hero__btn" style="font-size: 0.88rem;">Scrivici: linfa@piantando.it</a>
+                    <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" class="home-hero__btn" style="font-size: 0.88rem;">Scrivici: <?= htmlspecialchars(CONTACT_EMAIL) ?></a>
                 </div>
             </div>
 

@@ -52,57 +52,9 @@ $tipi = [
     'altro'       => 'Altro',
 ];
 
-// PEC lookup tramite reverse geocoding
-$pecComune = null;
-$comuneNome = '';
-if ($report && $report['lat'] && $report['lng']) {
-    try {
-        $nominatimUrl = 'https://nominatim.openstreetmap.org/reverse?format=json'
-            . '&lat=' . urlencode($report['lat'])
-            . '&lon=' . urlencode($report['lng'])
-            . '&zoom=10&addressdetails=1&accept-language=it';
-
-        $ctx = stream_context_create([
-            'http' => [
-                'header' => "User-Agent: PlasticPull/1.0\r\n",
-                'timeout' => 5,
-            ]
-        ]);
-        $geoJson = @file_get_contents($nominatimUrl, false, $ctx);
-
-        if ($geoJson) {
-            $geoData = json_decode($geoJson, true);
-            if (isset($geoData['address'])) {
-                $addr = $geoData['address'];
-                $comuneNome = $addr['city'] ?? $addr['town'] ?? $addr['village'] ?? $addr['municipality'] ?? '';
-            }
-        }
-
-        if (!$comuneNome) {
-            $parti = array_map('trim', explode(',', $report['indirizzo']));
-            if (count($parti) >= 2) {
-                $comuneNome = $parti[1];
-            }
-        }
-
-        if ($comuneNome) {
-            $stmtPec = $pdo->prepare("
-                SELECT nome_ente, pec, email_ordinaria, tipo_ente, provincia
-                FROM enti_pec
-                WHERE tipo_ente = 'comune'
-                  AND (nome_ente LIKE ? OR nome_ente LIKE ?)
-                ORDER BY CASE WHEN nome_ente LIKE ? THEN 0 ELSE 1 END, nome_ente ASC
-                LIMIT 1
-            ");
-            $likeExact = 'Comune di ' . $comuneNome;
-            $likePartial = '%' . $comuneNome . '%';
-            $stmtPec->execute([$likeExact, $likePartial, $likeExact]);
-            $pecComune = $stmtPec->fetch();
-        }
-    } catch (Exception $e) {
-        error_log('PP PEC lookup error: ' . $e->getMessage());
-    }
-}
+// Comune competente (geocodifica inversa, poi indirizzo)
+require_once __DIR__ . '/includes/enti.php';
+$pecComune = $report ? pp_find_comune_ente($pdo, $report) : null;
 
 // Conta email inviate
 $emailsSent = 0;
@@ -134,13 +86,12 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     <meta property="og:site_name" content="PlasticPull">
     <meta property="og:locale" content="it_IT">
     <?php endif; ?>
-    <link rel="shortcut icon" href="https://plasticpull.it/assets/img/favicon.png" type="image/png">
+    <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
     <?php if ($report): ?>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="assets/leaflet/leaflet.css">
     <?php endif; ?>
 </head>
 <body>
@@ -183,7 +134,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                 <div class="col-md-6">
                     <div class="card h-100 border-0 shadow-sm">
                         <div class="card-body">
-                            <h3 class="h6 fw-bold mb-3" style="color: #54A8C7;">Dettagli</h3>
+                            <h3 class="h6 fw-bold mb-3" style="color: #2f748e;">Dettagli</h3>
                             <table class="table table-sm table-borderless mb-0" style="font-size: 0.85rem;">
                                 <tr><td class="fw-medium text-muted" style="width:40%">Token</td><td><code><?= htmlspecialchars($report['token']) ?></code></td></tr>
                                 <tr><td class="fw-medium text-muted">Tipo</td><td><?= htmlspecialchars($tipi[$report['tipo_rifiuto']] ?? $report['tipo_rifiuto']) ?></td></tr>
@@ -200,7 +151,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                 <div class="col-md-6">
                     <div class="card h-100 border-0 shadow-sm">
                         <div class="card-body">
-                            <h3 class="h6 fw-bold mb-3" style="color: #54A8C7;">Note</h3>
+                            <h3 class="h6 fw-bold mb-3" style="color: #2f748e;">Note</h3>
                             <p class="mb-0" style="font-size: 0.85rem; color: #60697B;">
                                 <?= $report['note'] ? nl2br(htmlspecialchars($report['note'])) : '<em>Nessuna nota aggiuntiva.</em>' ?>
                             </p>
@@ -216,7 +167,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                 if (is_array($decoded)) $photos = $decoded;
             }
             if (!empty($photos)): ?>
-            <h3 class="h5 fw-bold mb-3" style="color: #54A8C7;">Documentazione fotografica</h3>
+            <h3 class="h5 fw-bold mb-3" style="color: #2f748e;">Documentazione fotografica</h3>
             <div class="segnalazione-photos mb-5">
                 <?php foreach ($photos as $photo): ?>
                 <div class="segnalazione-photos__item">
@@ -255,7 +206,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <?php if ($pecComune && !empty($pecComune['email_ordinaria'])): ?>
             <div class="card border-0 shadow-sm mb-4" id="inviaEmailCard">
                 <div class="card-body p-4">
-                    <h3 class="h6 fw-bold mb-1" style="color: #54A8C7;">Invia anche tu una segnalazione al Comune</h3>
+                    <h3 class="h6 fw-bold mb-1" style="color: #2f748e;">Invia anche tu una segnalazione al Comune</h3>
                     <p style="font-size: 0.8rem; color: #60697B; margin-bottom: 0.5rem;">
                         Compila i campi e invia una email a <strong><?= htmlspecialchars($pecComune['nome_ente']) ?></strong>
                         per segnalare lo stesso problema. Pi&ugrave; cittadini segnalano, maggiore &egrave; l'impatto.
@@ -286,11 +237,11 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                                    maxlength="16" placeholder="RSSMRA85M01H501Z" style="text-transform:uppercase;">
                         </div>
                         <div class="mb-3">
-                            <div class="g-recaptcha" data-sitekey="<?= RECAPTCHA_SITE_KEY ?>"></div>
+                            <?php require_once __DIR__ . '/includes/captcha.php'; echo captcha_widget(); ?>
                         </div>
                         <div id="visitorEmailFeedback" style="display:none; font-size:0.82rem; margin-bottom:0.75rem;"></div>
                         <button type="submit" id="visitorEmailBtn" class="btn btn-sm fw-bold"
-                                style="background:#54A8C7;color:#fff;padding:0.5rem 1.5rem;border-radius:2rem;">
+                                style="background:#2f748e;color:#fff;padding:0.5rem 1.5rem;border-radius:2rem;">
                             Invia email a <?= htmlspecialchars($pecComune['nome_ente']) ?>
                         </button>
                     </form>
@@ -314,7 +265,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             <div class="alert alert-light mb-5" style="font-size: 0.8rem; border: 1px solid #dee2e6;">
                 <strong>Riferimenti normativi:</strong>
                 Art. 192 D.Lgs. 152/2006 &middot; Art. 255-256 &middot; L. 68/2015 (ecoreati)
-                <a href="guida" class="fw-medium" style="color:#54A8C7;">Approfondisci &rarr;</a>
+                <a href="guida" class="fw-medium" style="color:#2f748e;">Approfondisci &rarr;</a>
             </div>
 
             <div class="text-center mb-5">
@@ -330,9 +281,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
 <?php if ($report): ?>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <?php require __DIR__ . '/includes/client-config.php'; ?>
+    <script src="assets/leaflet/leaflet.js"></script>
     <script>
     (function () {
         var lat = <?= (float) $report['lat'] ?>;
@@ -341,8 +291,8 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             zoomControl: false, scrollWheelZoom: false, dragging: false,
             touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false
         }).setView([lat, lng], 16);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+        L.tileLayer(window.APP_CONFIG.tileUrl, {
+            attribution: window.APP_CONFIG.tileAttribution,
             subdomains: 'abcd', maxZoom: 20
         }).addTo(map);
         L.marker([lat, lng]).addTo(map)
@@ -373,13 +323,14 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
         var cognome = document.getElementById('vis_cognome').value.trim();
         var cf = document.getElementById('vis_cf').value.trim().toUpperCase();
         var captchaResponse = '';
-        try { captchaResponse = grecaptcha.getResponse(); } catch(ex) {}
+        var altchaField = document.querySelector('input[name="altcha"]');
+        captchaResponse = altchaField ? altchaField.value : '';
 
         if (!nome || !cognome || !cf) {
             fb.style.display = 'block'; fb.style.color = '#dc3545';
             fb.textContent = 'Compila tutti i campi.'; return false;
         }
-        if (!captchaResponse) {
+        if (document.querySelector('altcha-widget') && !captchaResponse) {
             fb.style.display = 'block'; fb.style.color = '#dc3545';
             fb.textContent = 'Completa il captcha prima di inviare.'; return false;
         }
@@ -395,27 +346,27 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
         data.append('nome', nome);
         data.append('cognome', cognome);
         data.append('codice_fiscale', cf);
-        data.append('g-recaptcha-response', captchaResponse);
+        data.append('altcha', captchaResponse);
 
         fetch('api/send_email_visitor.php', { method: 'POST', body: data })
         .then(function(r) { return r.json(); })
         .then(function(json) {
             if (json.success) {
-                fb.style.display = 'block'; fb.style.color = '#16a34a';
+                fb.style.display = 'block'; fb.style.color = '#11813b';
                 fb.innerHTML = '<strong>Email inviata!</strong> ' + json.message;
-                btn.textContent = 'Email inviata'; btn.style.background = '#16a34a';
+                btn.textContent = 'Email inviata'; btn.style.background = '#11813b';
             } else {
                 fb.style.display = 'block'; fb.style.color = '#dc3545';
                 fb.textContent = json.error || 'Errore.';
                 btn.disabled = false; btn.textContent = 'Riprova';
-                try { grecaptcha.reset(); } catch(ex) {}
+                try { document.querySelector('altcha-widget').reset(); } catch(ex) {}
             }
         })
         .catch(function() {
             fb.style.display = 'block'; fb.style.color = '#dc3545';
             fb.textContent = 'Errore di rete.';
             btn.disabled = false; btn.textContent = 'Riprova';
-            try { grecaptcha.reset(); } catch(ex) {}
+            try { document.querySelector('altcha-widget').reset(); } catch(ex) {}
         });
         return false;
     }

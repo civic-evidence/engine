@@ -116,42 +116,14 @@ class LinfaPDF extends FPDF
 }
 
 // ─────────────────────────────────────────────────────────────
-// 0. Verifica reCAPTCHA (se configurato)
+// 0. Verifica anti-spam ALTCHA (se configurata)
 // ─────────────────────────────────────────────────────────────
-if (defined('RECAPTCHA_SECRET_KEY') && RECAPTCHA_SECRET_KEY !== '') {
-    $recaptchaResponse = $_POST['g-recaptcha-response'] ?? '';
-    if (empty($recaptchaResponse)) {
-        http_response_code(400);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => 'Completa la verifica reCAPTCHA.']);
-        exit;
-    }
-
-    $verifyUrl = 'https://www.google.com/recaptcha/api/siteverify';
-    $verifyData = http_build_query([
-        'secret'   => RECAPTCHA_SECRET_KEY,
-        'response' => $recaptchaResponse,
-        'remoteip' => $_SERVER['REMOTE_ADDR'] ?? ''
-    ]);
-
-    $ctx = stream_context_create([
-        'http' => [
-            'method'  => 'POST',
-            'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
-            'content' => $verifyData,
-            'timeout' => 10
-        ]
-    ]);
-
-    $verifyResult = @file_get_contents($verifyUrl, false, $ctx);
-    $recaptchaData = $verifyResult ? json_decode($verifyResult, true) : null;
-
-    if (!$recaptchaData || empty($recaptchaData['success'])) {
-        http_response_code(400);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => 'Verifica reCAPTCHA fallita. Riprova.']);
-        exit;
-    }
+require_once __DIR__ . '/../includes/captcha.php';
+if (!captcha_verify($_POST['altcha'] ?? null)) {
+    http_response_code(400);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => 'Verifica anti-spam non riuscita. Riprova.']);
+    exit;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -472,12 +444,12 @@ $luogo = ['comune' => null, 'comune_slug' => null, 'provincia' => null,
 try {
     $ctx = stream_context_create(['http' => [
         'timeout' => 6,
-        'header'  => "User-Agent: Piantando-LINFA/1.0 (progetti@piantando.it)\r\n",
+        'header'  => "User-Agent: LINFA/1.0 (" . CONTACT_EMAIL . ")\r\n",
     ]]);
     $rev = @file_get_contents(
         // zoom=10 restituisce il comune, zoom=14 la frazione: con 14 una
         // segnalazione a Rovate finiva su "Rovate" invece che su Carnago.
-        'https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10'
+        GEOCODER_URL . '/reverse?format=jsonv2&zoom=10'
         . '&addressdetails=1&accept-language=it&lat=' . urlencode($lat) . '&lon=' . urlencode($lng),
         false, $ctx
     );
@@ -513,12 +485,15 @@ try {
 try {
     $expiryDays = (int) linfa_get_setting($pdo, 'report_expiry_days', 30);
 
+    // Secret returned once to the reporter; required to send the dossier to an authority.
+    $manageKey = bin2hex(random_bytes(16));
     $stmt = $pdo->prepare('
-        INSERT INTO reports (token, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_danno, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count, comune, comune_slug, provincia, provincia_sigla, regione, cap)
-        VALUES (:token, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_danno, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0, :comune, :comune_slug, :provincia, :provincia_sigla, :regione, :cap)
+        INSERT INTO reports (token, manage_key_hash, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_danno, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count, comune, comune_slug, provincia, provincia_sigla, regione, cap)
+        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_danno, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0, :comune, :comune_slug, :provincia, :provincia_sigla, :regione, :cap)
     ');
     $stmt->execute([
         ':token'      => $token,
+        ':manage_key_hash' => hash('sha256', $manageKey),
         ':nome'       => $nome,
         ':cognome'    => $cognome,
         ':cf'         => $codice_fiscale,
@@ -608,7 +583,7 @@ if ($email) {
             // Corpo
             . '<div style="padding:24px;border:1px solid #e0e0e0;border-top:none;">'
             . '<h2 style="color:#1a3a2a;font-size:18px;margin-bottom:8px;">Segnalazione registrata con successo</h2>'
-            . '<p style="font-size:14px;">Il tuo dossier privato con token <strong style="font-family:monospace;color:#069999;">' . htmlspecialchars($token) . '</strong> &egrave; allegato a questa email in formato PDF.</p>'
+            . '<p style="font-size:14px;">Il tuo dossier privato con token <strong style="font-family:monospace;color:#057777;">' . htmlspecialchars($token) . '</strong> &egrave; allegato a questa email in formato PDF.</p>'
             // Riepilogo
             . '<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">'
             . '<tr style="background:#f0fdf4;"><td style="padding:8px 12px;font-weight:bold;border:1px solid #d1e7dd;width:150px;">Token</td>'
@@ -618,7 +593,7 @@ if ($email) {
             . '<tr><td style="padding:8px 12px;font-weight:bold;border:1px solid #d1e7dd;">Data</td><td style="padding:8px 12px;border:1px solid #d1e7dd;">' . $data_segn . '</td></tr>'
             . '<tr style="background:#f0fdf4;"><td style="padding:8px 12px;font-weight:bold;border:1px solid #d1e7dd;">Coordinate</td><td style="padding:8px 12px;border:1px solid #d1e7dd;">' . $lat . ', ' . $lng . '</td></tr>'
             . '</table>'
-            . '<p style="margin:16px 0;"><a href="' . htmlspecialchars($urlPub) . '" style="display:inline-block;background:#069999;color:#fff;padding:10px 24px;text-decoration:none;border-radius:6px;font-weight:bold;font-size:14px;">Vedi segnalazione pubblica &rarr;</a></p>'
+            . '<p style="margin:16px 0;"><a href="' . htmlspecialchars($urlPub) . '" style="display:inline-block;background:#057777;color:#fff;padding:10px 24px;text-decoration:none;border-radius:6px;font-weight:bold;font-size:14px;">Vedi segnalazione pubblica &rarr;</a></p>'
             // Sezione: COME PROCEDERE
             . '<hr style="border:none;border-top:2px solid #1a3a2a;margin:28px 0 20px;">'
             . '<h3 style="color:#1a3a2a;font-size:16px;margin-bottom:12px;">Come segnalare il danno alle autorit&agrave;</h3>'
@@ -630,14 +605,14 @@ if ($email) {
             . 'Trovi gli indirizzi PEC sulla pagina della tua segnalazione.</p>'
             . '</div>'
             // Opzione 2: Email ordinaria
-            . '<div style="background:#f8f9fa;border-left:4px solid #069999;padding:12px 16px;margin:12px 0;border-radius:0 4px 4px 0;">'
-            . '<h4 style="margin:0 0 6px;font-size:14px;color:#069999;">2. Invio tramite email ordinaria</h4>'
+            . '<div style="background:#f8f9fa;border-left:4px solid #057777;padding:12px 16px;margin:12px 0;border-radius:0 4px 4px 0;">'
+            . '<h4 style="margin:0 0 6px;font-size:14px;color:#057777;">2. Invio tramite email ordinaria</h4>'
             . '<p style="margin:0;font-size:13px;color:#555;">Puoi inviare la segnalazione anche via email ordinaria. Non ha valore legale di raccomandata, ma il Comune &egrave; comunque tenuto a rispondere ai sensi della Legge 241/1990.</p>'
             . '</div>'
             // Opzione 3: Dalla pagina
             . '<div style="background:#f8f9fa;border-left:4px solid #6fbe95;padding:12px 16px;margin:12px 0;border-radius:0 4px 4px 0;">'
             . '<h4 style="margin:0 0 6px;font-size:14px;color:#1a3a2a;">3. Invio diretto dalla pagina LINFA</h4>'
-            . '<p style="margin:0;font-size:13px;color:#555;">Dalla <a href="' . htmlspecialchars($urlPub) . '" style="color:#069999;">pagina della tua segnalazione</a> puoi inviare l\'email direttamente al Comune con un click.</p>'
+            . '<p style="margin:0;font-size:13px;color:#555;">Dalla <a href="' . htmlspecialchars($urlPub) . '" style="color:#057777;">pagina della tua segnalazione</a> puoi inviare l\'email direttamente al Comune con un click.</p>'
             . '</div>'
             // Testo suggerito per l'oggetto
             . '<hr style="border:none;border-top:1px solid #e0e0e0;margin:24px 0 16px;">'
@@ -668,7 +643,7 @@ if ($email) {
             . '<div style="background:#f8f9fa;padding:16px 24px;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 8px 8px;">'
             . '<p style="font-size:11px;color:#888;margin:0;">Questo messaggio &egrave; stato inviato perch&eacute; hai acconsentito a ricevere il PDF della tua segnalazione. '
             . 'Non utilizziamo la tua email per altri scopi.<br>'
-            . '<a href="' . htmlspecialchars(BASE_URL) . '" style="color:#069999;">LINFA</a> &mdash; Piattaforma civica promossa da <a href="https://piantando.it" style="color:#069999;">Piantando Societ&agrave; Benefit</a>.</p>'
+            . '<a href="' . htmlspecialchars(BASE_URL) . '" style="color:#057777;">LINFA</a> &mdash; Piattaforma civica promossa da <a href="' . htmlspecialchars(OPERATOR_URL) . '" style="color:#057777;">' . htmlspecialchars(OPERATOR_NAME) . '</a>.</p>'
             . '</div></body></html>';
 
         $sent = $mailer->send(
@@ -698,6 +673,7 @@ header('Content-Type: application/json; charset=utf-8');
 echo json_encode([
     'success'      => true,
     'token'        => $token,
+    'manage_key'   => $manageKey,
     'public_url'   => $publicUrl,
     'email_sent'   => (bool) $emailSent,
     'pdf'          => base64_encode($pdfContent),

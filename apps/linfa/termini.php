@@ -20,7 +20,7 @@ $currentPage = 'termini';
         'url'         => BASE_URL . 'termini',
     ]); ?>
     <meta name="description" content="Termini e condizioni d'uso della piattaforma LINFA per la segnalazione di danni al verde urbano.">
-    <link rel="icon" href="https://piantando.it/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/theme.css">
     <link rel="stylesheet" href="style.css">
@@ -47,8 +47,8 @@ $currentPage = 'termini';
                     <div style="background: #f0fdf4; border-left: 4px solid #1a3a2a; padding: 12px 16px; border-radius: 0 4px 4px 0; margin-bottom: 1rem;">
                         <strong>Piantando Societ&agrave; Benefit</strong><br>
                         Sede legale: Milano (MI), Italia<br>
-                        Email: <a href="mailto:linfa@piantando.it" style="color:#069999;">linfa@piantando.it</a><br>
-                        Sito web: <a href="https://piantando.it" target="_blank" rel="noopener" style="color:#069999;">piantando.it</a>
+                        Email: <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a><br>
+                        Sito web: <a href="<?= htmlspecialchars(OPERATOR_URL) ?>" target="_blank" rel="noopener" style="color:#057777;"><?= htmlspecialchars(preg_replace("#^https?://#", "", OPERATOR_URL)) ?></a>
                     </div>
                     <p>Piantando Societ&agrave; Benefit &egrave; il Titolare del trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003 (Codice Privacy), come modificato dal D.Lgs. 101/2018.</p>
 
@@ -87,7 +87,7 @@ $currentPage = 'termini';
                     <p>La Piattaforma &egrave; fornita <strong>&ldquo;cos&igrave; com&rsquo;&egrave;&rdquo; (as is)</strong> senza garanzie di alcun tipo, esplicite o implicite, incluse, a titolo esemplificativo, garanzie di commerciabilit&agrave;, idoneit&agrave; a uno scopo particolare o non violazione di diritti di terzi.</p>
 
                     <h2 style="font-size: 1.1rem; color: #1a3a2a; font-weight: 700; margin: 1.5rem 0 1rem;">5. Trattamento dei Dati Personali</h2>
-                    <h3 style="font-size: 0.95rem; color: #069999; font-weight: 600; margin: 1rem 0 0.5rem;">5.1 Dati raccolti</h3>
+                    <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.1 Dati raccolti</h3>
                     <p>La Piattaforma raccoglie <strong>esclusivamente i dati strettamente necessari</strong> al funzionamento del servizio:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li><strong>Dati identificativi del segnalante:</strong> nome, cognome, codice fiscale — necessari per conferire valore legale alla segnalazione;</li>
@@ -95,7 +95,7 @@ $currentPage = 'termini';
                         <li><strong>Dati della segnalazione:</strong> tipo di danno, indirizzo, coordinate GPS, note descrittive, fotografie;</li>
                         <li><strong>Dati tecnici:</strong> indirizzo IP (per il rate limiting e la prevenzione di abusi), non conservato permanentemente.</li>
                     </ul>
-                    <h3 style="font-size: 0.95rem; color: #069999; font-weight: 600; margin: 1rem 0 0.5rem;">5.2 Finalit&agrave; del trattamento</h3>
+                    <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.2 Finalit&agrave; del trattamento</h3>
                     <p>I dati sono trattati per le seguenti finalit&agrave;:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li>generazione del dossier PDF della segnalazione;</li>
@@ -103,9 +103,9 @@ $currentPage = 'termini';
                         <li>invio del dossier via email al segnalante (se richiesto);</li>
                         <li>invio di segnalazioni agli enti competenti (su espressa richiesta dell&rsquo;utente).</li>
                     </ul>
-                    <h3 style="font-size: 0.95rem; color: #069999; font-weight: 600; margin: 1rem 0 0.5rem;">5.3 Base giuridica</h3>
+                    <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.3 Base giuridica</h3>
                     <p>Il trattamento dei dati &egrave; fondato sul <strong>consenso esplicito dell&rsquo;interessato</strong> (art. 6, par. 1, lett. a) del GDPR) e sul <strong>legittimo interesse</strong> del Titolare (art. 6, par. 1, lett. f) del GDPR) nella misura in cui il servizio persegue finalit&agrave; di interesse collettivo (tutela dell&rsquo;ambiente e del patrimonio arboreo).</p>
-                    <h3 style="font-size: 0.95rem; color: #069999; font-weight: 600; margin: 1rem 0 0.5rem;">5.4 Conservazione dei dati</h3>
+                    <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.4 Conservazione dei dati</h3>
                     <p><strong>Non conserviamo dati personali oltre lo stretto necessario.</strong> In particolare:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li>I dati identificativi (nome, cognome, CF) sono conservati nel database <strong>esclusivamente</strong> per generare il dossier PDF e consentire la tracciabilit&agrave; della segnalazione. Non vengono mai mostrati pubblicamente;</li>
@@ -113,13 +113,13 @@ $currentPage = 'termini';
                         <li>Le segnalazioni approvate restano sulla mappa in forma anonima;</li>
                         <li>Gli indirizzi IP usati per il rate limiting vengono eliminati automaticamente.</li>
                     </ul>
-                    <h3 style="font-size: 0.95rem; color: #069999; font-weight: 600; margin: 1rem 0 0.5rem;">5.5 Trasferimento a terzi</h3>
+                    <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.5 Trasferimento a terzi</h3>
                     <p>I dati personali <strong>non vengono venduti, ceduti o condivisi con terze parti</strong> per finalit&agrave; commerciali o di profilazione. I dati vengono comunicati a terzi esclusivamente nei seguenti casi:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li>invio della segnalazione all&rsquo;ente competente (Comune, Sovrintendenza), <strong>su esplicita richiesta e conferma dell&rsquo;utente</strong>;</li>
                         <li>obblighi di legge o richieste dell&rsquo;autorit&agrave; giudiziaria.</li>
                     </ul>
-                    <h3 style="font-size: 0.95rem; color: #069999; font-weight: 600; margin: 1rem 0 0.5rem;">5.6 Diritti dell&rsquo;interessato</h3>
+                    <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.6 Diritti dell&rsquo;interessato</h3>
                     <p>Ai sensi degli artt. 15-22 del GDPR, l&rsquo;interessato ha diritto di:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li>accedere ai propri dati personali;</li>
@@ -129,14 +129,14 @@ $currentPage = 'termini';
                         <li>richiedere la portabilit&agrave; dei dati;</li>
                         <li>revocare il consenso in qualsiasi momento, senza pregiudizio per la liceit&agrave; del trattamento basato sul consenso prestato prima della revoca.</li>
                     </ul>
-                    <p>Per esercitare i propri diritti, l&rsquo;interessato pu&ograve; scrivere a <a href="mailto:linfa@piantando.it" style="color:#069999;">linfa@piantando.it</a>.</p>
-                    <p>L&rsquo;interessato ha inoltre il diritto di proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" style="color:#069999;">www.garanteprivacy.it</a>).</p>
+                    <p>Per esercitare i propri diritti, l&rsquo;interessato pu&ograve; scrivere a <a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a>.</p>
+                    <p>L&rsquo;interessato ha inoltre il diritto di proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" style="color:#057777;">www.garanteprivacy.it</a>).</p>
 
                     <h2 style="font-size: 1.1rem; color: #1a3a2a; font-weight: 700; margin: 1.5rem 0 1rem;">6. Cookie e Tecnologie di Tracciamento</h2>
                     <p>La Piattaforma utilizza:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li><strong>Cookie tecnici</strong> (di sessione) — strettamente necessari al funzionamento (CSRF token, sessione PHP). Non richiedono consenso;</li>
-                        <li><strong>Google reCAPTCHA v2</strong> — per la protezione dallo spam, che pu&ograve; impostare cookie propri secondo la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:#069999;">Privacy Policy di Google</a>;</li>
+                        <li><strong>Google reCAPTCHA v2</strong> — per la protezione dallo spam, che pu&ograve; impostare cookie propri secondo la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:#057777;">Privacy Policy di Google</a>;</li>
                         <li><strong>Google Analytics</strong> — per statistiche aggregate e anonimizzate sull&rsquo;utilizzo della Piattaforma.</li>
                     </ul>
                     <p>Non utilizziamo cookie di profilazione n&eacute; cookie pubblicitari.</p>
@@ -175,7 +175,7 @@ $currentPage = 'termini';
 
                     <h2 style="font-size: 1.1rem; color: #1a3a2a; font-weight: 700; margin: 1.5rem 0 1rem;">12. Contatti</h2>
                     <p>Per qualsiasi domanda relativa ai presenti Termini, al trattamento dei dati personali o al funzionamento della Piattaforma, &egrave; possibile contattare il Titolare all&rsquo;indirizzo:</p>
-                    <p style="text-align:center;"><a href="mailto:linfa@piantando.it" style="color:#069999;font-weight:600;font-size:1rem;">linfa@piantando.it</a></p>
+                    <p style="text-align:center;"><a href="mailto:<?= htmlspecialchars(CONTACT_EMAIL) ?>" style="color:#057777;font-weight:600;font-size:1rem;"><?= htmlspecialchars(CONTACT_EMAIL) ?></a></p>
 
                 </div>
             </div>

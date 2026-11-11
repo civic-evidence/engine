@@ -22,7 +22,7 @@ function linfa_seo_head($seo = [])
     $description = $seo['description'] ?? 'LINFA: piattaforma civica per segnalare danni al verde urbano con valore legale. Capitozzature, tagli abusivi, abbattimenti illegali.';
     $url         = $seo['url']         ?? BASE_URL;
     $type        = $seo['type']        ?? 'website';
-    $image       = $seo['image']       ?? (BASE_URL . 'img/linfa-og.jpg');
+    $image       = $seo['image']       ?? (is_file(__DIR__ . '/../img/linfa-og.jpg') ? BASE_URL . 'img/linfa-og.jpg' : '');
     $schema      = $seo['schema']      ?? null;
 
     // Canonical
@@ -33,7 +33,7 @@ function linfa_seo_head($seo = [])
     echo '    <meta property="og:title" content="' . htmlspecialchars($title) . '">' . "\n";
     echo '    <meta property="og:description" content="' . htmlspecialchars($description) . '">' . "\n";
     echo '    <meta property="og:url" content="' . htmlspecialchars($url) . '">' . "\n";
-    echo '    <meta property="og:image" content="' . htmlspecialchars($image) . '">' . "\n";
+    if ($image !== '') { echo '    <meta property="og:image" content="' . htmlspecialchars($image) . '">' . "\n"; }
     echo '    <meta property="og:site_name" content="LINFA">' . "\n";
     echo '    <meta property="og:locale" content="it_IT">' . "\n";
 
@@ -41,7 +41,7 @@ function linfa_seo_head($seo = [])
     echo '    <meta name="twitter:card" content="summary_large_image">' . "\n";
     echo '    <meta name="twitter:title" content="' . htmlspecialchars($title) . '">' . "\n";
     echo '    <meta name="twitter:description" content="' . htmlspecialchars($description) . '">' . "\n";
-    echo '    <meta name="twitter:image" content="' . htmlspecialchars($image) . '">' . "\n";
+    if ($image !== '') { echo '    <meta name="twitter:image" content="' . htmlspecialchars($image) . '">' . "\n"; }
 
     // Schema.org JSON-LD
     if ($schema) {
@@ -71,8 +71,8 @@ function linfa_schema_homepage()
         ],
         'creator' => [
             '@type' => 'Organization',
-            'name' => 'Piantando Società Benefit',
-            'url' => 'https://piantando.it',
+            'name' => OPERATOR_NAME,
+            'url' => OPERATOR_URL,
         ],
         'inLanguage' => 'it',
         'keywords' => 'segnalazione taglio alberi, capitozzatura, danni verde urbano, tutela alberi, patrimonio arboreo, segnalazione ambientale',
@@ -178,8 +178,8 @@ function linfa_schema_segnalazione($report, $tipoLabel)
         ],
         'publisher' => [
             '@type' => 'Organization',
-            'name'  => 'Piantando Societa Benefit',
-            'url'   => 'https://piantando.it',
+            'name'  => OPERATOR_NAME,
+            'url'   => OPERATOR_URL,
         ],
         'isPartOf' => [
             '@type' => 'WebSite',

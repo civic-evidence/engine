@@ -25,3 +25,14 @@ apps/*/vendor/
 .DS_Store
 .idea/
 .vscode/
+
+# Local test environment (deploy/setup.sh)
+deploy/env/
+deploy/initdb/00-databases.sql
+
+deploy/test-results/
+
+# Instance images (see apps/*/img/README.md)
+apps/*/img/*
+!apps/*/img/.gitkeep
+!apps/*/img/README.md

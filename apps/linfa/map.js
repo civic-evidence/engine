@@ -24,8 +24,8 @@
     window.__linfaMap = map;
 
     // Tile CartoDB Voyager
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    L.tileLayer(window.APP_CONFIG.tileUrl, {
+        attribution: window.APP_CONFIG.tileAttribution,
         maxZoom: 19
     }).addTo(map);
 
@@ -54,8 +54,8 @@
 
     // --- Icona marker verde ---
     var greenIcon = L.icon({
-        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-green.png',
-        shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+        iconUrl: 'assets/markers/marker-green.svg',
+        shadowUrl: 'assets/leaflet/images/marker-shadow.png',
         iconSize: [25, 41],
         iconAnchor: [12, 41],
         popupAnchor: [1, -34],

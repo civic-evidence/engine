@@ -55,7 +55,15 @@ class PPMailer
             $mail->SMTPAuth   = true;
             $mail->Username   = SMTP_USER;
             $mail->Password   = SMTP_PASS;
-            $mail->SMTPSecure = SMTP_PORT == 465 ? 'ssl' : 'tls';
+            $secure = defined('SMTP_SECURE') ? SMTP_SECURE : '';
+            if ($secure === 'none') {
+                $mail->SMTPSecure  = '';
+                $mail->SMTPAutoTLS = false;
+            } elseif ($secure === 'smtps' || ($secure === '' && SMTP_PORT == 465)) {
+                $mail->SMTPSecure = 'ssl';
+            } else {
+                $mail->SMTPSecure = 'tls';
+            }
             $mail->CharSet    = 'UTF-8';
 
             $mail->setFrom(
@@ -83,7 +91,7 @@ class PPMailer
 
     private function sendViaNative($to, $subject, $htmlBody, $attachmentPath = null, $attachmentName = null, $cc = null, $fromEmail = null, $fromName = null)
     {
-        $from = $fromEmail ?: (defined('SMTP_FROM') ? SMTP_FROM : 'noreply@plasticpull.it');
+        $from = $fromEmail ?: ((defined('SMTP_FROM') && SMTP_FROM !== '') ? SMTP_FROM : (defined('SMTP_USER') ? SMTP_USER : ''));
         $name = $fromName  ?: (defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'PlasticPull Segnalazioni');
 
         $boundary = md5(uniqid(time()));

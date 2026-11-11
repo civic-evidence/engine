@@ -21,8 +21,8 @@
     }).setView(italyCenter, italyZoom);
 
     // Tile CartoDB Voyager
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+    L.tileLayer(window.APP_CONFIG.tileUrl, {
+        attribution: window.APP_CONFIG.tileAttribution,
         subdomains: 'abcd',
         maxZoom: 20
     }).addTo(map);
@@ -52,8 +52,8 @@
 
     // --- Icona marker blu (aqua PlasticPull) ---
     var blueIcon = L.icon({
-        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-blue.png',
-        shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+        iconUrl: 'assets/markers/marker-blue.svg',
+        shadowUrl: 'assets/leaflet/images/marker-shadow.png',
         iconSize: [25, 41],
         iconAnchor: [12, 41],
         popupAnchor: [1, -34],
