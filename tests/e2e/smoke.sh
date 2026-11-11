@@ -5,6 +5,9 @@
 set -u
 cd "$(dirname "$0")/../../deploy"
 mkdir -p test-results
+# Fresh application containers: clears per-IP rate-limit counters kept in /tmp
+docker compose -f compose.yml up -d --force-recreate linfa segnala >/dev/null 2>&1
+for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:8080/ && curl -s -o /dev/null http://localhost:8081/ && break; sleep 1; done
 python3 -c "from PIL import Image; Image.new('RGB',(800,600),(40,120,60)).save('test-results/test.jpg')"
 fail=0
 check() { got=$(curl -s -o /dev/null -w '%{http_code}' "$2"); [ "$got" = "$1" ] && echo "ok   $1 $2" || { echo "FAIL $got (expected $1) $2"; fail=1; }; }
