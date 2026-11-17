@@ -53,6 +53,12 @@ Leave `RECAPTCHA_SECRET_KEY` empty to disable the captcha check. A container ima
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: [SECURITY.md](SECURITY.md).
 
+## Use of generative AI
+
+A large language model coding assistant was used in preparing this repository for publication (code, tests and documentation) and, in the original applications, to review errors. The maintainers are responsible for the result and review the changes.
+
+Rules for new contributions are in [CONTRIBUTING.md](CONTRIBUTING.md#generative-ai).
+
 ## License
 
 Code: [EUPL-1.2](LICENSE). Documentation and configuration: CC0-1.0, see `REUSE.toml`. The project is [REUSE](https://reuse.software/) compliant.
