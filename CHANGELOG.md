@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - CI: PHP syntax check and secret scanning.
 - Visual theme on top of Bootstrap 5.3 (`assets/theme.css`) reproducing the production appearance, with self-hosted Bootstrap and fonts (Raleway, Libre Franklin, Manrope, OFL-1.1).
 
+### Changed
+
+- README and `publiccode.yml` describe what the applications do today and list the planned parts separately.
+
 ### Removed
 
 - Hard-coded credentials, Google Analytics, Google Fonts and the proprietary CSS theme.

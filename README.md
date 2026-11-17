@@ -1,6 +1,6 @@
 # civic-evidence engine
 
-Open, self-hostable toolkit that turns a citizen's photo of environmental damage into a **verifiable evidence dossier** and delivers it to the **competent authority**.
+Open, self-hostable toolkit that turns a citizen's photos of environmental damage into an **evidence dossier** for the **competent authority**.
 
 It is the shared engine behind two civic services operated by Piantando Societa Benefit in Italy:
 
@@ -11,14 +11,22 @@ It is the shared engine behind two civic services operated by Piantando Societa 
 
 > Status: **pre-release**. The code of the existing services is being consolidated into this repository. See [ROADMAP.md](ROADMAP.md).
 
-## How it works
+## How it works today
 
-1. A citizen takes up to three photos; the device records position and time.
-2. The report is validated against an open [incident report specification](https://github.com/civic-evidence/incident-report-spec).
-3. Photos and metadata are hashed and timestamped into a tamper-evident **evidence package**, which can be verified offline.
-4. The competent authorities for that location are resolved from an open [authorities directory](https://github.com/civic-evidence/authorities-directory).
-5. The dossier is delivered through an adapter (certified email PEC in Italy, signed email, Open311).
-6. An anonymised record is published on a public map and in an open data feed. Personal data never leaves the private dossier.
+1. A citizen takes photos on site; the form records position and time.
+2. The application builds two PDF dossiers: a private one with the reporter's details and the legal references, and a public one without personal data.
+3. The private dossier is emailed to the reporter, with a suggested text for a formal complaint.
+4. On the reporter's request, the report is emailed to the municipality, taken from a table of authority contacts imported from public open data, with the reporter in copy.
+5. The public record is shown on a map. Personal data stays in the private dossier.
+
+## Planned
+
+The parts below are not implemented yet; see [ROADMAP.md](ROADMAP.md).
+
+- Validation of reports against the open [incident report specification](https://github.com/civic-evidence/incident-report-spec).
+- Evidence package with hashes and RFC 3161 timestamps, and an offline verifier.
+- Jurisdiction resolution through the open [authorities directory](https://github.com/civic-evidence/authorities-directory).
+- Delivery adapters (certified email PEC, Open311) and an anonymised open data feed.
 
 ## Repository layout
 
@@ -26,14 +34,14 @@ It is the shared engine behind two civic services operated by Piantando Societa 
 |---|---|
 | `apps/linfa` | LINFA application as currently in production (legacy PHP), being consolidated into the shared engine |
 | `apps/segnala-plasticpull` | Segnala PlasticPull application as currently in production (legacy PHP), being consolidated into the shared engine |
-| `packages/core` | Data model, reporting flow, dossier generation |
-| `packages/profiles` | Incident profiles (`urban-trees`, `waste-dumping`) |
-| `packages/evidence` | Evidence package (hashing, RFC 3161 timestamps, C2PA) |
-| `packages/verifier-cli` | Offline dossier verifier |
-| `packages/adapters` | Delivery adapters (`pec`, `email`, `open311`) |
-| `packages/i18n` | Translations and per-jurisdiction legal reference templates |
+| `packages/core` | Planned, placeholder only: data model, reporting flow, dossier generation |
+| `packages/profiles` | Planned, placeholder only: incident profiles (`urban-trees`, `waste-dumping`) |
+| `packages/evidence` | Planned, placeholder only: evidence package (hashing, RFC 3161 timestamps, C2PA) |
+| `packages/verifier-cli` | Planned, placeholder only: offline dossier verifier |
+| `packages/adapters` | Planned, placeholder only: delivery adapters (`pec`, `email`, `open311`) |
+| `packages/i18n` | Planned, placeholder only: translations and per-jurisdiction legal reference templates |
 | `instances` | Configuration and branding of the operated instances |
-| `deploy` | Container image and self-hosting setup |
+| `deploy` | Local test environment (Docker Compose) |
 | `docs` | Architecture, self-hosting guide, Architecture Decision Records |
 
 ## Self-hosting
@@ -47,7 +55,7 @@ cp .env.example .env               # set database, SMTP and captcha values
 mysql < database/schema.sql        # LINFA schema and migrations in database/
 ```
 
-Leave `RECAPTCHA_SECRET_KEY` empty to disable the captcha check. A container image and a `compose.yml` will be provided in `deploy/`. Never commit `.env`.
+Leave `ALTCHA_HMAC_KEY` empty to disable the anti-spam check. A local test environment with Docker Compose is in `deploy/` (see [deploy/README.md](deploy/README.md)). Never commit `.env`.
 
 ## Contributing
 
@@ -69,4 +77,4 @@ Instance names and logos are not covered by the code license, see [TRADEMARKS.md
 
 ## In italiano
 
-**civic-evidence** è il motore aperto e installabile in proprio di LINFA (segnalazione di tagli e capitozzature di alberi) e Segnala PlasticPull (segnalazione di abbandono di rifiuti). Trasforma la foto di un cittadino in un dossier di prova verificabile e lo invia, via PEC o altri canali, all'autorità competente. I dati personali restano nel dossier privato; la mappa pubblica e i dati aperti sono anonimi. Licenza EUPL-1.2.
+**civic-evidence** è il motore aperto e installabile in proprio di LINFA (segnalazione di tagli e capitozzature di alberi) e Segnala PlasticPull (segnalazione di abbandono di rifiuti). Trasforma le foto di un cittadino in un dossier per l'autorità competente. I dati personali restano nel dossier privato; la mappa pubblica non li espone. Pacchetto di prova verificabile offline, invio tramite PEC e Open311 e dati aperti sono in programma: vedi [ROADMAP.md](ROADMAP.md). Licenza EUPL-1.2.
