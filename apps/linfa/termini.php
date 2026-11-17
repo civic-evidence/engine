@@ -158,7 +158,6 @@ $currentPage = 'termini';
                     <p>La Piattaforma si avvale dei seguenti servizi esterni:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li><strong>OpenStreetMap / Nominatim</strong> — per mappe e geocodifica;</li>
-                        <li><strong>CARTO</strong> — per i tile delle mappe;</li>
                         <li><strong>DAIT (Ministero dell&rsquo;Interno)</strong> — per la banca dati degli indirizzi PEC degli enti pubblici;</li>
                         <li><strong>OVHcloud</strong> — per l&rsquo;hosting e il database.</li>
                     </ul>
