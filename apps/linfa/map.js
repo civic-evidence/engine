@@ -1,7 +1,7 @@
 /**
  * ============================================================
  * LINFA — Logica Mappa Leaflet (v5)
- * CartoDB Voyager, zoom con tasti +/- e reset,
+ * tessere configurabili (predefinite: OpenStreetMap), zoom con tasti +/- e reset,
  * scroll wheel disabilitato, vista iniziale tutta Italia,
  * sidebar click → fly to marker, popup con "Apri segnalazione"
  * ============================================================
@@ -23,7 +23,7 @@
     // Esponi la mappa per il toggle mobile
     window.__linfaMap = map;
 
-    // Tile CartoDB Voyager
+    // Tessere della mappa, configurabili per istanza (MAP_TILE_URL)
     L.tileLayer(window.APP_CONFIG.tileUrl, {
         attribution: window.APP_CONFIG.tileAttribution,
         maxZoom: 19
