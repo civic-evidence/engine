@@ -30,18 +30,6 @@
 
     // --- Elementi DOM ---
 
-    // =====================================================
-    // Eventi Google Analytics, 29/09/2026
-    // Il consenso e gia gestito dal banner: al rifiuto viene impostato
-    // window['ga-disable-G-...'] e gtag smette di inviare, quindi qui non
-    // serve nessun altro controllo.
-    // =====================================================
-    function linfaEvento(nome, dati) {
-        try {
-            if (typeof window.gtag === 'function') { window.gtag('event', nome, dati || {}); }
-        } catch (e) {}
-    }
-
     var form = document.getElementById('reportForm');
     var stepper = document.getElementById('stepper');
     var formAlert = document.getElementById('formAlert');
@@ -235,7 +223,6 @@
                 document.getElementById('lat').value = parseFloat(result.lat).toFixed(7);
                 document.getElementById('lng').value = parseFloat(result.lon).toFixed(7);
 
-                linfaEvento('geocodifica_ok', {});
                 if (geoHint) {
                     geoHint.innerHTML = '&#9989; Coordinate trovate.';
                     geoHint.className = 'form-text text-success';
@@ -265,7 +252,6 @@
         })
         .catch(function () { clearTimeout(timeoutId);
             geocodingInCorso = false;
-            linfaEvento('geocodifica_fallita', {});
             if (geoHint) {
                 geoHint.innerHTML = '&#10060; Non siamo riusciti a calcolare le coordinate. Riprova fra qualche secondo, oppure usa il pulsante della posizione GPS.';
                 geoHint.className = 'form-text text-danger';
@@ -335,8 +321,6 @@
         if (step > currentStep) {
             if (!validaStep(currentStep)) return;
         }
-
-        linfaEvento('segnala_passo', { passo: step, da: currentStep });
 
         // Se stiamo lasciando step 2, e non abbiamo coordinate, lanciamo forward geocoding
         if (currentStep === 2 && step === 3) {
@@ -641,11 +625,6 @@
         if (loadingText) loadingText.textContent = 'Caricamento foto e generazione dossier...';
         document.getElementById('btnSubmit').disabled = true;
 
-        linfaEvento('segnala_invio', {
-            tipo_danno: document.getElementById('tipo_danno').value,
-            numero_foto: selectedFiles.length
-        });
-
         fetch('api/process_report.php', {
             method: 'POST',
             body: formData
@@ -673,25 +652,15 @@
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
 
-                linfaEvento('segnala_ok', {
-                    tipo_danno: document.getElementById('tipo_danno').value,
-                    email_inviata: data.email_sent ? 1 : 0
-                });
-
                 // Mostra successo con token
                 mostraSuccessoConPec(data.token, data.public_url, data.email_sent, data.manage_key);
             } else {
-                // Questo e l'evento che avrebbe fatto accorgere del blocco di aprile.
-                linfaEvento('segnala_errore', {
-                    messaggio: (data.error || 'sconosciuto').substring(0, 100)
-                });
                 mostraAlertMsg('Errore: ' + (data.error || 'Errore sconosciuto.'), 'danger');
             }
         })
         .catch(function (err) {
             loadingOverlay.classList.remove('active');
             document.getElementById('btnSubmit').disabled = false;
-            linfaEvento('segnala_errore', { messaggio: 'errore di rete' });
             mostraAlertMsg('Errore di rete. Controlla la connessione e riprova.', 'danger');
         });
     });

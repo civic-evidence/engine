@@ -18,5 +18,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Removed
 
 - Hard-coded credentials, Google Analytics, Google Fonts and the proprietary CSS theme.
+- References to Google Analytics and Google reCAPTCHA in the terms and cookie texts of both applications, and the unused analytics event calls in the LINFA form script.
 - Real reports, uploaded photos and generated dossiers.
 - Bundled copies of third-party libraries.

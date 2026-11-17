@@ -285,7 +285,7 @@
             </p>
             <ul>
                 <li><strong>Cookie tecnici (necessari):</strong> Autenticazione, sessione, sicurezza CSRF, preferenze utente. Non richiedono consenso.</li>
-                <li><strong>Cookie analitici:</strong> Google Analytics per analizzare il comportamento degli utenti. Richiedono consenso.</li>
+                <li><strong>Cookie analitici:</strong> Non utilizzati.</li>
                 <li><strong>Cookie di tracciamento:</strong> Non utilizzati. Questa Piattaforma non utilizza cookie di advertising o profiling.</li>
             </ul>
             <h3>4.2 Gestione dei Cookie</h3>
@@ -300,7 +300,6 @@
             <div class="info-box">
                 <p>
                     <strong>Nota:</strong> Disabilitare i cookie tecnici potrebbe compromettere il funzionamento della Piattaforma.
-                    I cookie analitici possono essere rifiutati senza impatto sulla funzionalità.
                 </p>
             </div>
         </div>
