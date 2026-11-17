@@ -24,7 +24,8 @@ It is the shared engine behind two civic services operated by Piantando Societa 
 
 | Path | Content |
 |---|---|
-| `apps/web` | Reporting web application |
+| `apps/linfa` | LINFA application as currently in production (legacy PHP), being consolidated into the shared engine |
+| `apps/segnala-plasticpull` | Segnala PlasticPull application as currently in production (legacy PHP), being consolidated into the shared engine |
 | `packages/core` | Data model, reporting flow, dossier generation |
 | `packages/profiles` | Incident profiles (`urban-trees`, `waste-dumping`) |
 | `packages/evidence` | Evidence package (hashing, RFC 3161 timestamps, C2PA) |
@@ -37,11 +38,26 @@ It is the shared engine behind two civic services operated by Piantando Societa 
 
 ## Self-hosting
 
-A container image and a `compose.yml` will be provided in `deploy/`. Copy `.env.example` to `.env` and set your values. Never commit `.env`.
+Requirements of the current applications: PHP 8.1 or later, MySQL or MariaDB, Composer, Apache with `mod_rewrite`.
+
+```
+cd apps/linfa                      # or apps/segnala-plasticpull
+composer install --no-dev
+cp .env.example .env               # set database, SMTP and captcha values
+mysql < database/schema.sql        # LINFA schema and migrations in database/
+```
+
+Leave `RECAPTCHA_SECRET_KEY` empty to disable the captcha check. A container image and a `compose.yml` will be provided in `deploy/`. Never commit `.env`.
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: [SECURITY.md](SECURITY.md).
+
+## Use of generative AI
+
+A large language model coding assistant was used in preparing this repository for publication (code, tests and documentation) and, in the original applications, to review errors. The maintainers are responsible for the result and review the changes.
+
+Rules for new contributions are in [CONTRIBUTING.md](CONTRIBUTING.md#generative-ai).
 
 ## License
 

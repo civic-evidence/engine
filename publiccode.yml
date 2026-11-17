@@ -1,4 +1,4 @@
-publiccodeYmlVersion: "0.4"
+publiccodeYmlVersion: "0"
 name: civic-evidence
 url: "https://github.com/civic-evidence/engine"
 landingURL: "https://linfa.piantando.it"
@@ -44,7 +44,9 @@ description:
 legal:
   license: EUPL-1.2
   mainCopyrightOwner: "Piantando S.r.l. Societa Benefit"
-  repoOwner: "Piantando S.r.l. Societa Benefit"
+organisation:
+  name: "Piantando S.r.l. Societa Benefit"
+  uri: "https://www.piantando.it"
 maintenance:
   type: internal
   contacts:

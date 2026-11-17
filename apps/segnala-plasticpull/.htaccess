@@ -1,0 +1,58 @@
+# ============================================================
+# PlasticPull Segnalazioni — URL Rewriting
+# ============================================================
+
+RewriteEngine On
+
+# Redirect www to non-www (any host)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Force HTTPS (except local test hosts and requests already on HTTPS at a TLS frontend)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# robots.txt generated from the instance configuration
+RewriteRule ^robots\.txt$ robots.php [L]
+
+# Clean URLs: /segnala → segnala.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(segnala|mappa|guida|termini|riferimenti)$ $1.php [L,QSA]
+
+# Token URL: /PP-2026-00001 → segnalazione.php?token=PP-2026-00001
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(PP-[0-9]{4}-[0-9]{5})$ segnalazione.php?token=$1 [L,QSA]
+
+# Block access to uploads/pdf_private
+RewriteRule ^uploads/pdf_private/ - [F,L]
+
+# Security: block internal folders and files
+RewriteRule ^(database|lib|vendor|includes)/ - [F,L]
+RewriteRule ^(config\.php|composer\.(json|lock))$ - [F,L]
+
+# Security: block dotfiles
+RewriteRule (^\.|/\.) - [F,L]
+
+# Prevent directory listing
+Options -Indexes
+
+# Charset
+AddDefaultCharset UTF-8
+
+# Cache static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+# GZIP compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>
