@@ -251,8 +251,8 @@
         <div class="terms-section">
             <h2>5. Cookie e Tracciamento</h2>
             <p>
-                La Piattaforma utilizza cookie tecnici necessari per il funzionamento e cookie analitici (Google Analytics)
-                per migliorare l'esperienza utente. Nessuno di questi dati è condiviso con terzi.
+                La Piattaforma utilizza solo cookie tecnici necessari per il funzionamento. Non utilizza cookie analitici
+                né di profilazione. Nessuno di questi dati è condiviso con terzi.
             </p>
             <p>
                 L'Utente può disabilitare i cookie tramite le impostazioni del browser. Per maggiori dettagli,

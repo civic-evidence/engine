@@ -136,8 +136,7 @@ $currentPage = 'termini';
                     <p>La Piattaforma utilizza:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li><strong>Cookie tecnici</strong> (di sessione) — strettamente necessari al funzionamento (CSRF token, sessione PHP). Non richiedono consenso;</li>
-                        <li><strong>Google reCAPTCHA v2</strong> — per la protezione dallo spam, che pu&ograve; impostare cookie propri secondo la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:#057777;">Privacy Policy di Google</a>;</li>
-                        <li><strong>Google Analytics</strong> — per statistiche aggregate e anonimizzate sull&rsquo;utilizzo della Piattaforma.</li>
+                        <li><strong>Controllo anti-spam ALTCHA</strong>: ospitato sulla Piattaforma, senza cookie e senza richieste a servizi di terzi.</li>
                     </ul>
                     <p>Non utilizziamo cookie di profilazione n&eacute; cookie pubblicitari.</p>
 
@@ -160,8 +159,6 @@ $currentPage = 'termini';
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li><strong>OpenStreetMap / Nominatim</strong> — per mappe e geocodifica;</li>
                         <li><strong>CARTO</strong> — per i tile delle mappe;</li>
-                        <li><strong>Google reCAPTCHA</strong> — per la protezione anti-spam;</li>
-                        <li><strong>Google Analytics</strong> — per statistiche di utilizzo;</li>
                         <li><strong>DAIT (Ministero dell&rsquo;Interno)</strong> — per la banca dati degli indirizzi PEC degli enti pubblici;</li>
                         <li><strong>OVHcloud</strong> — per l&rsquo;hosting e il database.</li>
                     </ul>
