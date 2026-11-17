@@ -8,7 +8,15 @@ updates:
     directory: /apps/linfa
     schedule:
       interval: weekly
+    ignore:
+      # ALTCHA 2 needs a migration of server code and widget, see issue #16
+      - dependency-name: altcha-org/altcha
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: composer
     directory: /apps/segnala-plasticpull
     schedule:
       interval: weekly
+    ignore:
+      # ALTCHA 2 needs a migration of server code and widget, see issue #16
+      - dependency-name: altcha-org/altcha
+        update-types: ["version-update:semver-major"]

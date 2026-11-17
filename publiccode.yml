@@ -12,35 +12,39 @@ developmentStatus: development
 softwareType: "standalone/web"
 description:
   it:
-    shortDescription: "Segnalazioni civiche di danni ambientali con dossier di prova verificabile e invio all'ente competente."
+    shortDescription: "Segnalazioni civiche di danni ambientali con dossier PDF per l'ente competente."
     longDescription: >
       civic-evidence è il motore aperto di LINFA e Segnala PlasticPull. Il cittadino fotografa
       un danno ambientale (taglio o capitozzatura di alberi, abbandono di rifiuti); il sistema
-      registra posizione e data, genera un dossier PDF con codice univoco, impronte crittografiche
-      e marca temporale, individua le PEC del Comune e degli altri enti competenti e consente
-      l'invio con valore di raccomandata. Una mappa pubblica anonima e un feed di dati aperti
-      rendono visibili i casi senza esporre dati personali.
+      registra posizione e data, genera un dossier PDF privato con codice univoco e riferimenti
+      normativi e una versione pubblica senza dati personali, indica i recapiti del Comune
+      competente da un elenco di enti importato da dati aperti e, su richiesta del segnalante,
+      invia la segnalazione via email al Comune. Una mappa pubblica rende visibili i casi senza
+      esporre dati personali. Pacchetto di prova verificabile offline, invio tramite PEC e
+      Open311 e dati aperti sono in programma (ROADMAP.md).
     features:
       - Segnalazione da smartphone con posizione GPS e foto
-      - Dossier di prova verificabile anche offline
-      - Individuazione automatica degli enti competenti
-      - Invio tramite PEC, email o API Open311
-      - Mappa pubblica anonima e dati aperti
+      - Dossier PDF privato e versione pubblica senza dati personali
+      - Recapiti del Comune competente da dati aperti
+      - Invio della segnalazione via email al Comune
+      - Mappa pubblica senza dati personali
   en:
-    shortDescription: "Citizen reports of environmental damage with verifiable evidence dossiers delivered to the competent authority."
+    shortDescription: "Citizen reports of environmental damage with a PDF dossier for the competent authority."
     longDescription: >
       civic-evidence is the open engine behind LINFA and Segnala PlasticPull. A citizen photographs
       environmental damage (felling or topping of trees, illegal waste dumping); the system records
-      position and time, builds a PDF dossier with a unique code, cryptographic hashes and a trusted
-      timestamp, resolves the competent authorities and delivers the report by certified email,
-      email or Open311. An anonymised public map and open data feed make cases visible without
-      exposing personal data.
+      position and time, builds a private PDF dossier with a unique code and legal references and
+      a public version without personal data, shows the contacts of the competent municipality
+      from a list of authorities imported from open data and, on the reporter's request, emails
+      the report to the municipality. A public map makes cases visible without exposing personal
+      data. An evidence package verifiable offline, delivery by certified email and Open311, and
+      open data are planned (ROADMAP.md).
     features:
       - Smartphone reporting with GPS position and photos
-      - Evidence dossier verifiable offline
-      - Automatic resolution of competent authorities
-      - Delivery by certified email, email or Open311 API
-      - Anonymised public map and open data
+      - Private PDF dossier and public version without personal data
+      - Contacts of the competent municipality from open data
+      - Report emailed to the municipality
+      - Public map without personal data
 legal:
   license: EUPL-1.2
   mainCopyrightOwner: "Piantando S.r.l. Societa Benefit"
