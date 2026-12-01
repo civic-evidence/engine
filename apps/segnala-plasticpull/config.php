@@ -72,6 +72,8 @@ define('MAP_TILE_URL', env('MAP_TILE_URL', 'https://tile.openstreetmap.org/{z}/{
 define('MAP_TILE_ATTRIBUTION', env('MAP_TILE_ATTRIBUTION', '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'));
 define('GEOCODER_URL', rtrim(env('GEOCODER_URL', 'https://nominatim.openstreetmap.org'), '/'));
 define('GEOCODER_FALLBACK_URL', rtrim(env('GEOCODER_FALLBACK_URL', 'https://photon.komoot.io'), '/'));
+// Geocoder used by the server (municipality of a report). Same service as the browser unless set.
+define('GEOCODER_SERVER_URL', rtrim(env('GEOCODER_SERVER_URL', GEOCODER_URL), '/'));
 
 // ═══════════════════════════════════════════════════════════════
 // EMAIL (SMTP)
