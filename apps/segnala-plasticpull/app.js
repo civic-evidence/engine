@@ -767,7 +767,7 @@
                 '<div class="pec-copy-field__label">Oggetto</div>' +
                 '<div class="pec-copy-field__row">' +
                     '<code class="pec-copy-field__value pec-copy-field__value--truncate">' + escapeHtml(pecOggetto) + '</code>' +
-                    '<button type="button" class="pec-copy-field__btn" data-call="copiaSuccesso" data-args="' + escapeAttr(JSON.stringify(['$this', pecOggettoGlobal])) + '" title="Copia oggetto">&#128203; Copia</button>' +
+                    '<button type="button" class="pec-copy-field__btn" data-call="copiaSuccesso" data-args="' + escapeAttr(JSON.stringify(['$this', pecOggetto])) + '" title="Copia oggetto">&#128203; Copia</button>' +
                 '</div>' +
             '</div>';
 
@@ -776,7 +776,7 @@
                 '<div class="pec-copy-field__label">Testo della comunicazione</div>' +
                 '<div class="pec-copy-field__row">' +
                     '<code class="pec-copy-field__value pec-copy-field__value--truncate">Spett.le ' + escapeHtml(pecData.comune ? pecData.comune.nome_ente : '...') + ', Il/La sottoscritto/a...</code>' +
-                    '<button type="button" class="pec-copy-field__btn" data-call="copiaSuccesso" data-args="' + escapeAttr(JSON.stringify(['$this', pecCorpoGlobal])) + '" title="Copia testo">&#128203; Copia</button>' +
+                    '<button type="button" class="pec-copy-field__btn" data-call="copiaSuccesso" data-args="' + escapeAttr(JSON.stringify(['$this', pecCorpo])) + '" title="Copia testo">&#128203; Copia</button>' +
                 '</div>' +
             '</div>';
 
@@ -796,8 +796,6 @@
         }
 
         // Salva in variabili globali per i bottoni copia
-        window.pecOggettoGlobal = pecOggetto;
-        window.pecCorpoGlobal = pecCorpo;
 
         successBox.innerHTML =
             '<div class="card shadow-sm success-box-appear">' +
