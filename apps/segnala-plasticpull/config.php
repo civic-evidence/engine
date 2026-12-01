@@ -40,6 +40,10 @@ define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', ''));
 // ═══════════════════════════════════════════════════════════════
 define('APP_ENV', env('APP_ENV', 'production'));
 
+// Status of a new report: 'approved' publishes it at once, 'pending' keeps it
+// hidden until it is approved in the admin area.
+define('REPORT_INITIAL_STATUS', env('REPORT_INITIAL_STATUS', 'approved') === 'pending' ? 'pending' : 'approved');
+
 // Time zone used by PHP and, below, by the database session, so that dates
 // written by the application and by NOW() agree whatever the server default is.
 define('APP_TIMEZONE', env('APP_TIMEZONE', 'Europe/Rome'));

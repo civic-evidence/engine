@@ -285,7 +285,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'aggio
         <form method="POST">
             <input type="hidden" name="action" value="aggiorna_dait">
             <?php echo pp_csrf_field_admin(); ?>
-            <button type="submit" class="btn btn-primary" onclick="this.disabled=true; this.innerHTML='Scaricamento in corso...'; this.form.submit();">
+            <button type="submit" class="btn btn-primary" data-call="submitOnce" data-args="[&quot;Scaricamento in corso...&quot;]">
                 Scarica CSV dal DAIT e aggiorna database
             </button>
         </form>
@@ -310,5 +310,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'aggio
 
 <footer>&copy; <?php echo date('Y'); ?> PlasticPull — Admin Panel</footer>
 
+<script src="../assets/actions.js"></script>
 </body>
 </html>

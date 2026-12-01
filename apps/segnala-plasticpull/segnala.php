@@ -117,7 +117,7 @@ require_once __DIR__ . '/config.php';
                             </div>
 
                             <div class="d-flex justify-content-end mt-5">
-                                <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(2)">
+                                <button type="button" class="btn btn-primary btn-lg" data-call="goToStep" data-args="[2]">
                                     Avanti &#8594;
                                 </button>
                             </div>
@@ -170,21 +170,22 @@ require_once __DIR__ . '/config.php';
                                 <label for="note" class="form-label fw-medium">Note aggiuntive</label>
                                 <div class="note-presets mb-2">
                                     <span class="note-presets__label">Aggiungi un dettaglio:</span>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Cumulo di sacchetti e plastica abbandonati lungo la strada.')">Plastica abbandonata</button>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Rifiuti ingombranti (mobili, elettrodomestici) scaricati in area pubblica.')">Ingombranti</button>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Materiale edile e calcinacci abbandonati su terreno.')">Edili</button>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Rifiuti pericolosi (batterie, vernici, oli) abbandonati in modo improprio.')">Pericolosi</button>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Discarica abusiva con accumulo di rifiuti misti.')">Discarica abusiva</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Cumulo di sacchetti e plastica abbandonati lungo la strada.&quot;]">Plastica abbandonata</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Rifiuti ingombranti (mobili, elettrodomestici) scaricati in area pubblica.&quot;]">Ingombranti</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Materiale edile e calcinacci abbandonati su terreno.&quot;]">Edili</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Rifiuti pericolosi (batterie, vernici, oli) abbandonati in modo improprio.&quot;]">Pericolosi</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Discarica abusiva con accumulo di rifiuti misti.&quot;]">Discarica abusiva</button>
                                 </div>
                                 <textarea id="note" name="note" class="form-control" rows="3"
                                           placeholder="Descrivi cosa hai osservato: tipo e quantit&agrave; di rifiuti, contesto (area pubblica, terreno abbandonato, ecc.)"></textarea>
+                                <div class="form-text">Note e foto sono pubbliche: non inserire nomi di persone, numeri di targa o altri dati di terzi, ed evita di riprendere volti.</div>
                             </div>
 
                             <div class="d-flex justify-content-between mt-5">
-                                <button type="button" class="btn btn-outline-secondary" onclick="goToStep(1)">
+                                <button type="button" class="btn btn-outline-secondary" data-call="goToStep" data-args="[1]">
                                     &#8592; Indietro
                                 </button>
-                                <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(3)">
+                                <button type="button" class="btn btn-primary btn-lg" data-call="goToStep" data-args="[3]">
                                     Avanti &#8594;
                                 </button>
                             </div>
@@ -240,7 +241,7 @@ require_once __DIR__ . '/config.php';
                             <?php endif; ?>
 
                             <div class="d-flex flex-column flex-sm-row justify-content-between gap-3">
-                                <button type="button" class="btn btn-outline-secondary" onclick="goToStep(2)">
+                                <button type="button" class="btn btn-outline-secondary" data-call="goToStep" data-args="[2]">
                                     &#8592; Indietro
                                 </button>
                                 <button type="submit" class="btn btn-primary btn-lg flex-grow-1" id="btnSubmit">
@@ -273,11 +274,11 @@ require_once __DIR__ . '/config.php';
 
     <!-- Modal termini email -->
     <div class="pp-modal" id="termsModal">
-        <div class="pp-modal__backdrop" onclick="chiudiModalTermini()"></div>
+        <div class="pp-modal__backdrop" data-call="chiudiModalTermini"></div>
         <div class="pp-modal__content">
             <div class="pp-modal__header">
                 <h3>Informativa sull'uso dell'email</h3>
-                <button type="button" class="pp-modal__close" onclick="chiudiModalTermini()">&times;</button>
+                <button type="button" class="pp-modal__close" data-call="chiudiModalTermini">&times;</button>
             </div>
             <div class="pp-modal__body">
                 <p>Fornendo il tuo indirizzo email, acconsenti a quanto segue:</p>
@@ -292,8 +293,8 @@ require_once __DIR__ . '/config.php';
                 <p><strong>Titolare del trattamento:</strong> Piantando Societ&agrave; Benefit / PlasticPull.</p>
             </div>
             <div class="pp-modal__footer">
-                <button type="button" class="btn btn-primary" onclick="accettaTermini()">Ho capito, accetto</button>
-                <button type="button" class="btn btn-outline-secondary" onclick="chiudiModalTermini()">Chiudi</button>
+                <button type="button" class="btn btn-primary" data-call="accettaTermini">Ho capito, accetto</button>
+                <button type="button" class="btn btn-outline-secondary" data-call="chiudiModalTermini">Chiudi</button>
             </div>
         </div>
     </div>

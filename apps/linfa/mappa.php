@@ -167,7 +167,7 @@ $totale = (int) $stats['totale'];
     <script src="assets/leaflet/leaflet.js"></script>
     <script src="map.js"></script>
     
-    <script>
+    <script nonce="<?= linfa_csp_nonce() ?>">
     (function(){
         var btns = document.querySelectorAll('.map-mobile-toggle__btn');
         var mapPanel  = document.getElementById('mapPanel');

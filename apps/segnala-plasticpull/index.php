@@ -108,7 +108,7 @@ require_once __DIR__ . '/config.php';
     </section>
 
     <!-- Animazione scroll per Come funziona -->
-    <script>
+    <script nonce="<?= pp_csp_nonce() ?>">
     (function() {
         var items = document.querySelectorAll('.home-steps__item--animated');
         if (!items.length || !('IntersectionObserver' in window)) {
@@ -150,7 +150,7 @@ require_once __DIR__ . '/config.php';
     <!-- Modal benvenuto -->
     <div class="pp-welcome" id="ppWelcome">
         <div class="pp-welcome__box">
-            <button class="pp-welcome__close" onclick="document.getElementById('ppWelcome').classList.remove('active');sessionStorage.setItem('pp_welcome','1')" aria-label="Chiudi">&times;</button>
+            <button class="pp-welcome__close" data-call="closeWelcome" data-args="[&quot;ppWelcome&quot;, &quot;pp_welcome&quot;]" aria-label="Chiudi">&times;</button>
             <h2>Benvenuto su PlasticPull</h2>
             <p>
                 PlasticPull &egrave; una piattaforma civica pensata per i cittadini che vogliono proteggere
@@ -166,7 +166,7 @@ require_once __DIR__ . '/config.php';
             <a href="segnala" class="pp-welcome__btn">Crea la tua prima segnalazione &rarr;</a>
         </div>
     </div>
-    <script>
+    <script nonce="<?= pp_csp_nonce() ?>">
     (function(){
         if (!sessionStorage.getItem('pp_welcome')) {
             setTimeout(function(){ document.getElementById('ppWelcome').classList.add('active'); }, 1500);

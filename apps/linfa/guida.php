@@ -471,7 +471,7 @@ require_once __DIR__ . '/includes/seo.php';
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
-    <script>
+    <script nonce="<?= linfa_csp_nonce() ?>">
     (function() {
         var tabs = document.querySelectorAll('.guida-tab');
         var cards = document.querySelectorAll('.guida-card');

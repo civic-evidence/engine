@@ -389,7 +389,7 @@ require_once __DIR__ . '/config.php';
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
-    <script>
+    <script nonce="<?= pp_csp_nonce() ?>">
     (function() {
         var tabs = document.querySelectorAll('.guida-tab');
         var cards = document.querySelectorAll('.guida-card');

@@ -122,6 +122,7 @@ if (empty($_SESSION['admin_logged'])) {
         </div>
     </div>
     <footer class="site-footer site-footer--admin"><div class="container"><p class="mb-0">LINFA &mdash; Admin</p></div></footer>
+<script src="../assets/actions.js"></script>
 </body>
 </html>
 <?php exit; }
@@ -581,7 +582,7 @@ try {
                                     <button type="submit" class="btn btn-sm btn-warning" title="Rifiuta">&#10007;</button>
                                 </form>
                                 <?php endif; ?>
-                                <form method="POST" style="display:inline;" onsubmit="return confirm('Eliminare definitivamente la segnalazione #<?= $r['id'] ?>?')">
+                                <form method="POST" style="display:inline;" data-confirm="Eliminare definitivamente la segnalazione #<?= $r['id'] ?>?">
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="report_id" value="<?= $r['id'] ?>">
                                     <?= linfa_csrf_field_admin() ?>
@@ -742,7 +743,7 @@ try {
                                 <td class="text-nowrap">
                                     <a href="index.php?tab=pec&edit=<?= $p['id'] ?>&<?= http_build_query(['q' => $search_pec, 'tipo_filter' => $filter_tipo]) ?>"
                                        class="btn btn-sm btn-outline-primary" title="Modifica">&#9998;</a>
-                                    <form method="POST" style="display:inline;" onsubmit="return confirm('Eliminare questo ente PEC?')">
+                                    <form method="POST" style="display:inline;" data-confirm="Eliminare questo ente PEC?">
                                         <input type="hidden" name="action" value="delete_pec">
                                         <input type="hidden" name="pec_id" value="<?= $p['id'] ?>">
                                         <?= linfa_csrf_field_admin() ?>
@@ -1190,7 +1191,7 @@ try {
                                                     <?= $au['attivo'] ? 'Disabilita' : 'Abilita' ?>
                                                 </button>
                                             </form>
-                                            <form method="POST" style="display:inline;" onsubmit="return confirm('Eliminare questo utente?');">
+                                            <form method="POST" style="display:inline;" data-confirm="Eliminare questo utente?">
                                                 <input type="hidden" name="action" value="delete_admin_user">
                                                 <input type="hidden" name="user_id" value="<?= $au['id'] ?>">
                                                 <?= linfa_csrf_field_admin() ?>
@@ -1286,15 +1287,15 @@ try {
                         <h3 class="h6 fw-bold mb-3" style="color: #1a3a2a;">Messaggi rapidi</h3>
                         <p style="font-size:0.82rem;color:#666;margin-bottom:1rem;">Template pronti per messaggi frequenti. Clicca per compilare il campo sopra.</p>
                         <div class="d-flex flex-column gap-2">
-                            <button type="button" class="btn btn-outline-secondary btn-sm text-start" onclick="document.querySelector('textarea[name=tg_message]').value = this.dataset.msg"
+                            <button type="button" class="btn btn-outline-secondary btn-sm text-start" data-call="fillField" data-args="[&quot;textarea[name=tg_message]&quot;, &quot;$data-msg&quot;]"
                                 data-msg="&#x1f6a8; *Aggiornamento LINFA*&#10;&#10;Nuove funzionalità disponibili sulla piattaforma! Visita il sito per scoprirle.&#10;&#10;&#x1f449; <?= htmlspecialchars(rtrim(BASE_URL, '/')) ?>">
                                 Annuncio aggiornamento
                             </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm text-start" onclick="document.querySelector('textarea[name=tg_message]').value = this.dataset.msg"
+                            <button type="button" class="btn btn-outline-secondary btn-sm text-start" data-call="fillField" data-args="[&quot;textarea[name=tg_message]&quot;, &quot;$data-msg&quot;]"
                                 data-msg="&#x1f333; *Aiutaci a proteggere il verde urbano!*&#10;&#10;Se vedi un albero danneggiato, capitozzato o tagliato illegalmente, segnalalo su LINFA in 2 minuti.&#10;&#10;&#x1f449; <?= htmlspecialchars(rtrim(BASE_URL, '/')) ?>/segnala">
                                 Invito a segnalare
                             </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm text-start" onclick="document.querySelector('textarea[name=tg_message]').value = this.dataset.msg"
+                            <button type="button" class="btn btn-outline-secondary btn-sm text-start" data-call="fillField" data-args="[&quot;textarea[name=tg_message]&quot;, &quot;$data-msg&quot;]"
                                 data-msg="&#x1f5fa; *Mappa aggiornata!*&#10;&#10;Consulta le ultime segnalazioni nella tua citt&agrave;:&#10;&#10;&#x1f449; <?= htmlspecialchars(rtrim(BASE_URL, '/')) ?>/mappa">
                                 Mappa aggiornata
                             </button>
@@ -1311,5 +1312,6 @@ try {
     </div>
 
     <footer class="site-footer site-footer--admin"><div class="container"><p class="mb-0">LINFA &mdash; Pannello di Amministrazione</p></div></footer>
+<script src="../assets/actions.js"></script>
 </body>
 </html>

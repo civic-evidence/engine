@@ -56,7 +56,7 @@ require_once __DIR__ . '/includes/seo.php';
                     <div class="template-card__field">
                         <label>Oggetto:</label>
                         <div class="template-card__copyable" id="oggetto-comune">Segnalazione di danno al patrimonio arboreo &mdash; [INDIRIZZO] &mdash; Token [LINFA-XXXX-XXXXX]</div>
-                        <button class="template-card__copy-btn" onclick="copiaTemplate('oggetto-comune', this)">Copia</button>
+                        <button class="template-card__copy-btn" data-call="copiaTemplate" data-args="[&quot;oggetto-comune&quot;, &quot;$this&quot;]">Copia</button>
                     </div>
                     <div class="template-card__field">
                         <label>Corpo del messaggio:</label>
@@ -97,7 +97,7 @@ In fede,
 [NOME COGNOME]
 [EMAIL / TELEFONO]
 [LUOGO], [DATA]</div>
-                        <button class="template-card__copy-btn" onclick="copiaTemplate('corpo-comune', this)">Copia testo</button>
+                        <button class="template-card__copy-btn" data-call="copiaTemplate" data-args="[&quot;corpo-comune&quot;, &quot;$this&quot;]">Copia testo</button>
                     </div>
                 </div>
             </div>
@@ -112,7 +112,7 @@ In fede,
                     <div class="template-card__field">
                         <label>Oggetto:</label>
                         <div class="template-card__copyable" id="oggetto-sovrintendenza">Segnalazione di danno al patrimonio arboreo in area sottoposta a vincolo paesaggistico &mdash; [INDIRIZZO] &mdash; Token [LINFA-XXXX-XXXXX]</div>
-                        <button class="template-card__copy-btn" onclick="copiaTemplate('oggetto-sovrintendenza', this)">Copia</button>
+                        <button class="template-card__copy-btn" data-call="copiaTemplate" data-args="[&quot;oggetto-sovrintendenza&quot;, &quot;$this&quot;]">Copia</button>
                     </div>
                     <div class="template-card__field">
                         <label>Corpo del messaggio:</label>
@@ -145,7 +145,7 @@ In fede,
 [NOME COGNOME]
 [EMAIL / TELEFONO]
 [LUOGO], [DATA]</div>
-                        <button class="template-card__copy-btn" onclick="copiaTemplate('corpo-sovrintendenza', this)">Copia testo</button>
+                        <button class="template-card__copy-btn" data-call="copiaTemplate" data-args="[&quot;corpo-sovrintendenza&quot;, &quot;$this&quot;]">Copia testo</button>
                     </div>
                 </div>
             </div>
@@ -160,7 +160,7 @@ In fede,
                     <div class="template-card__field">
                         <label>Oggetto:</label>
                         <div class="template-card__copyable" id="oggetto-forze">Esposto per danneggiamento del patrimonio arboreo &mdash; Art. 635 C.P. &mdash; [INDIRIZZO]</div>
-                        <button class="template-card__copy-btn" onclick="copiaTemplate('oggetto-forze', this)">Copia</button>
+                        <button class="template-card__copy-btn" data-call="copiaTemplate" data-args="[&quot;oggetto-forze&quot;, &quot;$this&quot;]">Copia</button>
                     </div>
                     <div class="template-card__field">
                         <label>Corpo del messaggio:</label>
@@ -206,7 +206,7 @@ In fede,
 Allegati:
 - Dossier LINFA (PDF)
 - [Eventuali foto aggiuntive]</div>
-                        <button class="template-card__copy-btn" onclick="copiaTemplate('corpo-forze', this)">Copia testo</button>
+                        <button class="template-card__copy-btn" data-call="copiaTemplate" data-args="[&quot;corpo-forze&quot;, &quot;$this&quot;]">Copia testo</button>
                     </div>
                 </div>
             </div>
@@ -255,7 +255,7 @@ Allegati:
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
-    <script>
+    <script nonce="<?= linfa_csp_nonce() ?>">
     function copiaTemplate(id, btn) {
         var el = document.getElementById(id);
         if (!el) return;

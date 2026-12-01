@@ -241,7 +241,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                             <div class="pec-ente-card__pec">
                                 <span class="pec-ente-card__label">PEC:</span>
                                 <code><?= htmlspecialchars($pecComune['pec']) ?></code>
-                                <button class="pec-ente-card__copy" onclick="copiaTestoBtn(this, '<?= htmlspecialchars($pecComune['pec'], ENT_QUOTES) ?>')" title="Copia PEC">&#128203;</button>
+                                <button class="pec-ente-card__copy" data-call="copiaTestoBtn" data-args="<?= htmlspecialchars(json_encode(['$this', $pecComune['pec']]), ENT_QUOTES) ?>" title="Copia PEC">&#128203;</button>
                             </div>
                             <?php if (!empty($pecComune['email_ordinaria'])): ?>
                             <div class="pec-ente-card__email"><span class="pec-ente-card__label">Email:</span> <?= htmlspecialchars($pecComune['email_ordinaria']) ?></div>
@@ -254,7 +254,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                             <div class="pec-ente-card__pec">
                                 <span class="pec-ente-card__label">PEC:</span>
                                 <code><?= htmlspecialchars($pecSovrintendenza['pec']) ?></code>
-                                <button class="pec-ente-card__copy" onclick="copiaTestoBtn(this, '<?= htmlspecialchars($pecSovrintendenza['pec'], ENT_QUOTES) ?>')" title="Copia PEC">&#128203;</button>
+                                <button class="pec-ente-card__copy" data-call="copiaTestoBtn" data-args="<?= htmlspecialchars(json_encode(['$this', $pecSovrintendenza['pec']]), ENT_QUOTES) ?>" title="Copia PEC">&#128203;</button>
                             </div>
                             <?php if (!empty($pecSovrintendenza['email_ordinaria'])): ?>
                             <div class="pec-ente-card__email"><span class="pec-ente-card__label">Email:</span> <?= htmlspecialchars($pecSovrintendenza['email_ordinaria']) ?></div>
@@ -299,7 +299,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
                         Non &egrave; pi&ugrave; possibile inviare ulteriori email.
                     </div>
                     <?php else: ?>
-                    <form id="formEmailVisitatore" onsubmit="return inviaEmailVisitatore(event)">
+                    <form id="formEmailVisitatore" data-call-submit="inviaEmailVisitatore">
                         <div class="row g-3 mb-3">
                             <div class="col-sm-6">
                                 <label for="vis_nome" class="form-label" style="font-size:0.82rem;font-weight:600;">Nome</label>
@@ -373,7 +373,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
 
             <div class="text-center mb-5">
                 <p class="text-muted mb-2" style="font-size: 0.8rem;">Condividi questa segnalazione</p>
-                <button class="btn btn-sm btn-outline-secondary" onclick="copiaLink()">&#128279; Copia link</button>
+                <button class="btn btn-sm btn-outline-secondary" data-call="copiaLink">&#128279; Copia link</button>
                 <p class="text-muted mt-2" id="copiaFeedback" style="font-size: 0.75rem; display: none;">Link copiato!</p>
             </div>
         </div>
@@ -387,7 +387,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
 <?php if ($report): ?>
     <?php require __DIR__ . '/includes/client-config.php'; ?>
     <script src="assets/leaflet/leaflet.js"></script>
-    <script>
+    <script nonce="<?= linfa_csp_nonce() ?>">
     (function () {
         var lat = <?= (float) $report['lat'] ?>;
         var lng = <?= (float) $report['lng'] ?>;

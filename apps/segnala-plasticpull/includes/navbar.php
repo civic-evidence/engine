@@ -25,7 +25,7 @@ $currentPage = isset($currentPage) ? $currentPage : '';
         </div>
     </div>
 </nav>
-<script>
+<script nonce="<?= pp_csp_nonce() ?>">
 (function(){
     var toggler = document.getElementById('ppNavToggler');
     var nav = document.getElementById('navMain');

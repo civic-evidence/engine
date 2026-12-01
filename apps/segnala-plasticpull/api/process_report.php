@@ -486,10 +486,11 @@ try {
     $manageKey = bin2hex(random_bytes(16));
     $stmt = $pdo->prepare('
         INSERT INTO reports (token, manage_key_hash, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_rifiuto, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count, comune, provincia_sigla)
-        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_rifiuto, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0, :comune, :provincia_sigla)
+        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_rifiuto, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, :status, NOW(), :expires_at, 0, :comune, :provincia_sigla)
     ');
     $stmt->execute([
         ':token'        => $token,
+        ':status' => REPORT_INITIAL_STATUS,
         ':manage_key_hash' => hash('sha256', $manageKey),
         ':nome'         => $nome,
         ':cognome'      => $cognome,
@@ -596,6 +597,7 @@ $response = [
     'manage_key'   => $manageKey,
     'public_url'   => BASE_URL . urlencode($token),
     'email_sent'   => (bool) $emailSent,
+    'status'       => REPORT_INITIAL_STATUS,
     // Municipality resolved from the coordinates; null when it is not in the list
     'luogo_trovato' => $luogo['comune'] !== null,
     'ente'         => $enteComune ?: null,
