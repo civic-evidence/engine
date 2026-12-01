@@ -40,7 +40,6 @@ if ($comune_input === '') {
 
 try {
     // --- 1. Cerca il Comune ---
-    // Ricerca flessibile: cerca "Comune di X" oppure match parziale sul nome
     // Normalizza: l'utente potrebbe scrivere "Roma" o "Comune di Roma"
     $comune_clean = $comune_input;
 
@@ -51,50 +50,13 @@ try {
 
     $comune_clean = trim($comune_clean);
 
-    // Cerca prima un match esatto su "Comune di X"
-    $stmt = $pdo->prepare('
-        SELECT id, nome_ente, tipo_ente, provincia, pec, email_ordinaria
-        FROM enti_pec
-        WHERE tipo_ente = :tipo
-          AND (
-            nome_ente LIKE :pattern_completo
-            OR nome_ente LIKE :pattern_nome
-          )
-        ORDER BY
-            CASE
-                WHEN nome_ente LIKE :exact_match THEN 0
-                ELSE 1
-            END,
-            nome_ente ASC
-        LIMIT 1
-    ');
-
-    $stmt->execute([
-        ':tipo'              => 'comune',
-        ':pattern_completo'  => '%' . $comune_clean . '%',
-        ':pattern_nome'      => '%' . $comune_clean . '%',
-        ':exact_match'       => 'Comune di ' . $comune_clean,
-    ]);
-
-    $comune_row = $stmt->fetch();
+    // Official name; the province (two letters) settles names that are not unique
+    require_once __DIR__ . '/../includes/enti.php';
+    $provincia = strtoupper(trim((string) ($_GET['provincia'] ?? '')));
+    $comune_row = linfa_find_comune($pdo, $comune_clean, preg_match('/^[A-Z]{2}$/', $provincia) ? $provincia : null);
 
     // --- 2. Se trovato, cerca la Sovrintendenza della stessa provincia ---
-    $sovrintendenza_row = null;
-
-    if ($comune_row) {
-        $stmt2 = $pdo->prepare('
-            SELECT id, nome_ente, tipo_ente, provincia, pec, email_ordinaria
-            FROM enti_pec
-            WHERE tipo_ente = :tipo AND provincia = :prov
-            ORDER BY nome_ente ASC
-            LIMIT 1
-        ');
-        $stmt2->execute([
-            ':tipo' => 'sovrintendenza',
-            ':prov' => $comune_row['provincia'],
-        ]);
-        $sovrintendenza_row = $stmt2->fetch();
-    }
+    $sovrintendenza_row = $comune_row ? linfa_find_sovrintendenza($pdo, $comune_row['provincia']) : null;
 
     // --- 3. Costruisci la risposta ---
     $response = [

@@ -48,75 +48,13 @@ if (!$token || !preg_match('/^LINFA-\d{4}-\d{5}$/', $token)) {
 
 $tipi = ['taglio' => 'Taglio abusivo', 'capitozzatura' => 'Capitozzatura', 'altro' => 'Altro danno'];
 
-// PEC lookup tramite reverse geocoding (usa lat/lng per trovare il comune corretto)
+// Municipality of the report and its entry in the list of authorities
 $pecComune = null;
 $pecSovrintendenza = null;
-$comuneNome = '';
-if ($report && $report['lat'] && $report['lng']) {
-    try {
-        // Reverse geocoding con Nominatim per ottenere il nome esatto del comune
-        $nominatimUrl = GEOCODER_URL . '/reverse?format=json'
-            . '&lat=' . urlencode($report['lat'])
-            . '&lon=' . urlencode($report['lng'])
-            . '&zoom=10&addressdetails=1&accept-language=it';
-
-        $ctx = stream_context_create([
-            'http' => [
-                'header' => "User-Agent: LINFA-CivicTech/1.0\r\n",
-                'timeout' => 5,
-            ]
-        ]);
-        $geoJson = @file_get_contents($nominatimUrl, false, $ctx);
-
-        if ($geoJson) {
-            $geoData = json_decode($geoJson, true);
-            if (isset($geoData['address'])) {
-                $addr = $geoData['address'];
-                $comuneNome = $addr['city'] ?? $addr['town'] ?? $addr['village'] ?? $addr['municipality'] ?? '';
-            }
-        }
-
-        // Fallback: prova a estrarre il comune dall'indirizzo (seconda parte)
-        if (!$comuneNome) {
-            $parti = array_map('trim', explode(',', $report['indirizzo']));
-            if (count($parti) >= 2) {
-                $comuneNome = $parti[1]; // tipicamente "Via X, Comune, Provincia"
-            }
-        }
-
-        if ($comuneNome) {
-            // Cerca prima il match esatto "Comune di X", poi LIKE
-            $stmtPec = $pdo->prepare("
-                SELECT nome_ente, pec, email_ordinaria, tipo_ente, provincia
-                FROM enti_pec
-                WHERE tipo_ente = 'comune'
-                  AND (nome_ente LIKE ? OR nome_ente LIKE ?)
-                ORDER BY
-                    CASE WHEN nome_ente LIKE ? THEN 0 ELSE 1 END,
-                    nome_ente ASC
-                LIMIT 1
-            ");
-            $likeExact = 'Comune di ' . $comuneNome;
-            $likePartial = '%' . $comuneNome . '%';
-            $stmtPec->execute([$likeExact, $likePartial, $likeExact]);
-            $pecComune = $stmtPec->fetch();
-
-            // Se trovato il comune, cerca la sovrintendenza della stessa provincia
-            if ($pecComune) {
-                $stmtSov = $pdo->prepare("
-                    SELECT nome_ente, pec, email_ordinaria, tipo_ente
-                    FROM enti_pec
-                    WHERE tipo_ente = 'sovrintendenza' AND provincia = ?
-                    ORDER BY nome_ente ASC
-                    LIMIT 1
-                ");
-                $stmtSov->execute([$pecComune['provincia']]);
-                $pecSovrintendenza = $stmtSov->fetch();
-            }
-        }
-    } catch (Exception $e) {
-        error_log('LINFA PEC lookup error: ' . $e->getMessage());
-    }
+if ($report) {
+    require_once __DIR__ . '/includes/enti.php';
+    $pecComune = linfa_find_report_comune($pdo, $report);
+    $pecSovrintendenza = $pecComune ? linfa_find_sovrintendenza($pdo, $pecComune['provincia']) : null;
 }
 
 // Conta email inviate per questa segnalazione

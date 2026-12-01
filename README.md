@@ -16,8 +16,14 @@ It is the shared engine behind two civic services operated by Piantando Societa 
 1. A citizen takes photos on site; the form records position and time.
 2. The application builds two PDF dossiers: a private one with the reporter's details and the legal references, and a public one without personal data.
 3. The private dossier is emailed to the reporter, with a suggested text for a formal complaint.
-4. On the reporter's request, the report is emailed to the municipality, taken from a table of authority contacts imported from public open data, with the reporter in copy.
+4. On the reporter's request, the report is emailed to the municipality where the report was made, with the reporter in copy. The municipality is read from the coordinates and looked up in a table of authority contacts imported from public open data.
 5. The public record is shown on a map. Personal data stays in the private dossier.
+
+Limits of the current applications:
+
+- The message to the municipality is ordinary email, sent to its ordinary address only. Where the table has only a certified address (PEC), nothing is sent: the page shows the PEC address and a text that the reporter can send from their own certified mailbox.
+- The municipality is matched on its official name and, when the name is not unique, on the province. When the match is uncertain, nothing is sent.
+- PDF dossiers use the Latin-1 character set: characters outside it (emoji, non-Latin scripts) are replaced by `?`.
 
 ## Planned
 

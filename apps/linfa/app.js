@@ -147,7 +147,7 @@
                         utenteHaModificatoIndirizzo = false;
                     }
 
-                    cercaPecComune(comune);
+                    cercaPecComune(comune, siglaProvincia(data.address));
                 }
             }
         })
@@ -237,7 +237,7 @@
                                  '';
                     if (comune && !pecData.comuneNome) {
                         pecData.comuneNome = comune;
-                        cercaPecComune(comune);
+                        cercaPecComune(comune, siglaProvincia(result.address));
                     }
                 }
 
@@ -260,8 +260,14 @@
         });
     }
 
-    function cercaPecComune(nomeComune) {
-        fetch('api/get_pec.php?comune=' + encodeURIComponent(nomeComune))
+    // Province code (two letters) from a geocoder address, when present
+    function siglaProvincia(address) {
+        var code = (address && address['ISO3166-2-lvl6']) || '';
+        return /^IT-[A-Z]{2}$/.test(code) ? code.slice(3) : '';
+    }
+
+    function cercaPecComune(nomeComune, sigla) {
+        fetch('api/get_pec.php?comune=' + encodeURIComponent(nomeComune) + (sigla ? '&provincia=' + encodeURIComponent(sigla) : ''))
             .then(function (resp) { return resp.json(); })
             .then(function (data) {
                 if (data.comune) pecData.comune = data.comune;
@@ -653,6 +659,12 @@
                 URL.revokeObjectURL(url);
 
                 // Mostra successo con token
+                // The server reads the municipality from the coordinates: its answer
+                // replaces the one found from the address typed in the form
+                if (data.luogo_trovato) {
+                    pecData.comune = data.ente || null;
+                    pecData.sovrintendenza = data.sovrintendenza || null;
+                }
                 mostraSuccessoConPec(data.token, data.public_url, data.email_sent, data.manage_key);
             } else {
                 mostraAlertMsg('Errore: ' + (data.error || 'Errore sconosciuto.'), 'danger');

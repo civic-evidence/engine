@@ -27,7 +27,6 @@ if (!pp_rate_limit('send_email_comune', 20, 300)) {
 $input = json_decode(file_get_contents('php://input'), true);
 $token      = trim($input['token'] ?? '');
 $manageKey  = (string) ($input['manage_key'] ?? '');
-$nome_ente  = trim($input['nome_comune'] ?? $input['nome_ente'] ?? '');
 $email_dest = trim($input['email_comune'] ?? '');
 
 if (!preg_match('/^PP-\d{4}-\d{5}$/', $token)) {
@@ -55,34 +54,21 @@ try {
         exit;
     }
 
-    // Resolve recipient: use provided email_comune, or look up by nome_ente, or by address geocode
+    // Recipient: the municipality of the report, at its ordinary email address.
+    // No free address, and no certified mailbox (PEC): a PEC can refuse ordinary
+    // email without any notice to the sender.
+    require_once __DIR__ . '/../includes/enti.php';
     $recipient = null;
     $ente_name = '';
-
-    // Il destinatario deve essere un ente presente nell'elenco: nessun indirizzo libero.
-    if ($email_dest && filter_var($email_dest, FILTER_VALIDATE_EMAIL)) {
-        $stmtE = $pdo->prepare('SELECT nome_ente FROM enti_pec WHERE email_ordinaria = ? OR pec = ? LIMIT 1');
-        $stmtE->execute([$email_dest, $email_dest]);
-        $found = $stmtE->fetchColumn();
-        if ($found) {
-            $recipient = $email_dest;
-            $ente_name = $found;
-        }
-    }
-
-    if (!$recipient && $nome_ente) {
-        $stmt2 = $pdo->prepare("SELECT nome_ente, pec, email_ordinaria FROM enti_pec WHERE tipo_ente = 'comune' AND LOWER(nome_ente) = LOWER(?) LIMIT 1");
-        $stmt2->execute([$nome_ente]);
-        $ente = $stmt2->fetch();
-        if ($ente) {
-            $recipient = $ente['pec'] ?: $ente['email_ordinaria'];
-            $ente_name = $ente['nome_ente'];
-        }
+    $ente = pp_find_report_comune($pdo, $report);
+    if ($ente && !empty($ente['email_ordinaria']) && ($email_dest === '' || strcasecmp($ente['email_ordinaria'], $email_dest) === 0)) {
+        $recipient = $ente['email_ordinaria'];
+        $ente_name = $ente['nome_ente'];
     }
 
     if (!$recipient) {
         http_response_code(400);
-        echo json_encode(['error' => 'Nessun contatto trovato per il Comune']);
+        echo json_encode(['error' => 'Il destinatario non corrisponde all\'indirizzo email ordinario del Comune della segnalazione']);
         exit;
     }
 

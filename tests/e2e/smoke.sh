@@ -64,15 +64,17 @@ for port in 8080 8081; do
   fi
 done
 
-# Dossier email to an authority: key required, recipient must be in enti_pec
+# Dossier email to the municipality of the report: key required; only its ordinary
+# address is accepted, not a free address and not its certified mailbox (PEC)
+send_dossier() { curl -s -X POST "http://localhost:$1/api/send_email_comune.php" -H 'Content-Type: application/json' -d "$2"; }
 for spec in "8080 LINFA" "8081 PP"; do
   set -- $spec
   read tok key < "test-results/last_$2"
-  r=$(curl -s -X POST "http://localhost:$1/api/send_email_comune.php" -H 'Content-Type: application/json' \
-      -d "{\"token\":\"$tok\",\"email_comune\":\"someone@example.test\"}")
+  r=$(send_dossier "$1" "{\"token\":\"$tok\",\"email_comune\":\"protocollo.ordinaria@example.test\"}")
   echo "$r" | grep -q '"success":true' && { echo "FAIL $2 email without key accepted"; fail=1; } || echo "ok   $2 email without key refused"
-  r=$(curl -s -X POST "http://localhost:$1/api/send_email_comune.php" -H 'Content-Type: application/json' \
-      -d "{\"token\":\"$tok\",\"manage_key\":\"$key\",\"email_comune\":\"someone@example.test\"}")
-  echo "$r" | grep -q '"success":true' && { echo "FAIL $2 recipient outside enti_pec accepted"; fail=1; } || echo "ok   $2 recipient outside enti_pec refused"
+  r=$(send_dossier "$1" "{\"token\":\"$tok\",\"manage_key\":\"$key\",\"email_comune\":\"protocollo@example.test\"}")
+  echo "$r" | grep -q '"success":true' && { echo "FAIL $2 certified address accepted"; fail=1; } || echo "ok   $2 certified address refused"
+  r=$(send_dossier "$1" "{\"token\":\"$tok\",\"manage_key\":\"$key\",\"email_comune\":\"protocollo.ordinaria@example.test\"}")
+  echo "$r" | grep -q '"success":true' && echo "ok   $2 email to the ordinary address of the municipality sent" || { echo "FAIL $2 email to the municipality: $r"; fail=1; }
 done
 exit $fail

@@ -271,6 +271,16 @@ if (empty($photo_paths)) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// 4a. Comune della segnalazione
+// ─────────────────────────────────────────────────────────────
+// Taken from the coordinates (includes/enti.php), never from data sent by the
+// browser. Not blocking: if the geocoder does not answer, the place columns
+// stay empty and the report is stored anyway. Done before the numbering lock.
+require_once __DIR__ . '/../includes/enti.php';
+$luogo = pp_reverse_geocode($lat, $lng);
+$enteComune = pp_find_comune($pdo, $luogo['comune'], $luogo['provincia_sigla']);
+
+// ─────────────────────────────────────────────────────────────
 // 4b. Numero della segnalazione
 // ─────────────────────────────────────────────────────────────
 // A named database lock is held from here until the row is stored, so two
@@ -471,8 +481,8 @@ try {
     // Secret returned once to the reporter; required to send the dossier to an authority.
     $manageKey = bin2hex(random_bytes(16));
     $stmt = $pdo->prepare('
-        INSERT INTO reports (token, manage_key_hash, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_rifiuto, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count)
-        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_rifiuto, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0)
+        INSERT INTO reports (token, manage_key_hash, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_rifiuto, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count, comune, provincia_sigla)
+        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_rifiuto, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0, :comune, :provincia_sigla)
     ');
     $stmt->execute([
         ':token'        => $token,
@@ -491,6 +501,8 @@ try {
         ':priv_pdf'     => $privRel,
         ':email_sent'   => 0,
         ':expires_at'   => date('Y-m-d H:i:s', strtotime("+$expiryDays days")),
+        ':comune'       => $luogo['comune'],
+        ':provincia_sigla' => $luogo['provincia_sigla'],
     ]);
 } catch (PDOException $e) {
     http_response_code(500);
@@ -580,6 +592,9 @@ $response = [
     'manage_key'   => $manageKey,
     'public_url'   => BASE_URL . urlencode($token),
     'email_sent'   => (bool) $emailSent,
+    // Municipality resolved from the coordinates; null when it is not in the list
+    'luogo_trovato' => $luogo['comune'] !== null,
+    'ente'         => $enteComune ?: null,
     'pdf_filename' => 'PP_dossier_' . $token . '.pdf',
 ];
 
