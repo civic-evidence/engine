@@ -60,3 +60,42 @@ function captcha_verify(?string $payload): bool
         return false;
     }
 }
+
+/**
+ * Marks a solved challenge as used. Returns false when the same solution was
+ * already used: a solution is accepted once. Called after every other check,
+ * so that a form sent again after a correction keeps its solution.
+ */
+function captcha_consume(?string $payload): bool
+{
+    if (!captcha_enabled()) {
+        return true;
+    }
+    $data = json_decode((string) base64_decode((string) $payload, true), true);
+    if (!is_array($data) || empty($data['signature']) || empty($data['salt'])) {
+        return false;
+    }
+    $dir = sys_get_temp_dir() . '/altcha_used_' . substr(hash('sha256', ALTCHA_HMAC_KEY), 0, 12);
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0700, true);
+    }
+    // Challenges expire after 10 minutes: older records are not needed
+    if (random_int(1, 50) === 1) {
+        foreach (glob($dir . '/*') ?: [] as $file) {
+            if (is_file($file) && filemtime($file) < time() - 3600) {
+                @unlink($file);
+            }
+        }
+    }
+    $file = $dir . '/' . hash('sha256', $data['signature'] . '|' . $data['salt']);
+    $handle = @fopen($file, 'x'); // fails when the record exists
+    if ($handle) {
+        fclose($handle);
+        return true;
+    }
+    if (file_exists($file)) {
+        return false;
+    }
+    error_log('captcha: cannot record used challenges in ' . $dir);
+    return true;
+}

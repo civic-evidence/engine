@@ -1,6 +1,6 @@
 # Local test environment
 
-Runs LINFA and Segnala PlasticPull with MariaDB and a mail sink. For development and testing only.
+Runs LINFA and Segnala PlasticPull with MariaDB, a mail sink and a stand-in for the reverse geocoder (every point is in Milan). For development and testing only.
 
 ## Requirements
 

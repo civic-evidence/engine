@@ -27,7 +27,7 @@ function linfa_reverse_geocode($lat, $lng): array
         ]]);
         // zoom=10 returns the municipality; a higher zoom returns the hamlet
         $json = @file_get_contents(
-            GEOCODER_URL . '/reverse?format=jsonv2&zoom=10&addressdetails=1&accept-language=it'
+            GEOCODER_SERVER_URL . '/reverse?format=jsonv2&zoom=10&addressdetails=1&accept-language=it'
             . '&lat=' . urlencode((string) $lat) . '&lon=' . urlencode((string) $lng),
             false,
             $ctx

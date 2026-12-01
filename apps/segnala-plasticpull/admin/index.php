@@ -5,7 +5,7 @@
  * ============================================================
  */
 
-session_start();
+// The session is started by config.php (includes/security.php) with its cookie settings
 require_once __DIR__ . '/../config.php';
 
 $is_logged_in = isset($_SESSION['pp_admin_user_id']);
@@ -49,6 +49,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 function handle_login() {
     global $pdo;
 
+    // Three failed attempts per hour for each address; successful logins are not counted
+    if (!pp_rate_limit('admin_login', 3, 3600, false)) {
+        $_SESSION['pp_error'] = 'Accesso bloccato. Riprova più tardi.';
+        redirect_to_admin();
+    }
+
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
@@ -62,19 +68,8 @@ function handle_login() {
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
-        // 21/09/2026: verifica con password_verify(); le password ancora in chiaro
-        // vengono accettate una volta e convertite in hash bcrypt.
-        $ok = false;
-        if ($user) {
-            $stored = (string)$user['password_hash'];
-            if (preg_match('/^\$2[aby]\$/', $stored)) {
-                $ok = password_verify($password, $stored);
-            } elseif ($stored !== '' && hash_equals($stored, $password)) {
-                $ok = true;
-                $pdo->prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?')
-                    ->execute([password_hash($password, PASSWORD_BCRYPT), $user['id']]);
-            }
-        }
+        // Passwords are stored as hashes only (password_hash)
+        $ok = $user && password_verify($password, (string) $user['password_hash']);
         if ($ok) {
             session_regenerate_id(true);
             $_SESSION['pp_admin_user_id'] = $user['id'];
@@ -87,8 +82,7 @@ function handle_login() {
         error_log('Admin login query error: ' . $e->getMessage());
     }
 
-    // 21/09/2026: rimosso l'accesso di riserva admin / ADMIN_PASSWORD.
-
+    pp_rate_limit('admin_login', 3, 3600);
     $_SESSION['pp_error'] = 'Email o password non validi.';
     redirect_to_admin();
 }
@@ -131,6 +125,14 @@ function handle_delete() {
     $id = intval($_POST['report_id'] ?? 0);
     if ($id <= 0) { $_SESSION['pp_error'] = 'ID non valido.'; redirect_to_admin(); }
     try {
+        // The files and the email log of the report are removed with the row
+        $stmt = $pdo->prepare('SELECT token, photo_paths, public_pdf_path, private_pdf_path FROM reports WHERE id = ?');
+        $stmt->execute([$id]);
+        if ($row = $stmt->fetch()) {
+            require_once __DIR__ . '/../includes/files.php';
+            pp_delete_report_files($row);
+            $pdo->prepare('DELETE FROM email_log WHERE report_token = ?')->execute([$row['token']]);
+        }
         $pdo->prepare('DELETE FROM reports WHERE id = ?')->execute([$id]);
         $_SESSION['pp_success'] = 'Segnalazione eliminata.';
     } catch (PDOException $e) {

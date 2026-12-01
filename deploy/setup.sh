@@ -36,6 +36,7 @@ SMTP_USER=test
 SMTP_PASS=test
 SMTP_FROM=noreply@example.test
 ALTCHA_HMAC_KEY=$ALTCHAKEY
+GEOCODER_SERVER_URL=http://geocoder:8090
 ENV
 done
 printf 'admin@example.test\n%s\n' "$ADMINPW" > env/test-admin.txt

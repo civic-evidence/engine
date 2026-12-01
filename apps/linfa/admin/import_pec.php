@@ -9,67 +9,17 @@
  * ============================================================
  */
 
-session_start();
+// The session is started by config.php (includes/security.php) with its cookie settings
 require_once __DIR__ . '/../config.php';
 
 // URL ufficiale CSV DAIT
 define('DAIT_CSV_URL', 'https://dait.interno.gov.it/territorio-e-autonomie-locali/sut/open_data/elenco_contatti_comuni_italiani.csv');
 
-// --- Gestione logout ---
-if (isset($_GET['logout'])) {
-    unset($_SESSION['admin_logged']);
+// Access only with an admin session opened from index.php
+if (empty($_SESSION['admin_logged'])) {
     header('Location: index.php');
     exit;
 }
-
-// --- Gestione login ---
-$login_error = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login') {
-    // 07/10/2026: come admin/index.php, una ADMIN_PASSWORD vuota non apre piu' l'accesso
-    if (defined('ADMIN_PASSWORD') && ADMIN_PASSWORD !== '' && hash_equals(ADMIN_PASSWORD, (string)($_POST['password'] ?? ''))) {
-        $_SESSION['admin_logged'] = true;
-    } else {
-        $login_error = 'Password errata.';
-    }
-}
-
-if (empty($_SESSION['admin_logged'])) {
-?>
-<!DOCTYPE html>
-<html lang="it">
-<head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LINFA — Import Comuni</title>
-    <link rel="icon" href="../favicon.png" type="image/png">
-    <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/theme.css">
-    <link rel="stylesheet" href="../style.css">
-</head>
-<body class="bg-light">
-    <nav class="navbar navbar-expand-md linfa-navbar linfa-navbar--admin">
-        <div class="container">
-            <a class="navbar-brand text-white linfa-logo" href="index.php">LINFA <small style="font-size:0.55em;font-weight:400;opacity:0.7;">Admin</small></a>
-            <ul class="navbar-nav ms-auto gap-2">
-                <li class="nav-item"><a class="nav-link text-white" href="../" target="_blank" rel="noopener">Sito &nearr;</a></li>
-            </ul>
-        </div>
-    </nav>
-    <div class="container" style="max-width: 420px; margin-top: 100px;">
-        <div class="card shadow-sm"><div class="card-body p-6">
-            <h2 class="mb-4 text-center">Accesso Admin</h2>
-            <?php if ($login_error): ?><div class="alert alert-danger"><?= htmlspecialchars($login_error) ?></div><?php endif; ?>
-            <form method="POST">
-                <input type="hidden" name="action" value="login">
-                <div class="mb-4">
-                    <label for="password" class="form-label fw-medium">Password</label>
-                    <input type="password" id="password" name="password" class="form-control" placeholder="Inserisci la password" required autofocus>
-                </div>
-                <button type="submit" class="btn btn-primary w-100">Accedi</button>
-            </form>
-        </div></div>
-    </div>
-</body></html>
-<?php exit; }
 
 // ===========================================================
 // AREA AUTENTICATA
@@ -77,6 +27,15 @@ if (empty($_SESSION['admin_logged'])) {
 
 $feedback = '';
 $feedback_type = '';
+
+// One CSRF check for every action of this page
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !linfa_csrf_verify_admin()) {
+    $_POST = [];
+    $_FILES = [];
+    $feedback = 'Errore di sicurezza: token CSRF non valido. Ricarica la pagina e riprova.';
+    $feedback_type = 'danger';
+}
+
 $stats = ['nuovi' => 0, 'aggiornati' => 0, 'invariati' => 0, 'errori' => 0, 'totale_csv' => 0];
 
 // Conta i record attuali
@@ -414,6 +373,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'test_
 
                     <form method="POST">
                         <input type="hidden" name="action" value="aggiorna_dait">
+                        <?= linfa_csrf_field_admin() ?>
                         <button type="submit" class="btn btn-primary"
                                 onclick="this.disabled=true; this.innerHTML='Scaricamento in corso...'; this.form.submit();">
                             Scarica CSV dal DAIT e aggiorna database
@@ -432,6 +392,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'test_
                     </p>
                     <form method="POST" class="d-flex gap-2">
                         <input type="hidden" name="action" value="test_email">
+                        <?= linfa_csrf_field_admin() ?>
                         <input type="email" name="test_email" class="form-control" placeholder="tuo@email.com" required style="max-width: 300px;">
                         <button type="submit" class="btn btn-outline-primary">Invia test</button>
                     </form>
@@ -448,6 +409,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'test_
                     </p>
                     <form method="POST" enctype="multipart/form-data">
                         <input type="hidden" name="action" value="upload_csv">
+                        <?= linfa_csrf_field_admin() ?>
                         <div class="d-flex gap-2">
                             <input type="file" name="csv_file" class="form-control" accept=".csv,.txt" required style="max-width: 350px;">
                             <button type="submit" class="btn btn-outline-primary">Carica e aggiorna</button>

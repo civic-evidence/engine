@@ -27,17 +27,17 @@ define('DB_PASS', env('DB_PASS', ''));
 // ═══════════════════════════════════════════════════════════════
 // URL BASE DEL SITO — COMPILARE CON IL TUO DOMINIO
 // ═══════════════════════════════════════════════════════════════
-define('BASE_URL', env('BASE_URL', 'https://linfa.piantando.it/'));
+define('BASE_URL', env('BASE_URL', 'http://localhost:8080/'));
 
 // ═══════════════════════════════════════════════════════════════
 // INSTANCE IDENTITY (operator, contacts). Defaults: Piantando instance.
 // ═══════════════════════════════════════════════════════════════
-define('OPERATOR_NAME', env('OPERATOR_NAME', 'Piantando Società Benefit'));
-define('OPERATOR_URL', env('OPERATOR_URL', 'https://piantando.it'));
-define('CONTACT_EMAIL', env('CONTACT_EMAIL', 'linfa@piantando.it'));
-define('PRIVACY_EMAIL', env('PRIVACY_EMAIL', 'privacy@piantando.it'));
+define('OPERATOR_NAME', env('OPERATOR_NAME', 'Gestore non configurato'));
+define('OPERATOR_URL', env('OPERATOR_URL', 'https://example.org'));
+define('CONTACT_EMAIL', env('CONTACT_EMAIL', 'contact@example.org'));
+define('PRIVACY_EMAIL', env('PRIVACY_EMAIL', 'privacy@example.org'));
 // Optional internal copy of every dossier sent to an authority (empty = none).
-define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', 'linfa@piantando.it'));
+define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', ''));
 
 // ═══════════════════════════════════════════════════════════════
 // AMBIENTE
@@ -78,6 +78,8 @@ define('MAP_TILE_URL', env('MAP_TILE_URL', 'https://tile.openstreetmap.org/{z}/{
 define('MAP_TILE_ATTRIBUTION', env('MAP_TILE_ATTRIBUTION', '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'));
 define('GEOCODER_URL', rtrim(env('GEOCODER_URL', 'https://nominatim.openstreetmap.org'), '/'));
 define('GEOCODER_FALLBACK_URL', rtrim(env('GEOCODER_FALLBACK_URL', 'https://photon.komoot.io'), '/'));
+// Geocoder used by the server (municipality of a report). Same service as the browser unless set.
+define('GEOCODER_SERVER_URL', rtrim(env('GEOCODER_SERVER_URL', GEOCODER_URL), '/'));
 
 // ═══════════════════════════════════════════════════════════════
 // EMAIL (SMTP) — Compilare per abilitare l'invio email

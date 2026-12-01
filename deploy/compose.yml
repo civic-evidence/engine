@@ -18,6 +18,11 @@ services:
       MP_SMTP_AUTH_ACCEPT_ANY: "1"
       MP_SMTP_AUTH_ALLOW_INSECURE: "1"
     ports: ["8025:8025"]
+  geocoder:
+    # Local stand-in for the reverse geocoder (deploy/fixtures/geocoder_stub.php)
+    build: ./docker
+    command: ["php", "-S", "0.0.0.0:8090", "/stub/geocoder_stub.php"]
+    volumes: ["./fixtures:/stub:ro"]
   linfa:
     build: ./docker
     depends_on: { db: { condition: service_healthy } }

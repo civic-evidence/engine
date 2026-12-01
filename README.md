@@ -52,7 +52,7 @@ The parts below are not implemented yet; see [ROADMAP.md](ROADMAP.md).
 
 ## Self-hosting
 
-Requirements of the current applications: PHP 8.1 or later, MySQL or MariaDB, Composer, Apache with `mod_rewrite`.
+Requirements of the current applications: PHP 8.1 or later with the `pdo_mysql`, `gd`, `exif`, `mbstring` and `fileinfo` extensions, MySQL or MariaDB, Composer, Apache with `mod_rewrite`.
 
 ```
 cd apps/linfa                      # or apps/segnala-plasticpull
