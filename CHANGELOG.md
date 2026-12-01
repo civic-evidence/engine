@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Changed
 
 - README and `publiccode.yml` describe what the applications do today and list the planned parts separately.
+- Terms of both applications list the third-party services actually used (fallback geocoder, email delivery, optional Telegram notification).
+- `docs/architecture.md` is marked as the target architecture.
 
 ### Removed
 
