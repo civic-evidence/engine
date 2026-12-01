@@ -48,8 +48,8 @@ define('APP_ENV', env('APP_ENV', 'production'));
 // PASSWORD ADMIN — CAMBIARE IN PRODUZIONE!
 // ═══════════════════════════════════════════════════════════════
 define('ADMIN_PASSWORD', env('ADMIN_PASSWORD', ''));
-// Valeva 'admin123' e faceva entrare chiunque con qualunque email. L'accesso
-// ora passa solo dalla tabella admin_users, con password cifrata.
+// Accesso di riserva facoltativo all'area di amministrazione. Vuoto = disattivato:
+// l'accesso passa solo dalla tabella admin_users, con password cifrata.
 
 // ═══════════════════════════════════════════════════════════════
 // PERCORSI UPLOAD
