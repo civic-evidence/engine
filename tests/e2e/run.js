@@ -1,7 +1,8 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const [adminUser, adminPw] = fs.readFileSync(require('path').join(__dirname, '../../deploy/env/test-admin.txt'), 'utf8').trim().split('\n');
+// Third line, when present: password of the LINFA administrator after the reset test of smoke.sh
+const [adminUser, adminPw, linfaPw] = fs.readFileSync(require('path').join(__dirname, '../../deploy/env/test-admin.txt'), 'utf8').trim().split('\n');
 const last = (k) => { try { return fs.readFileSync(require('path').join(__dirname, '../../deploy/test-results/last_' + k), 'utf8').split(' ')[0]; } catch (e) { return ''; } };
 const apps = {
   linfa: { base: 'http://localhost:8080/', pages: ['', 'segnala', 'mappa', 'guida', 'cosa-scrivere', 'riferimenti', 'termini', 'comune', 'taglio-alberi', last('LINFA'), 'admin/'] },
@@ -33,7 +34,7 @@ const apps = {
     // admin login
     await page.goto(a.base + 'admin/');
     await page.fill('input[name=email], input[type=email]', adminUser);
-    await page.fill('input[name=password]', adminPw);
+    await page.fill('input[name=password]', name === 'linfa' && linfaPw ? linfaPw : adminPw);
     await Promise.all([page.waitForLoadState('load'), page.click('button[type=submit], input[type=submit]')]);
     await page.waitForTimeout(1000);
     const body = await page.content();

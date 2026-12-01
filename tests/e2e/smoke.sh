@@ -105,7 +105,8 @@ done
 # link built from the configured address and not from the request, valid once, other open
 # links cancelled by the change, a fourth request in the hour refused, new password accepted
 A=http://localhost:8080/admin
-admin_email=$(sed -n 1p env/test-admin.txt); old_pw=$(sed -n 2p env/test-admin.txt)
+admin_email=$(sed -n 1p env/test-admin.txt); old_pw=$(sed -n 3p env/test-admin.txt)
+[ -n "$old_pw" ] || old_pw=$(sed -n 2p env/test-admin.txt)
 new_pw=$(python3 -c "import secrets;print(secrets.token_urlsafe(12))")
 # One session for all the steps. The cookie is sent by hand: it is marked Secure and the
 # requests below also use a Host header that is not localhost
@@ -146,7 +147,7 @@ login() { curl -s -o /dev/null -w '%{http_code}' -c test-results/login.jar "$A/i
 [ "$(login "$old_pw")" = 200 ] && echo "ok   reset: old password refused" || { echo "FAIL reset: old password still accepted"; fail=1; }
 if [ "$(login "$new_pw")" = 302 ]; then
   echo "ok   reset: new password accepted"
-  # The browser tests log in with the password of this file
-  printf '%s\n%s\n' "$admin_email" "$new_pw" > env/test-admin.txt
+  # The browser tests read the new password of the LINFA administrator from the third line
+  printf '%s\n%s\n%s\n' "$admin_email" "$(sed -n 2p env/test-admin.txt)" "$new_pw" > env/test-admin.txt
 else echo "FAIL reset: new password refused"; fail=1; fi
 exit $fail
