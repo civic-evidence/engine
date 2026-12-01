@@ -25,7 +25,8 @@ const apps = {
       await page.waitForTimeout(1200);
       const html = await page.content();
       const phpErr = /<b>(Warning|Fatal error|Notice|Deprecated)<\/b>/.test(html);
-      await page.addScriptTag({ content: axe });
+      // evaluated, not injected as a script element: the Content-Security-Policy refuses inline scripts
+      await page.evaluate(axe);
       const res = await page.evaluate(async () => { const r = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }); return r.violations.map(v => `${v.impact}:${v.id}(${v.nodes.length})`); });
       out[name].pages[p || '/'] = { status: resp ? resp.status() : 'ERR', phpErr, errors: [...new Set(errs)], axe: res };
     }
@@ -39,6 +40,14 @@ const apps = {
     out[name].admin.loggedIn = /logout|esci|Logout|Esci/.test(body);
     out[name].admin.phpErr = /<b>(Warning|Fatal error|Notice|Deprecated)<\/b>/.test(body);
     out[name].admin.text = (await page.innerText('body')).replace(/\s+/g, ' ').slice(0, 300);
+    // admin area: tab buttons work without inline event attributes and nothing is refused by the Content-Security-Policy
+    errs = [];
+    out[name].admin.tabs = true;
+    if (await page.$('.tab-btn')) {
+      await page.click('.tab-btn:has-text("Enti PEC")'); await page.waitForTimeout(300);
+      out[name].admin.tabs = await page.evaluate(() => { const t = document.getElementById('tab-pec'); return !!t && t.classList.contains('active'); });
+    }
+    out[name].admin.errors = [...new Set(errs)];
     await page.screenshot({ path: require('path').join(__dirname, '../../deploy/test-results/') + `admin_${name}.png`, fullPage: false });
     await ctx.close();
     out[name].external = [...out[name].external];
@@ -49,6 +58,8 @@ const apps = {
   const failures = [];
   for (const [name, v] of Object.entries(out)) {
     if (!v.admin.loggedIn) failures.push(`${name}: admin login failed`);
+    if (!v.admin.tabs) failures.push(`${name}: admin tab buttons do not respond`);
+    for (const e of v.admin.errors || []) if (!/404 \(Not Found\)/.test(e)) failures.push(`${name} admin: ${e}`);
     for (const [pg, r] of Object.entries(v.pages)) {
       if (r.status !== 200) failures.push(`${name} ${pg}: HTTP ${r.status}`);
       if (r.phpErr) failures.push(`${name} ${pg}: PHP error in page`);

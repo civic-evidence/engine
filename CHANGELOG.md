@@ -28,6 +28,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Photos are decoded and written again when received, so metadata (position, date, device) never reaches the public files.
 - Deleting a report from the admin area also removes its photos, its PDF files and its email log.
 - Segnala PlasticPull: default map tiles from OpenStreetMap (the previous provider now requires a key).
+- `REPORT_INITIAL_STATUS` sets whether a new report is published at once (`approved`, default) or after approval in the admin area (`pending`).
+- The report form warns that notes and photos are public.
 - Report numbers: Segnala PlasticPull takes the next number from the highest number already issued, as LINFA does, instead of the highest row id; in both applications a database lock keeps two submissions sent at the same time from taking the same number.
 - Photos and PDF files written by a submission that fails are removed.
 - Time zone: PHP and the database session use the same zone, set with `APP_TIMEZONE` (default `Europe/Rome`).
@@ -37,6 +39,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Security
 
+- Content-Security-Policy: inline scripts run only with a per-response nonce and inline event attributes are refused; the pages use declarative attributes handled by `assets/actions.js`. Inline styles are still allowed.
+- LINFA no longer writes recipient addresses and subjects of outgoing email to the PHP log.
 - Admin area: the session cookie settings now apply to admin pages; the authorities import page of LINFA has no separate password form and checks the CSRF token; failed logins are limited per address in both applications and successful ones are not counted; Segnala PlasticPull no longer accepts a password stored in clear text.
 - A solved anti-spam challenge is accepted once.
 - Rate limit counters are written under a file lock and old counter files are removed.
