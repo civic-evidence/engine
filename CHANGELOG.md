@@ -21,9 +21,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Terms of both applications list the third-party services actually used (fallback geocoder, email delivery, Telegram notification to the operator).
 - `docs/architecture.md` is marked as the target architecture.
 - README lists the limits of the current applications (ordinary email only, municipality matching, PDF character set).
+- Configuration defaults no longer carry the operator, contacts and archive copy address of the Piantando instances; set them in `.env`.
 
 ### Fixed
 
+- Photos are decoded and written again when received, so metadata (position, date, device) never reaches the public files.
+- Deleting a report from the admin area also removes its photos, its PDF files and its email log.
+- Segnala PlasticPull: default map tiles from OpenStreetMap (the previous provider now requires a key).
 - Report numbers: Segnala PlasticPull takes the next number from the highest number already issued, as LINFA does, instead of the highest row id; in both applications a database lock keeps two submissions sent at the same time from taking the same number.
 - Photos and PDF files written by a submission that fails are removed.
 - Time zone: PHP and the database session use the same zone, set with `APP_TIMEZONE` (default `Europe/Rome`).
@@ -33,6 +37,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Security
 
+- Admin area: the session cookie settings now apply to admin pages; the authorities import page of LINFA has no separate password form and checks the CSRF token; failed logins are limited per address in both applications and successful ones are not counted; Segnala PlasticPull no longer accepts a password stored in clear text.
+- A solved anti-spam challenge is accepted once.
+- Rate limit counters are written under a file lock and old counter files are removed.
+- Form values: tax code check character, coordinate ranges and maximum lengths are checked on the server.
 - Public report pages: the address typed by the reporter is inserted in the map popup as text, and structured data (JSON-LD) is encoded so that it cannot close its script element.
 
 ### Removed

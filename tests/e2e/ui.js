@@ -34,7 +34,7 @@ let failed = 0;
     const inj = await v.evaluate(() => ({ flag: window.__inj, img: !!document.querySelector('img[src="x"]'), ld: [...document.querySelectorAll('script[type="application/ld+json"]')].every(s => { try { JSON.parse(s.textContent); return true; } catch (e) { return false; } }) }));
     if (inj.flag !== undefined || inj.img || !inj.ld) { console.log('FAIL address rendered as markup', base, JSON.stringify(inj)); failed++; }
     if (await v.$('#vis_nome')) {
-      await v.fill('#vis_nome', 'Visitatore'); await v.fill('#vis_cognome', 'Prova'); await v.fill('#vis_cf', 'VRDLGU80A01F205X');
+      await v.fill('#vis_nome', 'Visitatore'); await v.fill('#vis_cognome', 'Prova'); await v.fill('#vis_cf', 'VRDLGU80A01F205T');
       if (await v.$('#vis_email')) await v.fill('#vis_email', 'visitatore@example.test');
       if (await v.$('altcha-widget')) {
         await v.click('altcha-widget input[type=checkbox]');
