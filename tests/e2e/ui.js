@@ -23,7 +23,7 @@ let failed = 0;
     }
     await p.click('#btnSubmit'); await p.waitForTimeout(5000);
     await p.screenshot({ path: require('path').join(__dirname, '../../deploy/test-results/ui_') + base.slice(-5, -1) + '.png' });
-    const token = (await p.innerText('body')).match(/(LINFA|PP)-2026-\d{5}/)?.[0];
+    const token = (await p.innerText('body')).match(/(LINFA|PP)-\d{4}-\d{5}/)?.[0];
     // visitor form on the public report page
     const v = await b.newPage({ viewport: { width: 1280, height: 900 } });
     const external = new Set(); v.on('request', r => { const h = new URL(r.url()).hostname; if (h !== 'localhost') external.add(h); });
@@ -45,7 +45,7 @@ let failed = 0;
     console.log(base, '| visitor:', vis, '| external hosts:', [...external]);
     if (!vis || !vis.startsWith('200')) { console.log('FAIL visitor email', base); failed++; }
     if (!api || !api.startsWith('200')) { console.log('FAIL submission', base); failed++; }
-    console.log(base, '| api:', api, '| errs:', errs, '| url:', p.url(), '| text:', (await p.innerText('body')).replace(/\s+/g, ' ').match(/(LINFA|PP)-2026-\d{5}[^.]{0,80}/)?.[0]);
+    console.log(base, '| api:', api, '| errs:', errs, '| url:', p.url(), '| text:', (await p.innerText('body')).replace(/\s+/g, ' ').match(/(LINFA|PP)-\d{4}-\d{5}[^.]{0,80}/)?.[0]);
   }
   await b.close();
   process.exitCode = failed ? 1 : 0;
