@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - README and `publiccode.yml` describe what the applications do today and list the planned parts separately.
 - Terms of both applications list the third-party services actually used (fallback geocoder, email delivery, Telegram notification to the operator).
 - `docs/architecture.md` is marked as the target architecture.
+- README lists the limits of the current applications (ordinary email only, municipality matching, PDF character set).
 
 ### Fixed
 
@@ -27,6 +28,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Photos and PDF files written by a submission that fails are removed.
 - Time zone: PHP and the database session use the same zone, set with `APP_TIMEZONE` (default `Europe/Rome`).
 - End-to-end tests no longer depend on the current year; a test sends two submissions at the same time.
+- Municipality of a report: read once from the coordinates and stored with the report (new columns in Segnala PlasticPull, `migration_v3_luogo.sql`), instead of a geocoding request at every page view. The entry in the authorities list is matched on the official name and, when needed, on the province; partial name matches are gone, and an uncertain match sends nothing. One function per application (`includes/enti.php`) replaces four copies of the lookup.
+- Email to the municipality: sent to the ordinary address of the municipality of the report only; certified addresses (PEC) and addresses chosen by the browser are refused.
 
 ### Security
 
