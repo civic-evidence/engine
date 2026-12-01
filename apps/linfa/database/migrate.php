@@ -28,6 +28,7 @@ $files = [
     'migration_v6_admin_users.sql',
     'migration_v7_luogo.sql',
     'migration_v9_manage_key.sql',
+    'migration_v10_admin_password_reset.sql',
 ];
 
 // Errors meaning "already applied": table exists, duplicate column, duplicate key name, duplicate foreign key

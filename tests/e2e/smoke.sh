@@ -101,4 +101,52 @@ for spec in "8080 LINFA" "8081 PP"; do
   r=$(send_dossier "$1" "{\"token\":\"$tok\",\"manage_key\":\"$key\",\"email_comune\":\"protocollo.ordinaria@example.test\"}")
   echo "$r" | grep -q '"success":true' && echo "ok   $2 email to the ordinary address of the municipality sent" || { echo "FAIL $2 email to the municipality: $r"; fail=1; }
 done
+# Password reset of the LINFA admin area: same answer for an unknown and a known address,
+# link built from the configured address and not from the request, valid once, other open
+# links cancelled by the change, a fourth request in the hour refused, new password accepted
+A=http://localhost:8080/admin
+admin_email=$(sed -n 1p env/test-admin.txt); old_pw=$(sed -n 2p env/test-admin.txt)
+new_pw=$(python3 -c "import secrets;print(secrets.token_urlsafe(12))")
+# One session for all the steps. The cookie is sent by hand: it is marked Secure and the
+# requests below also use a Host header that is not localhost
+sid=$(curl -s -o /dev/null -D - "$A/?forgot=1" | tr -d '\r' | sed -n 's/^[Ss]et-[Cc]ookie: PHPSESSID=\([^;]*\).*/\1/p' | head -1)
+# csrf URL [Host header]: token of the form
+csrf() { curl -s -H "Cookie: PHPSESSID=$sid" -H "Host: ${2:-localhost:8080}" "$1" | grep -o 'name="csrf_admin_token" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"$//'; }
+# ask EMAIL [Host header]: request of the link; prints the page without the values that change at every answer
+ask() { curl -s -H "Cookie: PHPSESSID=$sid" -H "Host: ${2:-localhost:8080}" "$A/index.php?forgot=1" -d action=forgot_request \
+    --data-urlencode "csrf_admin_token=$(csrf "$A/?forgot=1" "${2:-}")" --data-urlencode "email=$1" \
+  | sed -e 's/nonce="[^"]*"//g' -e 's/name="csrf_admin_token" value="[^"]*"//'; }
+reset_mails() { curl -s http://localhost:8025/api/v1/messages | python3 -c "
+import sys, json
+print(' '.join(m['ID'] for m in json.load(sys.stdin)['messages'] if 'ripristino' in m['Subject']))"; }
+link_of() { curl -s "http://localhost:8025/api/v1/message/$1" | python3 -c "
+import sys, json, re
+m = re.search(r'http://localhost:8080/admin/\?reset=[a-f0-9]{64}', json.load(sys.stdin)['HTML'])
+print(m.group(0) if m else '')"; }
+n0=$(reset_mails | wc -w)
+r_unknown=$(ask nobody@example.test attacker.example.test)
+[ "$(reset_mails | wc -w)" = "$n0" ] && echo "ok   reset: no email for an unknown address" || { echo "FAIL reset: email sent for an unknown address"; fail=1; }
+r_known=$(ask "$admin_email" attacker.example.test)
+[ "$r_unknown" = "$r_known" ] && echo "$r_known" | grep -q 'riceverai a breve' && echo "ok   reset: same answer for an unknown and a known address" || { echo "FAIL reset: the answer tells whether the address exists"; fail=1; }
+sleep 1
+link1=$(link_of "$(reset_mails | cut -d' ' -f1)")
+[ -n "$link1" ] && echo "ok   reset: link sent, built from the configured address" || { echo "FAIL reset: no link with the configured address in the email"; fail=1; }
+ask "$admin_email" >/dev/null; sleep 1
+link2=$(link_of "$(reset_mails | cut -d' ' -f1)")
+[ -n "$link2" ] && [ "$link2" != "$link1" ] && echo "ok   reset: second link sent" || { echo "FAIL reset: second link missing"; fail=1; }
+n3=$(reset_mails | wc -w)
+ask "$admin_email" | grep -q 'Troppe richieste' && [ "$(reset_mails | wc -w)" = "$n3" ] && echo "ok   reset: fourth request in the hour refused" || { echo "FAIL reset: fourth request in the hour accepted"; fail=1; }
+t=$(csrf "$link1")
+code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H "Cookie: PHPSESSID=$sid" "$A/index.php" -d action=reset_password --data-urlencode "csrf_admin_token=$t" \
+  -d "token=${link1##*=}" --data-urlencode "new_password=$new_pw" --data-urlencode "confirm_password=$new_pw")
+case "$code" in "302 "*"reset_ok=1") echo "ok   reset: new password saved" ;; *) echo "FAIL reset: new password not saved ($code)"; fail=1 ;; esac
+curl -s "$link1" | grep -q 'Link non valido' && echo "ok   reset: link refused the second time" || { echo "FAIL reset: link accepted twice"; fail=1; }
+curl -s "$link2" | grep -q 'Link non valido' && echo "ok   reset: other open link cancelled by the change" || { echo "FAIL reset: other open link still valid"; fail=1; }
+login() { curl -s -o /dev/null -w '%{http_code}' -c test-results/login.jar "$A/index.php" -d action=login --data-urlencode "email=$admin_email" --data-urlencode "password=$1"; }
+[ "$(login "$old_pw")" = 200 ] && echo "ok   reset: old password refused" || { echo "FAIL reset: old password still accepted"; fail=1; }
+if [ "$(login "$new_pw")" = 302 ]; then
+  echo "ok   reset: new password accepted"
+  # The browser tests log in with the password of this file
+  printf '%s\n%s\n' "$admin_email" "$new_pw" > env/test-admin.txt
+else echo "FAIL reset: new password refused"; fail=1; fi
 exit $fail

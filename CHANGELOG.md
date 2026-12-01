@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Composer manifests for PHPMailer and FPDF.
 - CI: PHP syntax check and secret scanning.
 - Visual theme on top of Bootstrap 5.3 (`assets/theme.css`) reproducing the production appearance, with self-hosted Bootstrap and fonts (Raleway, Libre Franklin, Manrope, OFL-1.1).
+- LINFA: password reset for the admin area. The link is sent by email, is valid for one hour and can be used once; the database keeps only the hash of the link (migration v10).
 
 ### Changed
 

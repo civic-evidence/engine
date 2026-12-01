@@ -11,6 +11,7 @@ How the current applications (`apps/linfa`, `apps/segnala-plasticpull`) handle p
 | Type, address, coordinates, notes, photos | `reports` table; `uploads/photos/`; public PDF | Everyone: map, report page, public PDF |
 | Name, surname and tax code of a visitor who writes to the municipality from a report page | `email_log` table (name and tax code) | Admin area; the municipality |
 | IP address | Rate limit counters in the temporary folder, as a hash in the file name, removed after one day | Nobody |
+| IP address of a password reset request for the admin area (LINFA) | `admin_password_reset` table, with the hash of the link; rows are removed after seven days | Database only |
 
 ## Public output
 
@@ -34,3 +35,4 @@ How the current applications (`apps/linfa`, `apps/segnala-plasticpull`) handle p
 - The identity of the reporter is not verified and the email address is not confirmed: the tax code is checked for format and check character only.
 - An instance can keep an archive copy of every message sent to a municipality (`ARCHIVE_BCC_EMAIL`); when it is set, the terms page says so.
 - A report is public as soon as it is sent unless `REPORT_INITIAL_STATUS=pending`; notes and photos can contain data about other people.
+- Admin password reset (LINFA): the answer on screen is the same for every address, but the time it takes can differ when a message is sent; sessions already open stay valid after the password changes.
