@@ -118,6 +118,8 @@ class PlasticPullPDF extends FPDF
 // 0. Verifica anti-spam ALTCHA (se configurata)
 // ─────────────────────────────────────────────────────────────
 require_once __DIR__ . '/../includes/captcha.php';
+require_once __DIR__ . '/../includes/validation.php';
+require_once __DIR__ . '/../includes/files.php';
 if (!captcha_verify($_POST['altcha'] ?? null)) {
     http_response_code(400);
     header('Content-Type: application/json; charset=utf-8');
@@ -149,10 +151,13 @@ if (!$accetta_email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 $errori = [];
 if ($nome === '') $errori[] = 'Il nome è obbligatorio.';
 if ($cognome === '') $errori[] = 'Il cognome è obbligatorio.';
-if (!preg_match('/^[A-Z]{6}[0-9]{2}[A-Z][0-9]{2}[A-Z][0-9]{3}[A-Z]$/', $codice_fiscale)) {
+if (!pp_codice_fiscale_valido($codice_fiscale)) {
     $errori[] = 'Codice Fiscale non valido.';
 }
-if (!is_numeric($lat) || !is_numeric($lng)) $errori[] = 'Coordinate non valide.';
+if (!pp_coordinate_valide($lat, $lng)) $errori[] = 'Coordinate non valide.';
+if (mb_strlen($nome) > 100 || mb_strlen($cognome) > 100) $errori[] = 'Nome o cognome troppo lunghi.';
+if (mb_strlen($indirizzo) > 255) $errori[] = "L'indirizzo è troppo lungo.";
+if (mb_strlen($note) > 2000) $errori[] = 'Le note superano i 2000 caratteri.';
 if ($indirizzo === '') $errori[] = "L'indirizzo è obbligatorio.";
 
 $tipi_validi = ['plastica', 'ingombranti', 'edili', 'organici', 'pericolosi', 'misti', 'altro'];
@@ -234,21 +239,12 @@ for ($i = 0; $i < $num; $i++) {
         exit;
     }
 
-    // Auto-orienta JPEG
-    if ($mime === 'image/jpeg' && function_exists('exif_read_data')) {
-        $exif = @exif_read_data($tmp);
-        if ($exif && isset($exif['Orientation'])) {
-            $img = @imagecreatefromjpeg($tmp);
-            if ($img) {
-                switch ($exif['Orientation']) {
-                    case 3: $img = imagerotate($img, 180, 0); break;
-                    case 6: $img = imagerotate($img, -90, 0); break;
-                    case 8: $img = imagerotate($img, 90, 0); break;
-                }
-                imagejpeg($img, $tmp, 92);
-                imagedestroy($img);
-            }
-        }
+    // The photo is decoded and written again: metadata is dropped (includes/files.php)
+    if (!pp_reencode_image($tmp, $mime)) {
+        http_response_code(400);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['error' => 'Immagine non leggibile: ' . $_FILES['photos']['name'][$i]]);
+        exit;
     }
 
     $hash = bin2hex(random_bytes(16)) . '.' . $mime_ok[$mime];
@@ -279,6 +275,14 @@ if (empty($photo_paths)) {
 require_once __DIR__ . '/../includes/enti.php';
 $luogo = pp_reverse_geocode($lat, $lng);
 $enteComune = pp_find_comune($pdo, $luogo['comune'], $luogo['provincia_sigla']);
+
+// A solved anti-spam challenge is accepted once
+if (!captcha_consume($_POST['altcha'] ?? null)) {
+    http_response_code(400);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => 'Verifica anti-spam già utilizzata. Ripeti la verifica e invia di nuovo.']);
+    exit;
+}
 
 // ─────────────────────────────────────────────────────────────
 // 4b. Numero della segnalazione

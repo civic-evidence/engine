@@ -391,7 +391,7 @@
 
     function validaCodiceFiscale(cf) {
         if (!cf || cf.length !== 16) return false;
-        return /^[A-Z]{6}[0-9]{2}[A-Z][0-9]{2}[A-Z][0-9]{3}[A-Z]$/.test(cf);
+        return /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/.test(cf);
     }
 
     function validaEmail(email) {

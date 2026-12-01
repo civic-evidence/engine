@@ -27,17 +27,17 @@ define('DB_PASS', env('DB_PASS', ''));
 // ═══════════════════════════════════════════════════════════════
 // URL BASE DEL SITO — COMPILARE CON IL TUO DOMINIO
 // ═══════════════════════════════════════════════════════════════
-define('BASE_URL', env('BASE_URL', 'https://linfa.piantando.it/'));
+define('BASE_URL', env('BASE_URL', 'http://localhost:8080/'));
 
 // ═══════════════════════════════════════════════════════════════
 // INSTANCE IDENTITY (operator, contacts). Defaults: Piantando instance.
 // ═══════════════════════════════════════════════════════════════
-define('OPERATOR_NAME', env('OPERATOR_NAME', 'Piantando Società Benefit'));
-define('OPERATOR_URL', env('OPERATOR_URL', 'https://piantando.it'));
-define('CONTACT_EMAIL', env('CONTACT_EMAIL', 'linfa@piantando.it'));
-define('PRIVACY_EMAIL', env('PRIVACY_EMAIL', 'privacy@piantando.it'));
+define('OPERATOR_NAME', env('OPERATOR_NAME', 'Gestore non configurato'));
+define('OPERATOR_URL', env('OPERATOR_URL', 'https://example.org'));
+define('CONTACT_EMAIL', env('CONTACT_EMAIL', 'contact@example.org'));
+define('PRIVACY_EMAIL', env('PRIVACY_EMAIL', 'privacy@example.org'));
 // Optional internal copy of every dossier sent to an authority (empty = none).
-define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', 'linfa@piantando.it'));
+define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', ''));
 
 // ═══════════════════════════════════════════════════════════════
 // AMBIENTE

@@ -46,7 +46,9 @@ $errori = [];
 if (!preg_match('/^PP-\d{4}-\d{5}$/', $token)) $errori[] = 'Token non valido.';
 if (mb_strlen($nome) < 2)    $errori[] = 'Nome troppo corto.';
 if (mb_strlen($cognome) < 2) $errori[] = 'Cognome troppo corto.';
-if (!preg_match('/^[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]$/', $cf)) $errori[] = 'Codice fiscale non valido.';
+require_once __DIR__ . '/../includes/validation.php';
+if (mb_strlen($nome) > 100 || mb_strlen($cognome) > 100) $errori[] = 'Nome o cognome troppo lunghi.';
+if (!pp_codice_fiscale_valido($cf)) $errori[] = 'Codice fiscale non valido.';
 if ($errori) {
     http_response_code(400);
     echo json_encode(['error' => implode(' ', $errori)]);
@@ -119,6 +121,11 @@ $html = '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"></head>'
     . '<p style="font-size:11px;color:#767676;">Segnalazione inviata tramite <a href="' . $h(BASE_URL) . '">PlasticPull</a>.</p>'
     . '</div></body></html>';
 
+if (!captcha_consume($input['altcha'] ?? null)) {
+    http_response_code(400);
+    echo json_encode(['error' => 'Verifica anti-spam già utilizzata. Ripeti la verifica e invia di nuovo.']);
+    exit;
+}
 $mailer = new PPMailer();
 if ($mailer->send($recipient, '[PlasticPull] Segnalazione rifiuti abbandonati ' . $token, $html)) {
     try {

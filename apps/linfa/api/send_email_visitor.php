@@ -49,7 +49,9 @@ if (!preg_match('/^LINFA-\d{4}-\d{5}$/', $token)) $errori[] = 'Token non valido.
 if (mb_strlen($nome) < 2)    $errori[] = 'Nome troppo corto.';
 if (mb_strlen($cognome) < 2) $errori[] = 'Cognome troppo corto.';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errori[] = 'Email non valida.';
-if (!preg_match('/^[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]$/i', $cf)) $errori[] = 'Codice fiscale non valido.';
+require_once __DIR__ . '/../includes/validation.php';
+if (mb_strlen($nome) > 100 || mb_strlen($cognome) > 100) $errori[] = 'Nome o cognome troppo lunghi.';
+if (!linfa_codice_fiscale_valido($cf)) $errori[] = 'Codice fiscale non valido.';
 
 if (!empty($errori)) {
     http_response_code(400);
@@ -178,6 +180,11 @@ $htmlEmail .= '<p>Si fa presente che tale danno potrebbe configurare una violazi
 // Invio email: al Comune, CC al visitatore, BCC facoltativa (ARCHIVE_BCC_EMAIL)
 // From/Reply-To: email del visitatore (così il Comune risponde a lui)
 try {
+    if (!captcha_consume($input['altcha'] ?? null)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Verifica anti-spam già utilizzata. Ripeti la verifica e invia di nuovo.']);
+        exit;
+    }
     require_once __DIR__ . '/../lib/phpmailer/LinfaMailer.php';
     $mailer = new LinfaMailer();
 

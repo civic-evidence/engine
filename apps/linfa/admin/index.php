@@ -5,7 +5,7 @@
  * Gestione segnalazioni + Gestione PEC enti
  * ============================================================
  */
-session_start();
+// The session is started by config.php (includes/security.php) with its cookie settings
 require_once __DIR__ . '/../config.php';
 
 // --- Logout ---
@@ -22,8 +22,8 @@ if (isset($_GET['logout'])) {
 // --- Login con rate limiting ---
 $login_error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'login') {
-    // Rate limiting: 3 tentativi, ban 1 ora
-    if (!linfa_rate_limit('admin_login', 3, 3600)) {
+    // Three failed attempts per hour for each address; successful logins are not counted
+    if (!linfa_rate_limit('admin_login', 3, 3600, false)) {
         $login_error = 'Accesso bloccato. Riprova più tardi.';
     } else {
         $login_email = trim($_POST['email'] ?? '');
@@ -69,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             exit;
         }
 
+        linfa_rate_limit('admin_login', 3, 3600);
         $login_error = 'Email o password errati.';
     }
 }
@@ -166,6 +167,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                 $feedback = "Segnalazione #$report_id rifiutata.";
                 $feedback_type = 'warning';
             } elseif ($action === 'delete') {
+                // The files and the email log of the report are removed with the row
+                $stmtDel = $pdo->prepare('SELECT token, photo_paths, public_pdf_path, private_pdf_path FROM reports WHERE id = ?');
+                $stmtDel->execute([$report_id]);
+                if ($rowDel = $stmtDel->fetch()) {
+                    require_once __DIR__ . '/../includes/files.php';
+                    linfa_delete_report_files($rowDel);
+                    try {
+                        $pdo->prepare('DELETE FROM email_log WHERE report_token = ?')->execute([$rowDel['token']]);
+                    } catch (Exception $e) {
+                        error_log('LINFA email_log delete error: ' . $e->getMessage());
+                    }
+                }
                 $pdo->prepare('DELETE FROM reports WHERE id = ?')->execute([$report_id]);
                 $feedback = "Segnalazione #$report_id eliminata.";
                 $feedback_type = 'danger';

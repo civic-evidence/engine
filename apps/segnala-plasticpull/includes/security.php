@@ -86,38 +86,62 @@ function pp_session_login()
 // ───────────────────────────────────────────────────────────────
 // Rate Limiting (file-based, per IP)
 // ───────────────────────────────────────────────────────────────
-function pp_rate_limit($action = 'default', $maxAttempts = 10, $windowSeconds = 300)
+function pp_rate_limit($action = 'default', $maxAttempts = 10, $windowSeconds = 300, $record = true)
 {
+    // $record = false only reads the counter: used to count failed attempts
+    // alone (the caller records the failure with a second call).
     $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
     $dir = sys_get_temp_dir() . '/pp_ratelimit';
-    if (!is_dir($dir)) @mkdir($dir, 0755, true);
+    if (!is_dir($dir)) @mkdir($dir, 0700, true);
+    pp_tmp_cleanup($dir, 86400);
 
-    $file = $dir . '/' . md5($action . '_' . $ip) . '.json';
-
-    $data = ['attempts' => [], 'blocked_until' => 0];
-    if (file_exists($file)) {
-        $data = json_decode(file_get_contents($file), true) ?: $data;
+    $handle = @fopen($dir . '/' . md5($action . '_' . $ip) . '.json', 'c+');
+    if (!$handle) {
+        return true; // counters not available: the service is not blocked
+    }
+    flock($handle, LOCK_EX);
+    $data = json_decode((string) stream_get_contents($handle), true);
+    if (!is_array($data) || !isset($data['attempts']) || !is_array($data['attempts'])) {
+        $data = ['attempts' => [], 'blocked_until' => 0];
     }
 
     $now = time();
-
-    if ($data['blocked_until'] > $now) {
-        return false;
+    $allowed = true;
+    if (($data['blocked_until'] ?? 0) > $now) {
+        $allowed = false;
+    } else {
+        $data['attempts'] = array_values(array_filter($data['attempts'], function ($t) use ($now, $windowSeconds) {
+            return ($now - $t) < $windowSeconds;
+        }));
+        if (count($data['attempts']) >= $maxAttempts) {
+            $data['blocked_until'] = $now + $windowSeconds;
+            $allowed = false;
+        } elseif ($record) {
+            $data['attempts'][] = $now;
+        }
     }
 
-    $data['attempts'] = array_filter($data['attempts'], function ($t) use ($now, $windowSeconds) {
-        return ($now - $t) < $windowSeconds;
-    });
+    ftruncate($handle, 0);
+    rewind($handle);
+    fwrite($handle, json_encode($data));
+    fflush($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+    return $allowed;
+}
 
-    if (count($data['attempts']) >= $maxAttempts) {
-        $data['blocked_until'] = $now + $windowSeconds;
-        file_put_contents($file, json_encode($data));
-        return false;
+/** Now and then removes the files of a temporary folder older than $maxAge seconds. */
+function pp_tmp_cleanup(string $dir, int $maxAge): void
+{
+    if (random_int(1, 50) !== 1) {
+        return;
     }
-
-    $data['attempts'][] = $now;
-    file_put_contents($file, json_encode($data));
-    return true;
+    $limit = time() - $maxAge;
+    foreach (glob($dir . '/*') ?: [] as $file) {
+        if (is_file($file) && filemtime($file) < $limit) {
+            @unlink($file);
+        }
+    }
 }
 
 // ───────────────────────────────────────────────────────────────

@@ -8,7 +8,7 @@
  * ============================================================
  */
 
-session_start();
+// The session is started by config.php (includes/security.php) with its cookie settings
 require_once __DIR__ . '/../config.php';
 
 // Verifica login admin
