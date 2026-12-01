@@ -56,7 +56,7 @@ INSERT INTO admin_users (email, password, nome, ruolo) VALUES ('you@example.org'
 INSERT INTO admin_users (email, password_hash, ruolo) VALUES ('you@example.org', '<hash>', 'admin');
 ```
 
-The admin area is at `admin/`.
+The admin area is at `admin/`. In LINFA an administrator can reset a forgotten password from the login page; the link is sent by email, so SMTP must be configured.
 
 ## List of authorities
 

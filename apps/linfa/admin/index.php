@@ -74,8 +74,143 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 }
 
-// Se non loggato → form di login
-if (empty($_SESSION['admin_logged'])) {
+// Password reset: request of the link and choice of the new password.
+// Table admin_password_reset (database/migration_v10_admin_password_reset.sql).
+// The database keeps only the SHA-256 hash of the token; the link is valid
+// for one hour and can be used once.
+$login_ok_msg = '';
+$reset_view   = '';   // '' = login, 'forgot' = request of the link, 'reset' = new password, 'reset_ko' = link not valid
+$reset_token  = '';
+$reset_msg    = '';
+$reset_msg_type = 'info';
+
+if (isset($_GET['reset_ok'])) {
+    $login_ok_msg = 'Password aggiornata. Ora puoi accedere con la nuova password.';
+}
+if (isset($_GET['forgot'])) {
+    $reset_view = 'forgot';
+}
+
+/** Returns the row of the token when it is valid (not used, not expired, active user), null otherwise. */
+function linfa_reset_find($pdo, $token)
+{
+    if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/', $token)) {
+        return null;
+    }
+    $st = $pdo->prepare("SELECT r.id, r.admin_id FROM admin_password_reset r
+                           JOIN admin_users u ON u.id = r.admin_id AND u.attivo = 1
+                          WHERE r.token_hash = ? AND r.usato_il IS NULL AND r.scade_il > NOW()
+                          LIMIT 1");
+    $st->execute([hash('sha256', $token)]);
+    return $st->fetch() ?: null;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'forgot_request') {
+    $reset_view = 'forgot';
+    $reset_msg  = 'Se l\'email è registrata riceverai a breve un link per scegliere una nuova password. Il link è valido per un\'ora.';
+    $reset_msg_type = 'info';
+    if (!linfa_csrf_verify_admin()) {
+        $reset_msg = 'Sessione scaduta, riprova.';
+        $reset_msg_type = 'warning';
+    } elseif (!linfa_rate_limit('admin_reset_request', 3, 3600)) {
+        $reset_msg = 'Troppe richieste. Riprova più tardi.';
+        $reset_msg_type = 'warning';
+    } else {
+        $req_email = trim($_POST['email'] ?? '');
+        try {
+            // Rows older than seven days are removed: the table holds the address of the request
+            $pdo->exec("DELETE FROM admin_password_reset WHERE creato_il < NOW() - INTERVAL 7 DAY");
+            $st = $pdo->prepare("SELECT id, email, nome FROM admin_users WHERE email = ? AND attivo = 1 LIMIT 1");
+            $st->execute([$req_email]);
+            $u = $st->fetch();
+            if ($u) {
+                // At most three links per user per hour, also from different addresses
+                $st = $pdo->prepare("SELECT COUNT(*) FROM admin_password_reset WHERE admin_id = ? AND creato_il > NOW() - INTERVAL 1 HOUR");
+                $st->execute([$u['id']]);
+                if ((int) $st->fetchColumn() < 3) {
+                    $token = bin2hex(random_bytes(32));
+                    $pdo->prepare("INSERT INTO admin_password_reset (admin_id, token_hash, scade_il, ip)
+                                   VALUES (?, ?, NOW() + INTERVAL 1 HOUR, ?)")
+                        ->execute([$u['id'], hash('sha256', $token), substr($_SERVER['REMOTE_ADDR'] ?? '', 0, 45)]);
+
+                    // The link is built from the configured address, never from the request
+                    $link = rtrim(BASE_URL, '/') . '/admin/?reset=' . $token;
+                    $nome = htmlspecialchars($u['nome'] !== '' ? $u['nome'] : $u['email']);
+                    $linkHtml = htmlspecialchars($link);
+                    $body = '<p>Ciao ' . $nome . ',</p>'
+                          . '<p>è stata chiesta una nuova password per l\'accesso all\'area admin di LINFA.</p>'
+                          . '<p><a href="' . $linkHtml . '">Scegli una nuova password</a></p>'
+                          . '<p>Se il link non si apre, copia questo indirizzo nel browser:<br>' . $linkHtml . '</p>'
+                          . '<p>Il link è valido per un\'ora e si può usare una sola volta. '
+                          . 'Se non sei stato tu a chiederlo, ignora questa email: la password attuale resta valida.</p>'
+                          . '<p>LINFA, ' . htmlspecialchars(OPERATOR_NAME) . '</p>';
+                    require_once __DIR__ . '/../lib/phpmailer/LinfaMailer.php';
+                    $mailer = new LinfaMailer();
+                    $mailer->send($u['email'], 'LINFA: ripristino della password', $body);
+                }
+            }
+        } catch (Throwable $e) {
+            error_log('LINFA reset password: ' . $e->getMessage());
+        }
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'reset_password') {
+    $reset_token = (string) ($_POST['token'] ?? '');
+    $newPass     = $_POST['new_password'] ?? '';
+    $confirmPass = $_POST['confirm_password'] ?? '';
+    $reset_view  = 'reset';
+    try {
+        if (!linfa_rate_limit('admin_reset_set', 10, 3600)) {
+            $reset_view = 'reset_ko';
+            $reset_msg  = 'Troppi tentativi. Riprova più tardi.';
+        } elseif (!linfa_csrf_verify_admin()) {
+            $reset_msg = 'Sessione scaduta, riprova.';
+            $reset_msg_type = 'warning';
+        } elseif (!($row = linfa_reset_find($pdo, $reset_token))) {
+            $reset_view = 'reset_ko';
+        } elseif (mb_strlen($newPass) < 8) {
+            $reset_msg = 'La nuova password deve avere almeno 8 caratteri.';
+            $reset_msg_type = 'warning';
+        } elseif ($newPass !== $confirmPass) {
+            $reset_msg = 'Le due password non coincidono.';
+            $reset_msg_type = 'warning';
+        } else {
+            $pdo->beginTransaction();
+            // The token is consumed atomically: of two submissions at the same time only the first passes
+            $st = $pdo->prepare("UPDATE admin_password_reset SET usato_il = NOW() WHERE id = ? AND usato_il IS NULL");
+            $st->execute([$row['id']]);
+            if ($st->rowCount() !== 1) {
+                $pdo->rollBack();
+                $reset_view = 'reset_ko';
+            } else {
+                $pdo->prepare("UPDATE admin_users SET password = ? WHERE id = ?")
+                    ->execute([password_hash($newPass, PASSWORD_BCRYPT), $row['admin_id']]);
+                // The other open links of the same user stop being valid
+                $pdo->prepare("UPDATE admin_password_reset SET usato_il = NOW() WHERE admin_id = ? AND usato_il IS NULL")
+                    ->execute([$row['admin_id']]);
+                $pdo->commit();
+                header('Location: index.php?reset_ok=1');
+                exit;
+            }
+        }
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        error_log('LINFA reset password: ' . $e->getMessage());
+        $reset_view = 'reset_ko';
+    }
+} elseif (isset($_GET['reset'])) {
+    $reset_token = (string) $_GET['reset'];
+    try {
+        $reset_view = linfa_reset_find($pdo, $reset_token) ? 'reset' : 'reset_ko';
+    } catch (Throwable $e) {
+        error_log('LINFA reset password: ' . $e->getMessage());
+        $reset_view = 'reset_ko';
+    }
+}
+
+// Not logged in, or a reset link is in use: login pages
+if (empty($_SESSION['admin_logged']) || $reset_view !== '') {
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -83,6 +218,8 @@ if (empty($_SESSION['admin_logged'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINFA — Admin Login</title>
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="../favicon.png" type="image/png">
     <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/theme.css">
@@ -100,7 +237,55 @@ if (empty($_SESSION['admin_logged'])) {
     <div class="container" style="max-width: 420px; margin-top: 100px;">
         <div class="card shadow-sm">
             <div class="card-body p-4">
+            <?php if ($reset_view === 'forgot'): ?>
+                <h2 class="mb-3 text-center" style="font-size:1.3rem;">Password dimenticata</h2>
+                <?php if ($reset_msg): ?>
+                    <div class="alert alert-<?= htmlspecialchars($reset_msg_type) ?> py-2" style="font-size:0.88rem;"><?= htmlspecialchars($reset_msg) ?></div>
+                <?php else: ?>
+                    <p class="text-muted" style="font-size:0.88rem;">Inserisci l'email del tuo account: ti manderemo un link per scegliere una nuova password.</p>
+                <?php endif; ?>
+                <form method="POST" action="index.php?forgot=1">
+                    <input type="hidden" name="action" value="forgot_request">
+                    <?= linfa_csrf_field_admin() ?>
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-medium">Email</label>
+                        <input type="email" id="email" name="email" class="form-control"
+                               placeholder="admin@esempio.it" required autofocus>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Invia il link</button>
+                </form>
+                <p class="text-center mt-3 mb-0" style="font-size:0.88rem;"><a href="index.php">Torna all'accesso</a></p>
+            <?php elseif ($reset_view === 'reset'): ?>
+                <h2 class="mb-3 text-center" style="font-size:1.3rem;">Nuova password</h2>
+                <?php if ($reset_msg): ?>
+                    <div class="alert alert-<?= htmlspecialchars($reset_msg_type) ?> py-2" style="font-size:0.88rem;"><?= htmlspecialchars($reset_msg) ?></div>
+                <?php endif; ?>
+                <form method="POST" action="index.php">
+                    <input type="hidden" name="action" value="reset_password">
+                    <input type="hidden" name="token" value="<?= htmlspecialchars($reset_token) ?>">
+                    <?= linfa_csrf_field_admin() ?>
+                    <div class="mb-3">
+                        <label for="new_password" class="form-label fw-medium">Nuova password</label>
+                        <input type="password" id="new_password" name="new_password" class="form-control"
+                               minlength="8" autocomplete="new-password" required autofocus>
+                        <small class="text-muted">Minimo 8 caratteri</small>
+                    </div>
+                    <div class="mb-4">
+                        <label for="confirm_password" class="form-label fw-medium">Conferma nuova password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" class="form-control"
+                               minlength="8" autocomplete="new-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Salva la password</button>
+                </form>
+            <?php elseif ($reset_view === 'reset_ko'): ?>
+                <h2 class="mb-3 text-center" style="font-size:1.3rem;">Link non valido</h2>
+                <div class="alert alert-warning py-2" style="font-size:0.88rem;"><?= htmlspecialchars($reset_msg ?: 'Il link è scaduto o è già stato usato.') ?></div>
+                <p class="text-center mb-0" style="font-size:0.88rem;"><a href="index.php?forgot=1">Chiedi un nuovo link</a> &middot; <a href="index.php">Torna all'accesso</a></p>
+            <?php else: ?>
                 <h2 class="mb-4 text-center" style="font-size:1.3rem;">Accesso Admin</h2>
+                <?php if ($login_ok_msg): ?>
+                    <div class="alert alert-success py-2" style="font-size:0.88rem;"><?= htmlspecialchars($login_ok_msg) ?></div>
+                <?php endif; ?>
                 <?php if ($login_error): ?>
                     <div class="alert alert-danger py-2" style="font-size:0.88rem;"><?= htmlspecialchars($login_error) ?></div>
                 <?php endif; ?>
@@ -118,6 +303,8 @@ if (empty($_SESSION['admin_logged'])) {
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Accedi</button>
                 </form>
+                <p class="text-center mt-3 mb-0" style="font-size:0.88rem;"><a href="index.php?forgot=1">Password dimenticata?</a></p>
+            <?php endif; ?>
             </div>
         </div>
     </div>
