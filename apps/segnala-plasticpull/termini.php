@@ -230,7 +230,7 @@
             </ul>
             <p>
                 Per funzionare la Piattaforma usa servizi tecnici di terzi: mappe e geocodifica (CARTO, OpenStreetMap / Nominatim, Photon),
-                il servizio di posta usato per l'invio delle email e, se attivata dal gestore, una notifica Telegram con luogo, tipo di rifiuto,
+                il servizio di posta usato per l'invio delle email e una notifica Telegram al gestore con luogo, tipo di rifiuto,
                 coordinate e note della segnalazione, senza i dati identificativi dell'Utente.
             </p>
         </div>

@@ -160,7 +160,7 @@ $currentPage = 'termini';
                         <li><strong>OpenStreetMap / Nominatim</strong>: mappe e geocodifica;</li>
                         <li><strong>Photon (Komoot)</strong>: geocodifica di riserva, usata quando Nominatim non risponde;</li>
                         <li><strong>Brevo</strong>: invio delle email di servizio (dossier al segnalante, segnalazione al Comune);</li>
-                        <li><strong>Telegram</strong>: se attivata dal gestore, notifica di una nuova segnalazione con luogo, tipo di danno, coordinate e note, senza nome n&eacute; codice fiscale del segnalante;</li>
+                        <li><strong>Telegram</strong>: notifica al gestore di ogni nuova segnalazione con luogo, tipo di danno, coordinate e note, senza nome n&eacute; codice fiscale del segnalante;</li>
                         <li><strong>DAIT (Ministero dell&rsquo;Interno)</strong>: banca dati degli indirizzi PEC degli enti pubblici;</li>
                         <li><strong>OVHcloud</strong>: hosting e database.</li>
                     </ul>
