@@ -21,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Terms of both applications list the third-party services actually used (fallback geocoder, email delivery, Telegram notification to the operator).
 - `docs/architecture.md` is marked as the target architecture.
 
+### Security
+
+- Public report pages: the address typed by the reporter is inserted in the map popup as text, and structured data (JSON-LD) is encoded so that it cannot close its script element.
+
 ### Removed
 
 - Hard-coded credentials, Google Analytics, Google Fonts and the proprietary CSS theme.

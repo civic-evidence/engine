@@ -44,9 +44,10 @@ function linfa_seo_head($seo = [])
     if ($image !== '') { echo '    <meta name="twitter:image" content="' . htmlspecialchars($image) . '">' . "\n"; }
 
     // Schema.org JSON-LD
+    // JSON_HEX_TAG keeps user-supplied text (addresses) from closing the script element.
     if ($schema) {
         echo '    <script type="application/ld+json">' . "\n";
-        echo json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+        echo json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT);
         echo "\n    </script>\n";
     }
 }

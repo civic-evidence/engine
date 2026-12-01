@@ -27,7 +27,7 @@ require_once __DIR__ . '/includes/seo.php';
         ['q' => 'Quali leggi tutelano gli alberi in Italia?', 'a' => "Le principali norme sono: Art. 9 della Costituzione, D.Lgs. 42/2004 (Codice dei Beni Culturali), Legge 10/2013 (verde urbano), D.Lgs. 152/2006 (Codice Ambiente) e Art. 635 del Codice Penale."],
         ['q' => 'La segnalazione LINFA ha valore legale?', 'a' => "Il dossier generato da LINFA contiene tutti gli elementi per una segnalazione formale. Inviandolo via PEC al Comune, ha valore di raccomandata con ricevuta di ritorno ai sensi della legge italiana."],
         ['q' => 'Come riconoscere un danno illegale al verde urbano?', 'a' => "I principali danni illegali includono: capitozzatura (taglio drastico dei rami), abbattimento senza autorizzazione, danneggiamento delle radici durante lavori, e potature eccessive fuori stagione."],
-    ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
+    ]), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) ?>
     </script>
 </head>
 <body>
