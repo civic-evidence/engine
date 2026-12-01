@@ -190,31 +190,25 @@ try {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 3. Token univoco
-// ─────────────────────────────────────────────────────────────
-$anno = date('Y');
-// 29/09/2026: il numero del token si ricava dal numero piu alto gia usato nei
-// token, non da MAX(id). Il 28/01/2026 erano state inserite righe con id bassi
-// e token alti: la riga id 16 porta il token LINFA-2026-00101. Quando l'id
-// massimo e arrivato a 100, ogni nuovo invio generava di nuovo
-// LINFA-2026-00101, la colonna token ha un vincolo UNIQUE, l'INSERT falliva e
-// l'id massimo restava 100. Dal 15/04 al 29/09 sono andati persi 134 invii.
-$stmtMax = $pdo->query("SELECT MAX(CAST(SUBSTRING(token, 12) AS UNSIGNED)) FROM reports WHERE token LIKE 'LINFA-%'");
-$nextNum = ((int) $stmtMax->fetchColumn()) + 1;
-$stmtTok = $pdo->prepare('SELECT 1 FROM reports WHERE token = :t LIMIT 1');
-for ($tentativo = 0; $tentativo < 50; $tentativo++) {
-    $token = 'LINFA-' . $anno . '-' . str_pad($nextNum, 5, '0', STR_PAD_LEFT);
-    $stmtTok->execute([':t' => $token]);
-    if (!$stmtTok->fetchColumn()) { break; }
-    $nextNum++;
-}
-
-// ─────────────────────────────────────────────────────────────
 // 4. Upload foto con auto-orientamento EXIF
 // ─────────────────────────────────────────────────────────────
 $mime_ok  = ['image/jpeg' => 'jpg', 'image/png' => 'png'];
 $max_size = 5 * 1024 * 1024;
 $photo_paths = [];
+
+// Files written by this request are removed if it ends before the report is stored.
+$writtenFiles = [];
+$reportStored = false;
+register_shutdown_function(function () use (&$writtenFiles, &$reportStored) {
+    if ($reportStored) {
+        return;
+    }
+    foreach ($writtenFiles as $file) {
+        if (is_file($file)) {
+            @unlink($file);
+        }
+    }
+});
 
 foreach ([UPLOAD_PHOTOS_DIR, UPLOAD_PDF_DIR, UPLOAD_PDF_PRIVATE_DIR] as $d) {
     if (!is_dir($d)) mkdir($d, 0755, true);
@@ -266,6 +260,7 @@ for ($i = 0; $i < $num; $i++) {
         echo json_encode(['error' => 'Errore nel salvataggio della foto.']);
         exit;
     }
+    $writtenFiles[] = $dest;
     $photo_paths[] = 'uploads/photos/' . $hash;
 }
 
@@ -274,6 +269,37 @@ if (empty($photo_paths)) {
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode(['error' => 'Nessuna foto valida caricata.']);
     exit;
+}
+
+// ─────────────────────────────────────────────────────────────
+// 4b. Numero della segnalazione
+// ─────────────────────────────────────────────────────────────
+// A named database lock is held from here until the row is stored, so two
+// submissions sent at the same time cannot take the same number. The lock
+// is released after the INSERT, or by the server when the request ends.
+$anno = date('Y');
+$numberLock = DB_NAME . '.report_number';
+$gotLock = $pdo->query('SELECT GET_LOCK(' . $pdo->quote($numberLock) . ', 15)')->fetchColumn();
+if ((int) $gotLock !== 1) {
+    http_response_code(503);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => 'Servizio momentaneamente occupato. Riprova tra qualche secondo.']);
+    exit;
+}
+// 29/09/2026: il numero del token si ricava dal numero piu alto gia usato nei
+// token, non da MAX(id). Il 28/01/2026 erano state inserite righe con id bassi
+// e token alti: la riga id 16 porta il token LINFA-2026-00101. Quando l'id
+// massimo e arrivato a 100, ogni nuovo invio generava di nuovo
+// LINFA-2026-00101, la colonna token ha un vincolo UNIQUE, l'INSERT falliva e
+// l'id massimo restava 100. Dal 15/04 al 29/09 sono andati persi 134 invii.
+$stmtMax = $pdo->query("SELECT MAX(CAST(SUBSTRING(token, 12) AS UNSIGNED)) FROM reports WHERE token LIKE 'LINFA-%'");
+$nextNum = ((int) $stmtMax->fetchColumn()) + 1;
+$stmtTok = $pdo->prepare('SELECT 1 FROM reports WHERE token = :t LIMIT 1');
+for ($tentativo = 0; $tentativo < 50; $tentativo++) {
+    $token = 'LINFA-' . $anno . '-' . str_pad($nextNum, 5, '0', STR_PAD_LEFT);
+    $stmtTok->execute([':t' => $token]);
+    if (!$stmtTok->fetchColumn()) { break; }
+    $nextNum++;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -410,6 +436,7 @@ try {
 
     $pdfPub = generaPDF(true, $token, $data_segn, $nome, $cognome, $codice_fiscale,
                         $indirizzo, $lat, $lng, $tipo_danno, $tipi_label, $note, $photo_paths);
+    $writtenFiles[] = $pubFull;
     $pdfPub->Output('F', $pubFull);
 
     // PDF Privato
@@ -419,6 +446,7 @@ try {
 
     $pdfPriv = generaPDF(false, $token, $data_segn, $nome, $cognome, $codice_fiscale,
                          $indirizzo, $lat, $lng, $tipo_danno, $tipi_label, $note, $photo_paths);
+    $writtenFiles[] = $privFull;
     $pdfPriv->Output('F', $privFull);
 
 } catch (Exception $e) {
@@ -521,6 +549,8 @@ try {
     echo json_encode(['error' => APP_ENV === 'local' ? 'DB: ' . $e->getMessage() : 'Errore interno.']);
     exit;
 }
+$reportStored = true;
+$pdo->query('SELECT RELEASE_LOCK(' . $pdo->quote($numberLock) . ')');
 
 // ─────────────────────────────────────────────────────────────
 // 7b. Notifica Telegram

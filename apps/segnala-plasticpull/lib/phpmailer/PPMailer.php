@@ -25,25 +25,13 @@ class PPMailer
         return $this->sendViaNative($to, $subject, $htmlBody, $attachmentPath, $attachmentName);
     }
 
-    /**
-     * Invio con CC
-     */
-    public function sendWithCc($to, $cc, $subject, $htmlBody, $attachmentPath = null, $attachmentName = null, $fromEmail = null, $fromName = null)
-    {
-        if (defined('SMTP_HOST') && SMTP_HOST !== '') {
-            return $this->sendViaSMTP($to, $subject, $htmlBody, $attachmentPath, $attachmentName, $cc, $fromEmail, $fromName);
-        }
-
-        return $this->sendViaNative($to, $subject, $htmlBody, $attachmentPath, $attachmentName, $cc, $fromEmail, $fromName);
-    }
-
-    private function sendViaSMTP($to, $subject, $htmlBody, $attachmentPath = null, $attachmentName = null, $cc = null, $fromEmail = null, $fromName = null)
+    private function sendViaSMTP($to, $subject, $htmlBody, $attachmentPath = null, $attachmentName = null)
     {
         $phpmailerFile = __DIR__ . '/../../vendor/autoload.php';
 
         if (!file_exists($phpmailerFile)) {
             error_log('PPMailer: PHPMailer non trovato, fallback a mail() nativo');
-            return $this->sendViaNative($to, $subject, $htmlBody, $attachmentPath, $attachmentName, $cc, $fromEmail, $fromName);
+            return $this->sendViaNative($to, $subject, $htmlBody, $attachmentPath, $attachmentName);
         }
         require_once $phpmailerFile;
 
@@ -66,12 +54,8 @@ class PPMailer
             }
             $mail->CharSet    = 'UTF-8';
 
-            $mail->setFrom(
-                $fromEmail ?: SMTP_FROM,
-                $fromName  ?: SMTP_FROM_NAME
-            );
+            $mail->setFrom(SMTP_FROM, SMTP_FROM_NAME);
             $mail->addAddress($to);
-            if ($cc) $mail->addCC($cc);
 
             $mail->isHTML(true);
             $mail->Subject = $subject;
@@ -85,20 +69,19 @@ class PPMailer
             return $mail->send();
         } catch (\Exception $e) {
             error_log('PPMailer SMTP error: ' . $e->getMessage());
-            return $this->sendViaNative($to, $subject, $htmlBody, $attachmentPath, $attachmentName, $cc, $fromEmail, $fromName);
+            return $this->sendViaNative($to, $subject, $htmlBody, $attachmentPath, $attachmentName);
         }
     }
 
-    private function sendViaNative($to, $subject, $htmlBody, $attachmentPath = null, $attachmentName = null, $cc = null, $fromEmail = null, $fromName = null)
+    private function sendViaNative($to, $subject, $htmlBody, $attachmentPath = null, $attachmentName = null)
     {
-        $from = $fromEmail ?: ((defined('SMTP_FROM') && SMTP_FROM !== '') ? SMTP_FROM : (defined('SMTP_USER') ? SMTP_USER : ''));
-        $name = $fromName  ?: (defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'PlasticPull Segnalazioni');
+        $from = (defined('SMTP_FROM') && SMTP_FROM !== '') ? SMTP_FROM : (defined('SMTP_USER') ? SMTP_USER : '');
+        $name = defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'PlasticPull Segnalazioni';
 
         $boundary = md5(uniqid(time()));
 
         $headers  = "From: {$name} <{$from}>\r\n";
         $headers .= "Reply-To: {$from}\r\n";
-        if ($cc) $headers .= "CC: {$cc}\r\n";
         $headers .= "MIME-Version: 1.0\r\n";
 
         if ($attachmentPath && file_exists($attachmentPath)) {

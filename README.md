@@ -52,7 +52,7 @@ Requirements of the current applications: PHP 8.1 or later, MySQL or MariaDB, Co
 cd apps/linfa                      # or apps/segnala-plasticpull
 composer install --no-dev
 cp .env.example .env               # set database, SMTP and captcha values
-mysql < database/schema.sql        # LINFA schema and migrations in database/
+php database/migrate.php           # base schema and migrations, in order (docs/database-migrations.md)
 ```
 
 Leave `ALTCHA_HMAC_KEY` empty to disable the anti-spam check. A local test environment with Docker Compose is in `deploy/` (see [deploy/README.md](deploy/README.md)). Never commit `.env`.

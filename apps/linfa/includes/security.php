@@ -57,33 +57,6 @@ function linfa_security_headers()
 }
 
 // ───────────────────────────────────────────────────────────────
-// CSRF Token
-// ───────────────────────────────────────────────────────────────
-function linfa_csrf_token()
-{
-    if (empty($_SESSION['csrf_token'])) {
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-    }
-    return $_SESSION['csrf_token'];
-}
-
-function linfa_csrf_field()
-{
-    return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars(linfa_csrf_token()) . '">';
-}
-
-function linfa_csrf_verify()
-{
-    $token = $_POST['csrf_token'] ?? '';
-    if (!$token || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
-        return false;
-    }
-    // Rigenera dopo verifica
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-    return true;
-}
-
-// ───────────────────────────────────────────────────────────────
 // Admin CSRF Token (separate from public forms to avoid conflicts)
 // ───────────────────────────────────────────────────────────────
 function linfa_csrf_token_admin()
