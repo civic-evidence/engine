@@ -278,7 +278,7 @@ require_once __DIR__ . '/includes/seo.php';
                             <div class=\"mb-4 d-flex justify-content-center\">
                                 <?= captcha_widget() ?>
                             </div>
-                            <div class="invalid-feedback d-block text-center" id="errRecaptcha" style="display: none !important;">
+                            <div class="invalid-feedback d-block text-center" id="errCaptcha" style="display: none !important;">
                                 Completa la verifica anti-spam prima di inviare.
                             </div>
                             <?php endif; ?>
