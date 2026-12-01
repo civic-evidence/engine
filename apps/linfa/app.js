@@ -585,7 +585,7 @@
         var altchaField = document.querySelector('input[name="altcha"]');
         if (altchaWidget) {
             if (!altchaField || !altchaField.value) {
-                var errRc = document.getElementById('errRecaptcha');
+                var errRc = document.getElementById('errCaptcha');
                 if (errRc) errRc.style.setProperty('display', 'block', 'important');
                 mostraAlertMsg('Completa la verifica anti-spam prima di inviare.', 'danger');
                 return;

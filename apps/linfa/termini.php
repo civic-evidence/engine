@@ -157,9 +157,12 @@ $currentPage = 'termini';
                     <h2 style="font-size: 1.1rem; color: #1a3a2a; font-weight: 700; margin: 1.5rem 0 1rem;">9. Servizi di Terze Parti</h2>
                     <p>La Piattaforma si avvale dei seguenti servizi esterni:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-                        <li><strong>OpenStreetMap / Nominatim</strong> — per mappe e geocodifica;</li>
-                        <li><strong>DAIT (Ministero dell&rsquo;Interno)</strong> — per la banca dati degli indirizzi PEC degli enti pubblici;</li>
-                        <li><strong>OVHcloud</strong> — per l&rsquo;hosting e il database.</li>
+                        <li><strong>OpenStreetMap / Nominatim</strong>: mappe e geocodifica;</li>
+                        <li><strong>Photon (Komoot)</strong>: geocodifica di riserva, usata quando Nominatim non risponde;</li>
+                        <li><strong>Brevo</strong>: invio delle email di servizio (dossier al segnalante, segnalazione al Comune);</li>
+                        <li><strong>Telegram</strong>: notifica al gestore di ogni nuova segnalazione con luogo, tipo di danno, coordinate e note, senza nome n&eacute; codice fiscale del segnalante;</li>
+                        <li><strong>DAIT (Ministero dell&rsquo;Interno)</strong>: banca dati degli indirizzi PEC degli enti pubblici;</li>
+                        <li><strong>OVHcloud</strong>: hosting e database.</li>
                     </ul>
                     <p>Ciascun servizio opera secondo le proprie politiche sulla privacy. La Piattaforma non &egrave; responsabile del trattamento dei dati effettuato da tali terze parti.</p>
 
