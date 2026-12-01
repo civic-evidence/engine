@@ -39,7 +39,6 @@ class LinfaMailer
      */
     public function send($to, $subject, $htmlBody, $attachPath = null, $attachName = null)
     {
-        error_log("LINFA MAIL v5: send to=$to | subject=$subject");
         return $this->invia($to, null, null, $subject, $htmlBody, $attachPath, $attachName, $this->smtpFromName, null);
     }
 
@@ -51,7 +50,6 @@ class LinfaMailer
      */
     public function sendWithCc($to, $cc, $subject, $htmlBody, $attachPath = null, $attachName = null, $fromEmail = null, $fromName = null, $bcc = null)
     {
-        error_log("LINFA MAIL v5: sendWithCc to=$to | cc=$cc | bcc=" . ($bcc ?: 'none') . " | subject=$subject");
         $displayName = $fromName ?: $this->smtpFromName;
         if ($fromEmail && $fromName) {
             $displayName = $fromName . ' (via LINFA)';
@@ -109,7 +107,6 @@ class LinfaMailer
             }
 
             $mail->send();
-            error_log("LINFA MAIL v5: SMTP OK -> $to");
             return true;
         } catch (\Throwable $e) {
             error_log('LINFA MAIL v5: SMTP errore -> ' . $mail->ErrorInfo);

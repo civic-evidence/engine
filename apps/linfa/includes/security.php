@@ -24,6 +24,16 @@ if (session_status() === PHP_SESSION_NONE) {
 // ───────────────────────────────────────────────────────────────
 // Security Headers
 // ───────────────────────────────────────────────────────────────
+/** Nonce of this response for the inline scripts allowed by the Content-Security-Policy. */
+function linfa_csp_nonce(): string
+{
+    static $nonce = null;
+    if ($nonce === null) {
+        $nonce = base64_encode(random_bytes(18));
+    }
+    return $nonce;
+}
+
 function linfa_security_headers()
 {
     // Previene click-jacking
@@ -46,7 +56,8 @@ function linfa_security_headers()
     $tileHost = defined('MAP_TILE_URL') ? $hostOf(MAP_TILE_URL) : '';
     $geoHosts = trim((defined('GEOCODER_URL') ? $hostOf(GEOCODER_URL) : '') . ' ' . (defined('GEOCODER_FALLBACK_URL') ? $hostOf(GEOCODER_FALLBACK_URL) : ''));
     $csp  = "default-src 'self'; ";
-    $csp .= "script-src 'self' 'unsafe-inline'; ";
+    // Inline scripts run only with the nonce of this response; event attributes are refused
+    $csp .= "script-src 'self' 'nonce-" . linfa_csp_nonce() . "'; ";
     $csp .= "style-src 'self' 'unsafe-inline'; ";
     $csp .= "img-src 'self' data: blob: $tileHost; ";
     $csp .= "font-src 'self'; ";

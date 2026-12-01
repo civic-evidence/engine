@@ -28,7 +28,7 @@ $currentPage = isset($currentPage) ? $currentPage : '';
         </div>
     </div>
 </nav>
-<script>
+<script nonce="<?= linfa_csp_nonce() ?>">
 (function(){
     var toggler = document.getElementById('linfaNavToggler');
     var nav = document.getElementById('navMain');

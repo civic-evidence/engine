@@ -5,6 +5,7 @@ let failed = 0;
   for (const [base, sel, val] of [['http://localhost:8080/', '#tipo_danno', 'capitozzatura'], ['http://localhost:8081/', '#tipo_rifiuto', 'ingombranti']]) {
     const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
     const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => { errs.push('DIALOG ' + d.message()); d.dismiss(); });
+    const csp = []; p.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text().slice(0, 200)); });
     let api = null; p.on('response', async r => { if (r.url().includes('process_report')) { api = r.status() + ' ' + (await r.text()).slice(0, 120); } });
     await p.goto(base + 'segnala'); await p.waitForTimeout(2000);
     await p.fill('#nome', 'Test'); await p.fill('#cognome', 'Interfaccia'); await p.fill('#codice_fiscale', 'RSSMRA80A01H501U');
@@ -28,6 +29,7 @@ let failed = 0;
     const v = await b.newPage({ viewport: { width: 1280, height: 900 } });
     const external = new Set(); v.on('request', r => { const h = new URL(r.url()).hostname; if (h !== 'localhost') external.add(h); });
     v.on('dialog', d => d.accept());
+    v.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text().slice(0, 200)); });
     let vis = null; v.on('response', async r => { if (r.url().includes('send_email_visitor')) vis = r.status() + ' ' + (await r.text()).slice(0, 140); });
     await v.goto(base + token); await v.waitForTimeout(1500);
     // the address above carries markup: it must reach the page as text only
@@ -45,6 +47,7 @@ let failed = 0;
     console.log(base, '| visitor:', vis, '| external hosts:', [...external]);
     if (!vis || !vis.startsWith('200')) { console.log('FAIL visitor email', base); failed++; }
     if (!api || !api.startsWith('200')) { console.log('FAIL submission', base); failed++; }
+    if (csp.length) { console.log('FAIL refused by the Content-Security-Policy', base, [...new Set(csp)]); failed++; }
     console.log(base, '| api:', api, '| errs:', errs, '| url:', p.url(), '| text:', (await p.innerText('body')).replace(/\s+/g, ' ').match(/(LINFA|PP)-\d{4}-\d{5}[^.]{0,80}/)?.[0]);
   }
   await b.close();

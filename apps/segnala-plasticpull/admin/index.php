@@ -353,10 +353,10 @@ function status_badge($s) {
     <div class="pp-nav-brand">PlasticPull Admin</div>
     <ul class="pp-nav-links">
         <?php if ($is_logged_in): ?>
-            <li><a href="#" onclick="switchTab('segnalazioni');return false;">Segnalazioni</a></li>
-            <li><a href="#" onclick="switchTab('pec');return false;">Enti PEC</a></li>
-            <li><a href="#" onclick="switchTab('impostazioni');return false;">Impostazioni</a></li>
-            <li><a href="#" onclick="switchTab('utenti');return false;">Utenti</a></li>
+            <li><a href="#" data-call="switchTab" data-args="[&quot;segnalazioni&quot;]" data-prevent>Segnalazioni</a></li>
+            <li><a href="#" data-call="switchTab" data-args="[&quot;pec&quot;]" data-prevent>Enti PEC</a></li>
+            <li><a href="#" data-call="switchTab" data-args="[&quot;impostazioni&quot;]" data-prevent>Impostazioni</a></li>
+            <li><a href="#" data-call="switchTab" data-args="[&quot;utenti&quot;]" data-prevent>Utenti</a></li>
             <li>
                 <form method="POST" style="display:inline">
                     <input type="hidden" name="action" value="logout">
@@ -403,10 +403,10 @@ function status_badge($s) {
     <?php else: ?>
     <!-- ── TABS ── -->
     <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('segnalazioni')">Segnalazioni</button>
-        <button class="tab-btn" onclick="switchTab('pec')">Enti PEC</button>
-        <button class="tab-btn" onclick="switchTab('impostazioni')">Impostazioni</button>
-        <button class="tab-btn" onclick="switchTab('utenti')">Utenti</button>
+        <button class="tab-btn active" data-call="switchTab" data-args="[&quot;segnalazioni&quot;]">Segnalazioni</button>
+        <button class="tab-btn" data-call="switchTab" data-args="[&quot;pec&quot;]">Enti PEC</button>
+        <button class="tab-btn" data-call="switchTab" data-args="[&quot;impostazioni&quot;]">Impostazioni</button>
+        <button class="tab-btn" data-call="switchTab" data-args="[&quot;utenti&quot;]">Utenti</button>
     </div>
 
     <!-- TAB: Segnalazioni -->
@@ -439,7 +439,7 @@ function status_badge($s) {
                             <?php if ($r['status'] !== 'rejected'): ?>
                             <form method="POST"><input type="hidden" name="action" value="reject"><input type="hidden" name="report_id" value="<?php echo $r['id']; ?>"><input type="hidden" name="csrf_admin_token" value="<?php echo $csrf; ?>"><button class="btn btn-secondary btn-sm">Rifiuta</button></form>
                             <?php endif; ?>
-                            <form method="POST" onsubmit="return confirm('Sei sicuro?')"><input type="hidden" name="action" value="delete"><input type="hidden" name="report_id" value="<?php echo $r['id']; ?>"><input type="hidden" name="csrf_admin_token" value="<?php echo $csrf; ?>"><button class="btn btn-danger btn-sm">Elimina</button></form>
+                            <form method="POST" data-confirm="Sei sicuro?"><input type="hidden" name="action" value="delete"><input type="hidden" name="report_id" value="<?php echo $r['id']; ?>"><input type="hidden" name="csrf_admin_token" value="<?php echo $csrf; ?>"><button class="btn btn-danger btn-sm">Elimina</button></form>
                         </div>
                     </td>
                 </tr>
@@ -587,7 +587,7 @@ function status_badge($s) {
                             <td><?php echo htmlspecialchars($p['provincia']); ?></td>
                             <td style="white-space:nowrap;">
                                 <a href="?tab=pec&edit=<?php echo $p['id']; ?><?php echo $search_pec ? '&q=' . urlencode($search_pec) : ''; ?><?php echo $filter_tipo ? '&tipo_filter=' . urlencode($filter_tipo) : ''; ?>" class="btn btn-primary btn-sm" title="Modifica">&#9998;</a>
-                                <form method="POST" style="display:inline;" onsubmit="return confirm('Eliminare questo ente PEC?')">
+                                <form method="POST" style="display:inline;" data-confirm="Eliminare questo ente PEC?">
                                     <input type="hidden" name="action" value="delete_pec">
                                     <input type="hidden" name="pec_id" value="<?php echo $p['id']; ?>">
                                     <?php echo pp_csrf_field_admin(); ?>
@@ -701,7 +701,7 @@ function status_badge($s) {
                     <td><?php echo date('d/m/Y', strtotime($u['created_at'])); ?></td>
                     <td>
                         <?php if (!$isCurrent): ?>
-                        <form method="POST" style="display:inline" onsubmit="return confirm('Sei sicuro?')">
+                        <form method="POST" style="display:inline" data-confirm="Sei sicuro?">
                             <input type="hidden" name="action" value="delete_user">
                             <input type="hidden" name="user_id" value="<?php echo $u['id']; ?>">
                             <?php echo pp_csrf_field_admin(); ?>
@@ -727,7 +727,7 @@ function status_badge($s) {
 
 <footer>&copy; <?php echo date('Y'); ?> PlasticPull — Admin Panel</footer>
 
-<script>
+<script nonce="<?= pp_csp_nonce() ?>">
 function switchTab(name) {
     document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
     document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
@@ -745,5 +745,6 @@ window.addEventListener('load', function() {
 });
 </script>
 
+<script src="../assets/actions.js"></script>
 </body>
 </html>

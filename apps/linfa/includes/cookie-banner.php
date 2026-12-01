@@ -1,15 +1,16 @@
 
+<script src="assets/actions.js"></script>
 <div class="cookie-banner" id="cookieBanner">
     <div class="cookie-banner__text">
         Questo sito utilizza cookie tecnici.
         <a href="riferimenti">Maggiori info</a>
     </div>
     <div class="cookie-banner__actions">
-        <button class="cookie-banner__btn cookie-banner__btn--accept" onclick="accettaCookie()">Accetta</button>
-        <button class="cookie-banner__btn cookie-banner__btn--reject" onclick="rifiutaCookie()">Rifiuta</button>
+        <button class="cookie-banner__btn cookie-banner__btn--accept" data-call="accettaCookie">Accetta</button>
+        <button class="cookie-banner__btn cookie-banner__btn--reject" data-call="rifiutaCookie">Rifiuta</button>
     </div>
 </div>
-<script>
+<script nonce="<?= linfa_csp_nonce() ?>">
 function accettaCookie() {
     localStorage.setItem('linfa_cookie', 'accepted');
     document.getElementById('cookieBanner').style.display = 'none';

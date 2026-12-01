@@ -56,6 +56,8 @@ maintenance:
   contacts:
     - name: Andrea Evangelista
       email: progetti@piantando.it
+    - name: Chiara Riente
+      email: progetti@piantando.it
 localisation:
   localisationReady: true
   availableLanguages:

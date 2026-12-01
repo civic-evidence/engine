@@ -471,7 +471,7 @@ try {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 7. Salvataggio nel database (status = approved di default)
+// 7. Salvataggio nel database (stato iniziale: REPORT_INITIAL_STATUS)
 // ─────────────────────────────────────────────────────────────
 $emailSent = 0;
 
@@ -482,10 +482,11 @@ try {
     $manageKey = bin2hex(random_bytes(16));
     $stmt = $pdo->prepare('
         INSERT INTO reports (token, manage_key_hash, nome, cognome, codice_fiscale, email, lat, lng, indirizzo, tipo_danno, note, photo_paths, public_pdf_path, private_pdf_path, email_sent, status, created_at, expires_at, view_count, comune, comune_slug, provincia, provincia_sigla, regione, cap)
-        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_danno, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, \'approved\', NOW(), :expires_at, 0, :comune, :comune_slug, :provincia, :provincia_sigla, :regione, :cap)
+        VALUES (:token, :manage_key_hash, :nome, :cognome, :cf, :email, :lat, :lng, :indirizzo, :tipo_danno, :note, :photos, :pub_pdf, :priv_pdf, :email_sent, :status, NOW(), :expires_at, 0, :comune, :comune_slug, :provincia, :provincia_sigla, :regione, :cap)
     ');
     $stmt->execute([
         ':token'      => $token,
+        ':status' => REPORT_INITIAL_STATUS,
         ':manage_key_hash' => hash('sha256', $manageKey),
         ':nome'       => $nome,
         ':cognome'    => $cognome,
@@ -671,6 +672,7 @@ echo json_encode([
     'manage_key'   => $manageKey,
     'public_url'   => $publicUrl,
     'email_sent'   => (bool) $emailSent,
+    'status'       => REPORT_INITIAL_STATUS,
     // Municipality resolved from the coordinates; null values when it is not in the list
     'luogo_trovato' => $luogo['comune'] !== null,
     'ente'         => $enteComune ?: null,

@@ -171,7 +171,7 @@ require_once __DIR__ . '/includes/seo.php';
                             </div>
 
                             <div class="d-flex justify-content-end mt-5">
-                                <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(2)">
+                                <button type="button" class="btn btn-primary btn-lg" data-call="goToStep" data-args="[2]">
                                     Avanti &#8594;
                                 </button>
                             </div>
@@ -217,21 +217,22 @@ require_once __DIR__ . '/includes/seo.php';
                                 <label for="note" class="form-label fw-medium">Note aggiuntive</label>
                                 <div class="note-presets mb-2">
                                     <span class="note-presets__label">Aggiungi un dettaglio:</span>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Albero capitozzato con rimozione totale della chioma. Restano solo monconi spogli.')">Capitozzatura totale</button>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Albero abbattuto senza apparente autorizzazione. Nessun cartello o ordinanza visibile.')">Taglio senza ordinanza</button>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Potatura drastica con tagli di grosso diametro. Chioma ridotta a meno del 30%.')">Potatura drastica</button>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Lavori in corso con danni evidenti alle radici e alla base del tronco.')">Danni alle radici</button>
-                                    <button type="button" class="note-presets__btn" onclick="aggiungiNota('Pi&ugrave; alberi coinvolti nello stesso intervento.')">Pi&ugrave; alberi</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Albero capitozzato con rimozione totale della chioma. Restano solo monconi spogli.&quot;]">Capitozzatura totale</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Albero abbattuto senza apparente autorizzazione. Nessun cartello o ordinanza visibile.&quot;]">Taglio senza ordinanza</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Potatura drastica con tagli di grosso diametro. Chioma ridotta a meno del 30%.&quot;]">Potatura drastica</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Lavori in corso con danni evidenti alle radici e alla base del tronco.&quot;]">Danni alle radici</button>
+                                    <button type="button" class="note-presets__btn" data-call="aggiungiNota" data-args="[&quot;Più alberi coinvolti nello stesso intervento.&quot;]">Pi&ugrave; alberi</button>
                                 </div>
                                 <textarea id="note" name="note" class="form-control" rows="3"
                                           placeholder="Descrivi cosa hai osservato: tipo di danno, numero di alberi, contesto (lavori in corso, intervento privato, ecc.)"></textarea>
+                                <div class="form-text">Note e foto sono pubbliche: non inserire nomi di persone, numeri di targa o altri dati di terzi, ed evita di riprendere volti.</div>
                             </div>
 
                             <div class="d-flex justify-content-between mt-5">
-                                <button type="button" class="btn btn-outline-secondary" onclick="goToStep(1)">
+                                <button type="button" class="btn btn-outline-secondary" data-call="goToStep" data-args="[1]">
                                     &#8592; Indietro
                                 </button>
-                                <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(3)">
+                                <button type="button" class="btn btn-primary btn-lg" data-call="goToStep" data-args="[3]">
                                     Avanti &#8594;
                                 </button>
                             </div>
@@ -284,7 +285,7 @@ require_once __DIR__ . '/includes/seo.php';
                             <?php endif; ?>
 
                             <div class="d-flex flex-column flex-sm-row justify-content-between gap-3">
-                                <button type="button" class="btn btn-outline-secondary" onclick="goToStep(2)">
+                                <button type="button" class="btn btn-outline-secondary" data-call="goToStep" data-args="[2]">
                                     &#8592; Indietro
                                 </button>
                                 <button type="submit" class="btn btn-primary btn-lg flex-grow-1" id="btnSubmit">
@@ -314,11 +315,11 @@ require_once __DIR__ . '/includes/seo.php';
     </div>
     
     <div class="linfa-modal" id="termsModal">
-        <div class="linfa-modal__backdrop" onclick="chiudiModalTermini()"></div>
+        <div class="linfa-modal__backdrop" data-call="chiudiModalTermini"></div>
         <div class="linfa-modal__content">
             <div class="linfa-modal__header">
                 <h3>Informativa sull'uso dell'email</h3>
-                <button type="button" class="linfa-modal__close" onclick="chiudiModalTermini()">&times;</button>
+                <button type="button" class="linfa-modal__close" data-call="chiudiModalTermini">&times;</button>
             </div>
             <div class="linfa-modal__body">
                 <p>Fornendo il tuo indirizzo email, acconsenti a quanto segue:</p>
@@ -333,8 +334,8 @@ require_once __DIR__ . '/includes/seo.php';
                 <p><strong>Titolare del trattamento:</strong> Piantando Societ&agrave; Benefit.</p>
             </div>
             <div class="linfa-modal__footer">
-                <button type="button" class="btn btn-primary" onclick="accettaTermini()">Ho capito, accetto</button>
-                <button type="button" class="btn btn-outline-secondary" onclick="chiudiModalTermini()">Chiudi</button>
+                <button type="button" class="btn btn-primary" data-call="accettaTermini">Ho capito, accetto</button>
+                <button type="button" class="btn btn-outline-secondary" data-call="chiudiModalTermini">Chiudi</button>
             </div>
         </div>
     </div>

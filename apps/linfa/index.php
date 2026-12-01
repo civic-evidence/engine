@@ -111,7 +111,7 @@ require_once __DIR__ . '/includes/seo.php';
         </div>
     </section>
     
-    <script>
+    <script nonce="<?= linfa_csp_nonce() ?>">
     (function() {
         var items = document.querySelectorAll('.home-steps__item--animated');
         if (!items.length || !('IntersectionObserver' in window)) {
@@ -151,7 +151,7 @@ require_once __DIR__ . '/includes/seo.php';
     
     <div class="linfa-welcome" id="linfaWelcome">
         <div class="linfa-welcome__box">
-            <button class="linfa-welcome__close" onclick="document.getElementById('linfaWelcome').classList.remove('active');sessionStorage.setItem('linfa_welcome','1')" aria-label="Chiudi">&times;</button>
+            <button class="linfa-welcome__close" data-call="closeWelcome" data-args="[&quot;linfaWelcome&quot;, &quot;linfa_welcome&quot;]" aria-label="Chiudi">&times;</button>
             <h2>Benvenuto su LINFA</h2>
             <p>
                 LINFA &egrave; una piattaforma civica pensata per i cittadini che vogliono proteggere
@@ -171,7 +171,7 @@ require_once __DIR__ . '/includes/seo.php';
             </a>
         </div>
     </div>
-    <script>
+    <script nonce="<?= linfa_csp_nonce() ?>">
     (function(){
         if (!sessionStorage.getItem('linfa_welcome')) {
             setTimeout(function(){ document.getElementById('linfaWelcome').classList.add('active'); }, 1500);
@@ -185,11 +185,11 @@ require_once __DIR__ . '/includes/seo.php';
             <a href="riferimenti">Maggiori info</a>
         </div>
         <div class="cookie-banner__actions">
-            <button class="cookie-banner__btn cookie-banner__btn--accept" onclick="accettaCookie()">Accetta</button>
-            <button class="cookie-banner__btn cookie-banner__btn--reject" onclick="rifiutaCookie()">Rifiuta</button>
+            <button class="cookie-banner__btn cookie-banner__btn--accept" data-call="accettaCookie">Accetta</button>
+            <button class="cookie-banner__btn cookie-banner__btn--reject" data-call="rifiutaCookie">Rifiuta</button>
         </div>
     </div>
-    <script>
+    <script nonce="<?= linfa_csp_nonce() ?>">
     function accettaCookie() {
         localStorage.setItem('linfa_cookie', 'accepted');
         document.getElementById('cookieBanner').style.display = 'none';
@@ -208,5 +208,6 @@ require_once __DIR__ . '/includes/seo.php';
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
+<script src="assets/actions.js"></script>
 </body>
 </html>

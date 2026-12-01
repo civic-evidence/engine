@@ -280,7 +280,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'test_
             . '<p>Se ricevi questa email, il sistema di invio funziona correttamente.</p>'
             . '<p>Data test: ' . date('d/m/Y H:i:s') . '</p>'
             . '<p style="color:#888;font-size:12px;">Inviata da: ' . SMTP_FROM . ' via ' . (SMTP_HOST ?: 'PHP mail()') . '</p>'
-            . '</body></html>';
+            . '<script src="../assets/actions.js"></script>
+</body></html>';
         $ok = $mailer->send($testTo, 'LINFA — Test invio email', $htmlTest);
         $feedback = $ok
             ? "Email di test inviata a $testTo. Controlla la casella (anche lo spam)."
@@ -375,7 +376,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'test_
                         <input type="hidden" name="action" value="aggiorna_dait">
                         <?= linfa_csrf_field_admin() ?>
                         <button type="submit" class="btn btn-primary"
-                                onclick="this.disabled=true; this.innerHTML='Scaricamento in corso...'; this.form.submit();">
+                                data-call="submitOnce" data-args="[&quot;Scaricamento in corso...&quot;]">
                             Scarica CSV dal DAIT e aggiorna database
                         </button>
                     </form>
@@ -423,5 +424,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'test_
 
     <footer class="site-footer site-footer--admin"><div class="container"><p class="mb-0">LINFA &mdash; Pannello di Amministrazione</p></div></footer>
 
+<script src="../assets/actions.js"></script>
 </body>
 </html>

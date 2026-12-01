@@ -661,6 +661,7 @@
                 // Mostra successo con token
                 // The server reads the municipality from the coordinates: its answer
                 // replaces the one found from the address typed in the form
+                pecData.inAttesa = data.status === 'pending';
                 if (data.luogo_trovato) {
                     pecData.comune = data.ente || null;
                     pecData.sovrintendenza = data.sovrintendenza || null;
@@ -728,7 +729,8 @@
 
         // ===== SEZIONE 1: INVIO EMAIL AL COMUNE =====
         var emailComuneHtml = '';
-        if (pecData.comune && pecData.comune.email_ordinaria && userEmail) {
+        // A report waiting for approval cannot be sent to the municipality yet
+        if (pecData.comune && pecData.comune.email_ordinaria && userEmail && !pecData.inAttesa) {
             emailComuneHtml =
                 '<div class="success-action-card success-action-card--email">' +
                     '<div class="success-action-card__header success-action-card__header--teal">' +
@@ -752,7 +754,7 @@
                             '&#9888;&#65039; L\'email ordinaria non ha valore legale come la PEC. Per segnalazioni con valore di raccomandata, usa la PEC.' +
                         '</div>' +
                         '<button type="button" class="success-action-card__btn success-action-card__btn--send" id="btnSendEmailComune" ' +
-                            'onclick="inviaEmailComune(\'' + escapeHtml(token) + '\', \'' + escapeHtml(manageKey || '') + '\', \'' + escapeHtml(userEmail) + '\', \'' + escapeHtml(pecData.comune.email_ordinaria) + '\', \'' + escapeHtml(pecData.comune.nome_ente) + '\')">' +
+                            'data-call="inviaEmailComune" data-args="' + escapeAttr(JSON.stringify([token, manageKey || '', userEmail, pecData.comune.email_ordinaria, pecData.comune.nome_ente])) + '">' +
                             '&#9993; Invia email al Comune' +
                         '</button>' +
                         '<div id="emailComuneFeedback" style="display:none;"></div>' +
@@ -806,7 +808,7 @@
                     '<div class="pec-copy-field__label">PEC ' + escapeHtml(pecData.comune.nome_ente) + '</div>' +
                     '<div class="pec-copy-field__row">' +
                         '<code class="pec-copy-field__value">' + escapeHtml(pecData.comune.pec) + '</code>' +
-                        '<button type="button" class="pec-copy-field__btn" onclick="copiaSuccesso(this, \'' + escapeHtml(pecData.comune.pec).replace(/'/g, "\\'") + '\')" title="Copia PEC">&#128203; Copia</button>' +
+                        '<button type="button" class="pec-copy-field__btn" data-call="copiaSuccesso" data-args="' + escapeAttr(JSON.stringify(['$this', pecData.comune.pec])) + '" title="Copia PEC">&#128203; Copia</button>' +
                     '</div>' +
                 '</div>';
             }
@@ -816,7 +818,7 @@
                     '<div class="pec-copy-field__label">PEC ' + escapeHtml(pecData.sovrintendenza.nome_ente) + '</div>' +
                     '<div class="pec-copy-field__row">' +
                         '<code class="pec-copy-field__value">' + escapeHtml(pecData.sovrintendenza.pec) + '</code>' +
-                        '<button type="button" class="pec-copy-field__btn" onclick="copiaSuccesso(this, \'' + escapeHtml(pecData.sovrintendenza.pec).replace(/'/g, "\\'") + '\')" title="Copia PEC">&#128203; Copia</button>' +
+                        '<button type="button" class="pec-copy-field__btn" data-call="copiaSuccesso" data-args="' + escapeAttr(JSON.stringify(['$this', pecData.sovrintendenza.pec])) + '" title="Copia PEC">&#128203; Copia</button>' +
                     '</div>' +
                 '</div>';
             }
@@ -826,7 +828,7 @@
                 '<div class="pec-copy-field__label">Oggetto</div>' +
                 '<div class="pec-copy-field__row">' +
                     '<code class="pec-copy-field__value pec-copy-field__value--truncate">' + escapeHtml(pecOggetto) + '</code>' +
-                    '<button type="button" class="pec-copy-field__btn" onclick="copiaSuccesso(this, pecOggettoGlobal)" title="Copia oggetto">&#128203; Copia</button>' +
+                    '<button type="button" class="pec-copy-field__btn" data-call="copiaSuccesso" data-args="' + escapeAttr(JSON.stringify(['$this', pecOggetto])) + '" title="Copia oggetto">&#128203; Copia</button>' +
                 '</div>' +
             '</div>';
 
@@ -835,7 +837,7 @@
                 '<div class="pec-copy-field__label">Testo della comunicazione</div>' +
                 '<div class="pec-copy-field__row">' +
                     '<code class="pec-copy-field__value pec-copy-field__value--truncate">Spett.le ' + escapeHtml(pecData.comune ? pecData.comune.nome_ente : '...') + ', Il/La sottoscritto/a...</code>' +
-                    '<button type="button" class="pec-copy-field__btn" onclick="copiaSuccesso(this, pecCorpoGlobal)" title="Copia testo">&#128203; Copia</button>' +
+                    '<button type="button" class="pec-copy-field__btn" data-call="copiaSuccesso" data-args="' + escapeAttr(JSON.stringify(['$this', pecCorpo])) + '" title="Copia testo">&#128203; Copia</button>' +
                 '</div>' +
             '</div>';
 
@@ -855,8 +857,6 @@
         }
 
         // Salva in variabili globali per i bottoni copia
-        window.pecOggettoGlobal = pecOggetto;
-        window.pecCorpoGlobal = pecCorpo;
 
         successBox.innerHTML =
             '<div class="card shadow-sm success-box-appear">' +
@@ -877,8 +877,8 @@
                 pecCopiaHtml +
             '</div>' +
             '<div class="text-center mt-5 mb-5">' +
-                '<p class="text-muted mb-2" style="font-size:0.8rem;">La segnalazione &egrave; ora visibile sulla <a href="mappa">mappa pubblica</a>.</p>' +
-                '<button type="button" class="btn btn-primary btn-lg" onclick="location.href=\'segnala\'">' +
+                '<p class="text-muted mb-2" style="font-size:0.8rem;">' + (pecData.inAttesa ? 'La segnalazione sar&agrave; pubblicata dopo la verifica del gestore.' : 'La segnalazione &egrave; ora visibile sulla <a href="mappa">mappa pubblica</a>.') + '</p>' +
+                '<button type="button" class="btn btn-primary btn-lg" data-call="goTo" data-args="' + escapeAttr(JSON.stringify(['segnala'])) + '">' +
                 'Nuova segnalazione' +
                 '</button>' +
             '</div>';
@@ -964,6 +964,11 @@
         var div = document.createElement('div');
         div.appendChild(document.createTextNode(str));
         return div.innerHTML;
+    }
+
+    // For values placed inside a double-quoted attribute
+    function escapeAttr(str) {
+        return escapeHtml(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
 })();
