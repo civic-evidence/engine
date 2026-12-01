@@ -40,6 +40,13 @@ define('ARCHIVE_BCC_EMAIL', env('ARCHIVE_BCC_EMAIL', ''));
 // ═══════════════════════════════════════════════════════════════
 define('APP_ENV', env('APP_ENV', 'production'));
 
+// Time zone used by PHP and, below, by the database session, so that dates
+// written by the application and by NOW() agree whatever the server default is.
+define('APP_TIMEZONE', env('APP_TIMEZONE', 'Europe/Rome'));
+if (!@date_default_timezone_set(APP_TIMEZONE)) {
+    date_default_timezone_set('UTC');
+}
+
 // ═══════════════════════════════════════════════════════════════
 // PASSWORD ADMIN — CAMBIARE IN PRODUZIONE!
 // ═══════════════════════════════════════════════════════════════
@@ -98,6 +105,7 @@ try {
             PDO::ATTR_EMULATE_PREPARES   => false,
         ]
     );
+    $pdo->exec('SET time_zone = ' . $pdo->quote(date('P')));
 } catch (PDOException $e) {
     if (APP_ENV === 'local') {
         die('Errore di connessione al database: ' . $e->getMessage());
