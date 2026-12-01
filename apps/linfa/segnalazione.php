@@ -193,7 +193,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     $schemaSegn = linfa_schema_segnalazione($report, $ogTipo);
     ?>
     <script type="application/ld+json">
-<?= json_encode($schemaSegn, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
+<?= json_encode($schemaSegn, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) ?>
     </script>
     <?php endif; ?>
     
@@ -468,8 +468,15 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             attribution: window.APP_CONFIG.tileAttribution,
             maxZoom: 19
         }).addTo(map);
+        // The popup is built from text nodes: the address is free text typed by the reporter.
+        var popup = document.createElement('div');
+        var popupTitle = document.createElement('strong');
+        popupTitle.textContent = <?= json_encode($tipi[$report['tipo_danno']] ?? $report['tipo_danno'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        popup.appendChild(popupTitle);
+        popup.appendChild(document.createElement('br'));
+        popup.appendChild(document.createTextNode(<?= json_encode($report['indirizzo'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>));
         L.marker([lat, lng]).addTo(map)
-            .bindPopup('<strong>' + <?= json_encode($tipi[$report['tipo_danno']] ?? $report['tipo_danno']) ?> + '</strong><br>' + <?= json_encode($report['indirizzo']) ?>)
+            .bindPopup(popup)
             .openPopup();
     })();
     function copiaLink() {
@@ -513,7 +520,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             return false;
         }
 
-        if (!confirm('Stai per inviare una segnalazione formale a ' + <?= json_encode($pecComune ? ($pecComune["nome_ente"] ?? "") : "") ?> + '. I tuoi dati (nome, cognome, email e codice fiscale) saranno inclusi nella email. Riceverai una copia. Vuoi procedere?')) {
+        if (!confirm('Stai per inviare una segnalazione formale a ' + <?= json_encode($pecComune ? ($pecComune["nome_ente"] ?? "") : "", JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '. I tuoi dati (nome, cognome, email e codice fiscale) saranno inclusi nella email. Riceverai una copia. Vuoi procedere?')) {
             return false;
         }
 

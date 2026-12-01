@@ -10,7 +10,7 @@ let failed = 0;
     await p.fill('#nome', 'Test'); await p.fill('#cognome', 'Interfaccia'); await p.fill('#codice_fiscale', 'RSSMRA80A01H501U');
     if (await p.isVisible('#accettoTermini')) await p.check('#accettoTermini');
     await p.click('#step1 button:has-text("Avanti")'); await p.waitForTimeout(800);
-    await p.fill('#indirizzo', 'Via di prova 1, Milano');
+    await p.fill('#indirizzo', '<img src=x onerror="window.__inj=1"></script><script>window.__inj=2</script>Via di prova 1, Milano');
     await p.evaluate(() => { document.getElementById('lat').value = '45.47'; document.getElementById('lng').value = '9.18'; });
     await p.selectOption(sel, val).catch(e => errs.push('select ' + e.message.slice(0, 80)));
     await p.fill('#note', 'Prova da interfaccia');
@@ -30,6 +30,9 @@ let failed = 0;
     v.on('dialog', d => d.accept());
     let vis = null; v.on('response', async r => { if (r.url().includes('send_email_visitor')) vis = r.status() + ' ' + (await r.text()).slice(0, 140); });
     await v.goto(base + token); await v.waitForTimeout(1500);
+    // the address above carries markup: it must reach the page as text only
+    const inj = await v.evaluate(() => ({ flag: window.__inj, img: !!document.querySelector('img[src="x"]'), ld: [...document.querySelectorAll('script[type="application/ld+json"]')].every(s => { try { JSON.parse(s.textContent); return true; } catch (e) { return false; } }) }));
+    if (inj.flag !== undefined || inj.img || !inj.ld) { console.log('FAIL address rendered as markup', base, JSON.stringify(inj)); failed++; }
     if (await v.$('#vis_nome')) {
       await v.fill('#vis_nome', 'Visitatore'); await v.fill('#vis_cognome', 'Prova'); await v.fill('#vis_cf', 'VRDLGU80A01F205X');
       if (await v.$('#vis_email')) await v.fill('#vis_email', 'visitatore@example.test');

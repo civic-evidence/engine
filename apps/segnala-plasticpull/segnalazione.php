@@ -295,8 +295,15 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             attribution: window.APP_CONFIG.tileAttribution,
             subdomains: 'abcd', maxZoom: 20
         }).addTo(map);
+        // The popup is built from text nodes: the address is free text typed by the reporter.
+        var popup = document.createElement('div');
+        var popupTitle = document.createElement('strong');
+        popupTitle.textContent = <?= json_encode($tipi[$report['tipo_rifiuto']] ?? $report['tipo_rifiuto'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        popup.appendChild(popupTitle);
+        popup.appendChild(document.createElement('br'));
+        popup.appendChild(document.createTextNode(<?= json_encode($report['indirizzo'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>));
         L.marker([lat, lng]).addTo(map)
-            .bindPopup('<strong>' + <?= json_encode($tipi[$report['tipo_rifiuto']] ?? $report['tipo_rifiuto']) ?> + '</strong><br>' + <?= json_encode($report['indirizzo']) ?>)
+            .bindPopup(popup)
             .openPopup();
     })();
 
@@ -335,7 +342,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             fb.textContent = 'Completa il captcha prima di inviare.'; return false;
         }
 
-        if (!confirm('Stai per inviare una segnalazione formale a ' + <?= json_encode($pecComune ? ($pecComune["nome_ente"] ?? "") : "") ?> + '. I tuoi dati saranno inclusi nella email. Vuoi procedere?')) {
+        if (!confirm('Stai per inviare una segnalazione formale a ' + <?= json_encode($pecComune ? ($pecComune["nome_ente"] ?? "") : "", JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '. I tuoi dati saranno inclusi nella email. Vuoi procedere?')) {
             return false;
         }
 
