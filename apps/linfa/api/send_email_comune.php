@@ -58,7 +58,7 @@ if (!empty($errori)) {
 // Cerca la segnalazione nel DB
 try {
     $stmt = $pdo->prepare("
-        SELECT token, manage_key_hash, email, nome, cognome, codice_fiscale, lat, lng, indirizzo, tipo_danno, note,
+        SELECT token, manage_key_hash, email, nome, cognome, codice_fiscale, lat, lng, indirizzo, tipo_danno, note, comune, provincia_sigla,
                photo_paths, private_pdf_path, created_at
         FROM reports
         WHERE token = ? AND status = 'approved'
@@ -85,15 +85,18 @@ if (empty($report['manage_key_hash']) || !hash_equals($report['manage_key_hash']
     exit;
 }
 
-// Il destinatario deve essere un ente presente nell'elenco: nessun indirizzo libero.
-$stmtEnte = $pdo->prepare('SELECT nome_ente FROM enti_pec WHERE email_ordinaria = ? OR pec = ? LIMIT 1');
-$stmtEnte->execute([$emailComune, $emailComune]);
-$nomeComune = $stmtEnte->fetchColumn();
-if (!$nomeComune) {
+// Recipient: the municipality of the report, at its ordinary email address.
+// No free address, and no certified mailbox (PEC): a PEC can refuse ordinary
+// email without any notice to the sender.
+require_once __DIR__ . '/../includes/enti.php';
+$ente = linfa_find_report_comune($pdo, $report);
+if (!$ente || empty($ente['email_ordinaria']) || strcasecmp($ente['email_ordinaria'], $emailComune) !== 0) {
     http_response_code(400);
-    echo json_encode(['error' => 'Destinatario non presente nell\'elenco degli enti.']);
+    echo json_encode(['error' => 'Il destinatario non corrisponde all\'indirizzo email ordinario del Comune della segnalazione.']);
     exit;
 }
+$emailComune = $ente['email_ordinaria'];
+$nomeComune = $ente['nome_ente'];
 
 // Copia e mittente: l'email registrata con la segnalazione.
 $emailUtente = (string) ($report['email'] ?? '');

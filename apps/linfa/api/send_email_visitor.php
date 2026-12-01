@@ -68,7 +68,7 @@ if (!captcha_verify($input['altcha'] ?? null)) {
 // Cerca la segnalazione nel DB
 try {
     $stmt = $pdo->prepare("
-        SELECT token, lat, lng, indirizzo, tipo_danno, note,
+        SELECT token, lat, lng, indirizzo, tipo_danno, note, comune, provincia_sigla,
                photo_paths, private_pdf_path, created_at
         FROM reports
         WHERE token = ? AND status = 'approved'
@@ -104,44 +104,9 @@ try {
     error_log('LINFA email_log check error: ' . $e->getMessage());
 }
 
-// Trova il comune tramite reverse geocoding (stessa logica di segnalazione.php)
-$comuneNome = '';
-$pecComune = null;
-try {
-    $nominatimUrl = GEOCODER_URL . '/reverse?format=json'
-        . '&lat=' . urlencode($report['lat'])
-        . '&lon=' . urlencode($report['lng'])
-        . '&zoom=10&addressdetails=1&accept-language=it';
-    $ctx = stream_context_create(['http' => ['header' => "User-Agent: LINFA-CivicTech/1.0\r\n", 'timeout' => 5]]);
-    $geoJson = @file_get_contents($nominatimUrl, false, $ctx);
-    if ($geoJson) {
-        $geoData = json_decode($geoJson, true);
-        if (isset($geoData['address'])) {
-            $addr = $geoData['address'];
-            $comuneNome = $addr['city'] ?? $addr['town'] ?? $addr['village'] ?? $addr['municipality'] ?? '';
-        }
-    }
-    if (!$comuneNome) {
-        $parti = array_map('trim', explode(',', $report['indirizzo']));
-        if (count($parti) >= 2) $comuneNome = $parti[1];
-    }
-    if ($comuneNome) {
-        $stmtPec = $pdo->prepare("
-            SELECT nome_ente, pec, email_ordinaria, provincia
-            FROM enti_pec
-            WHERE tipo_ente = 'comune'
-              AND (nome_ente LIKE ? OR nome_ente LIKE ?)
-            ORDER BY CASE WHEN nome_ente LIKE ? THEN 0 ELSE 1 END, nome_ente ASC
-            LIMIT 1
-        ");
-        $likeExact = 'Comune di ' . $comuneNome;
-        $likePartial = '%' . $comuneNome . '%';
-        $stmtPec->execute([$likeExact, $likePartial, $likeExact]);
-        $pecComune = $stmtPec->fetch();
-    }
-} catch (Exception $e) {
-    error_log('LINFA visitor email PEC lookup error: ' . $e->getMessage());
-}
+// Municipality of the report; the message goes to its ordinary email address only
+require_once __DIR__ . '/../includes/enti.php';
+$pecComune = linfa_find_report_comune($pdo, $report);
 
 if (!$pecComune || empty($pecComune['email_ordinaria'])) {
     http_response_code(400);

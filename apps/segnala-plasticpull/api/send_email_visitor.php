@@ -60,7 +60,7 @@ if (!captcha_verify($input['altcha'] ?? null)) {
 }
 
 try {
-    $stmt = $pdo->prepare("SELECT token, lat, lng, indirizzo, tipo_rifiuto, note, created_at FROM reports WHERE token = ? AND status = 'approved' LIMIT 1");
+    $stmt = $pdo->prepare("SELECT token, lat, lng, indirizzo, tipo_rifiuto, note, created_at, comune, provincia_sigla FROM reports WHERE token = ? AND status = 'approved' LIMIT 1");
     $stmt->execute([$token]);
     $report = $stmt->fetch();
 } catch (PDOException $e) {
@@ -84,7 +84,7 @@ if ((int) $stmtCount->fetchColumn() >= $maxEmails) {
     exit;
 }
 
-$ente = pp_find_comune_ente($pdo, $report);
+$ente = pp_find_report_comune($pdo, $report);
 $recipient = $ente ? (string) $ente['email_ordinaria'] : '';
 if (!$recipient) {
     http_response_code(400);

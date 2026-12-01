@@ -272,6 +272,16 @@ if (empty($photo_paths)) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// 4a. Comune della segnalazione
+// ─────────────────────────────────────────────────────────────
+// Taken from the coordinates (includes/enti.php), never from data sent by the
+// browser. Not blocking: if the geocoder does not answer, the place columns
+// stay empty and the report is stored anyway. Done before the numbering lock.
+require_once __DIR__ . '/../includes/enti.php';
+$luogo = linfa_reverse_geocode($lat, $lng);
+$enteComune = linfa_find_comune($pdo, $luogo['comune'], $luogo['provincia_sigla']);
+
+// ─────────────────────────────────────────────────────────────
 // 4b. Numero della segnalazione
 // ─────────────────────────────────────────────────────────────
 // A named database lock is held from here until the row is stored, so two
@@ -460,55 +470,6 @@ try {
 // 7. Salvataggio nel database (status = approved di default)
 // ─────────────────────────────────────────────────────────────
 $emailSent = 0;
-
-// 29/09/2026: il comune si ricava dalle coordinate con una geocodifica inversa.
-// L'indirizzo digitato dal cittadino e' testo libero e non permette di
-// raggruppare le segnalazioni per comune. Non e' bloccante: se il servizio non
-// risponde entro 6 secondi le colonne restano vuote e la segnalazione va a buon
-// fine comunque. Non si prende il comune dai dati inviati dal browser perche'
-// arriverebbe dal client e sarebbe falsificabile.
-$luogo = ['comune' => null, 'comune_slug' => null, 'provincia' => null,
-          'provincia_sigla' => null, 'regione' => null, 'cap' => null];
-try {
-    $ctx = stream_context_create(['http' => [
-        'timeout' => 6,
-        'header'  => "User-Agent: LINFA/1.0 (" . CONTACT_EMAIL . ")\r\n",
-    ]]);
-    $rev = @file_get_contents(
-        // zoom=10 restituisce il comune, zoom=14 la frazione: con 14 una
-        // segnalazione a Rovate finiva su "Rovate" invece che su Carnago.
-        GEOCODER_URL . '/reverse?format=jsonv2&zoom=10'
-        . '&addressdetails=1&accept-language=it&lat=' . urlencode($lat) . '&lon=' . urlencode($lng),
-        false, $ctx
-    );
-    if ($rev) {
-        $rj = json_decode($rev, true);
-        $ad = $rj['address'] ?? [];
-        // municipality va per ultimo: in alcune zone contiene l'unione dei
-        // comuni, per esempio "Unione Montana dei Comuni del Mugello" al posto
-        // di Firenzuola. Per sicurezza quei valori vengono comunque scartati.
-        $comune = $ad['city'] ?? $ad['town'] ?? $ad['village'] ?? $ad['municipality'] ?? null;
-        if ($comune && preg_match('/^(Unione|Comunit|Consorzio|Provincia|Citt. metropolitana)/ui', $comune)) {
-            $comune = $ad['city'] ?? $ad['town'] ?? $ad['village'] ?? null;
-        }
-        if ($comune) {
-            $sl = iconv('UTF-8', 'ASCII//TRANSLIT', $comune);
-            $sl = strtolower($sl);
-            $sl = preg_replace('/[^a-z0-9]+/', '-', $sl);
-            $luogo = [
-                'comune'          => $comune,
-                'comune_slug'     => trim(preg_replace('/-+/', '-', $sl), '-'),
-                'provincia'       => $ad['county'] ?? null,
-                'provincia_sigla' => str_replace('IT-', '', $ad['ISO3166-2-lvl6'] ?? ''),
-                'regione'         => $ad['state'] ?? null,
-                // a zoom 10 il postcode puo' essere un elenco separato da ;
-                'cap'             => $ad['postcode'] ? substr(trim(explode(';', $ad['postcode'])[0]), 0, 10) : null,
-            ];
-        }
-    }
-} catch (Throwable $e) {
-    // geocodifica inversa non disponibile: si prosegue senza il comune
-}
 
 try {
     $expiryDays = (int) linfa_get_setting($pdo, 'report_expiry_days', 30);
@@ -706,6 +667,10 @@ echo json_encode([
     'manage_key'   => $manageKey,
     'public_url'   => $publicUrl,
     'email_sent'   => (bool) $emailSent,
+    // Municipality resolved from the coordinates; null values when it is not in the list
+    'luogo_trovato' => $luogo['comune'] !== null,
+    'ente'         => $enteComune ?: null,
+    'sovrintendenza' => $enteComune ? linfa_find_sovrintendenza($pdo, $enteComune['provincia']) : null,
     'pdf'          => base64_encode($pdfContent),
     'pdf_filename' => 'LINFA_dossier_' . $token . '.pdf',
 ], JSON_UNESCAPED_UNICODE);

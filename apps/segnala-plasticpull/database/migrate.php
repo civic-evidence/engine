@@ -22,6 +22,7 @@ require_once __DIR__ . '/../config.php';
 $files = [
     'schema.sql',
     'migration_v2_manage_key.sql',
+    'migration_v3_luogo.sql',
 ];
 
 // Errors meaning "already applied": table exists, duplicate column, duplicate key name, duplicate foreign key

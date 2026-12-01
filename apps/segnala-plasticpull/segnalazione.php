@@ -18,7 +18,8 @@ if (!$token || !preg_match('/^PP-\d{4}-\d{5}$/', $token)) {
     try {
         $stmt = $pdo->prepare("
             SELECT id, token, lat, lng, indirizzo, tipo_rifiuto, note,
-                   photo_paths, public_pdf_path, status, created_at, expires_at, view_count
+                   photo_paths, public_pdf_path, status, created_at, expires_at, view_count,
+                   comune, provincia_sigla
             FROM reports
             WHERE token = ? AND status = 'approved'
             LIMIT 1
@@ -52,9 +53,9 @@ $tipi = [
     'altro'       => 'Altro',
 ];
 
-// Comune competente (geocodifica inversa, poi indirizzo)
+// Municipality of the report and its entry in the list of authorities
 require_once __DIR__ . '/includes/enti.php';
-$pecComune = $report ? pp_find_comune_ente($pdo, $report) : null;
+$pecComune = $report ? pp_find_report_comune($pdo, $report) : null;
 
 // Conta email inviate
 $emailsSent = 0;

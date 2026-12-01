@@ -31,15 +31,14 @@ if (!$nome_ente || strlen($nome_ente) < 2) {
 }
 
 try {
-    $stmt = $pdo->prepare("
-        SELECT id, nome_ente, provincia, pec, email_ordinaria
-        FROM enti_pec
-        WHERE tipo_ente = 'comune'
-          AND LOWER(nome_ente) = LOWER(?)
-        LIMIT 1
-    ");
-    $stmt->execute([$nome_ente]);
-    $row = $stmt->fetch();
+    // Official name; the province (two letters) settles names that are not unique
+    require_once __DIR__ . '/../includes/enti.php';
+    $provincia = strtoupper(trim((string) ($_GET['provincia'] ?? '')));
+    $row = pp_find_comune(
+        $pdo,
+        preg_replace('/^comune\s+di\s+/i', '', $nome_ente),
+        preg_match('/^[A-Z]{2}$/', $provincia) ? $provincia : null
+    );
 
     if (!$row) {
         http_response_code(404);
