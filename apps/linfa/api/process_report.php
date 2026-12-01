@@ -300,12 +300,9 @@ if ((int) $gotLock !== 1) {
     echo json_encode(['error' => 'Servizio momentaneamente occupato. Riprova tra qualche secondo.']);
     exit;
 }
-// 29/09/2026: il numero del token si ricava dal numero piu alto gia usato nei
-// token, non da MAX(id). Il 28/01/2026 erano state inserite righe con id bassi
-// e token alti: la riga id 16 porta il token LINFA-2026-00101. Quando l'id
-// massimo e arrivato a 100, ogni nuovo invio generava di nuovo
-// LINFA-2026-00101, la colonna token ha un vincolo UNIQUE, l'INSERT falliva e
-// l'id massimo restava 100. Dal 15/04 al 29/09 sono andati persi 134 invii.
+// The number is the highest one already issued plus one, not MAX(id) + 1:
+// ids and numbers diverge when rows are deleted or inserted by hand, and a
+// number taken from the id can repeat one that is already in use.
 $stmtMax = $pdo->query("SELECT MAX(CAST(SUBSTRING(token, 12) AS UNSIGNED)) FROM reports WHERE token LIKE 'LINFA-%'");
 $nextNum = ((int) $stmtMax->fetchColumn()) + 1;
 $stmtTok = $pdo->prepare('SELECT 1 FROM reports WHERE token = :t LIMIT 1');

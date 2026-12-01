@@ -88,8 +88,7 @@ define('GEOCODER_SERVER_URL', rtrim(env('GEOCODER_SERVER_URL', GEOCODER_URL), '/
 // ═══════════════════════════════════════════════════════════════
 // EMAIL (SMTP) — Compilare per abilitare l'invio email
 // ═══════════════════════════════════════════════════════════════
-// 21/09/2026: invio solo via SMTP autenticato Brevo (OVH blocca mail() non autenticata)
-// Per PHPMailer: scarica i file in lib/phpmailer/ (vedi README)
+// Email is sent through authenticated SMTP only: there is no fallback to mail().
 define('SMTP_HOST', env('SMTP_HOST', ''));
 define('SMTP_PORT', (int) env('SMTP_PORT', 587));
 // SMTP_SECURE: starttls (default), smtps, or none (local test relay only).

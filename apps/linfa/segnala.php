@@ -14,7 +14,7 @@ require_once __DIR__ . '/includes/seo.php';
         'title'       => 'Segnala taglio alberi o capitozzatura — LINFA',
         'description' => 'Segnala un taglio abusivo, una capitozzatura o un danno al verde urbano. Genera un dossier PDF con valore legale in 2 minuti.',
         'url'         => BASE_URL . 'segnala',
-        // 29/09/2026: dati strutturati HowTo. E' la pagina che risponde alla
+        // Dati strutturati HowTo. E' la pagina che risponde alla
         // ricerca "come segnalare il taglio di un albero": i tre passi sono gli
         // stessi del modulo, cosi' la descrizione corrisponde a cio' che accade.
         'schema'      => [

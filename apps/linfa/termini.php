@@ -91,9 +91,10 @@ $currentPage = 'termini';
                     <p>La Piattaforma raccoglie <strong>esclusivamente i dati strettamente necessari</strong> al funzionamento del servizio:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
                         <li><strong>Dati identificativi del segnalante:</strong> nome, cognome, codice fiscale — necessari per conferire valore legale alla segnalazione;</li>
-                        <li><strong>Email</strong> (facoltativa) — utilizzata esclusivamente per l&rsquo;invio del dossier PDF al segnalante;</li>
+                        <li><strong>Email</strong> (facoltativa): usata per l&rsquo;invio del dossier PDF al segnalante e, se il segnalante chiede l&rsquo;invio al Comune, come indirizzo in copia e di risposta;</li>
+                        <li><strong>Dati di chi scrive al Comune dalla pagina di una segnalazione:</strong> nome, cognome, codice fiscale ed email; nome e codice fiscale sono registrati insieme all&rsquo;invio;</li>
                         <li><strong>Dati della segnalazione:</strong> tipo di danno, indirizzo, coordinate GPS, note descrittive, fotografie;</li>
-                        <li><strong>Dati tecnici:</strong> indirizzo IP (per il rate limiting e la prevenzione di abusi), non conservato permanentemente.</li>
+                        <li><strong>Dati tecnici:</strong> indirizzo IP, usato per limitare la frequenza delle richieste e prevenire abusi; &egrave; registrato come impronta (hash) in file temporanei eliminati periodicamente.</li>
                     </ul>
                     <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.2 Finalit&agrave; del trattamento</h3>
                     <p>I dati sono trattati per le seguenti finalit&agrave;:</p>
@@ -106,17 +107,23 @@ $currentPage = 'termini';
                     <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.3 Base giuridica</h3>
                     <p>Il trattamento dei dati &egrave; fondato sul <strong>consenso esplicito dell&rsquo;interessato</strong> (art. 6, par. 1, lett. a) del GDPR) e sul <strong>legittimo interesse</strong> del Titolare (art. 6, par. 1, lett. f) del GDPR) nella misura in cui il servizio persegue finalit&agrave; di interesse collettivo (tutela dell&rsquo;ambiente e del patrimonio arboreo).</p>
                     <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.4 Conservazione dei dati</h3>
-                    <p><strong>Non conserviamo dati personali oltre lo stretto necessario.</strong> In particolare:</p>
+                    <p>I dati sono conservati senza un termine prestabilito, finch&eacute; il servizio &egrave; attivo. In particolare:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-                        <li>I dati identificativi (nome, cognome, CF) sono conservati nel database <strong>esclusivamente</strong> per generare il dossier PDF e consentire la tracciabilit&agrave; della segnalazione. Non vengono mai mostrati pubblicamente;</li>
-                        <li>L&rsquo;indirizzo email non viene conservato dopo l&rsquo;invio del dossier, salvo che sia necessario per funzionalit&agrave; richieste dall&rsquo;utente;</li>
-                        <li>Le segnalazioni approvate restano sulla mappa in forma anonima;</li>
-                        <li>Gli indirizzi IP usati per il rate limiting vengono eliminati automaticamente.</li>
+                        <li>nome, cognome, codice fiscale ed email del segnalante restano nel database e nel dossier PDF privato; non sono mai mostrati pubblicamente;</li>
+                        <li>nome e codice fiscale di chi scrive al Comune dalla pagina di una segnalazione restano nel registro degli invii;</li>
+                        <li>al termine del periodo di pubblicazione (30 giorni, salvo diversa impostazione del gestore) la segnalazione esce dalla mappa; la sua pagina pubblica, senza dati identificativi, resta consultabile;</li>
+                        <li>i file temporanei usati per limitare la frequenza delle richieste sono eliminati periodicamente.</li>
                     </ul>
+<?php if (ARCHIVE_BCC_EMAIL !== ''): ?>
+                    <p>Il gestore conserva una copia di ogni email inviata al Comune tramite la Piattaforma, compreso il dossier allegato quando l&rsquo;invio &egrave; chiesto dal segnalante, nella casella <?= htmlspecialchars(ARCHIVE_BCC_EMAIL) ?>.</p>
+<?php endif; ?>
+                    <p>L&rsquo;interessato pu&ograve; chiedere in ogni momento la cancellazione dei propri dati scrivendo a <a href="mailto:<?= htmlspecialchars(PRIVACY_EMAIL) ?>" style="color:#057777;"><?= htmlspecialchars(PRIVACY_EMAIL) ?></a>.</p>
                     <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.5 Trasferimento a terzi</h3>
                     <p>I dati personali <strong>non vengono venduti, ceduti o condivisi con terze parti</strong> per finalit&agrave; commerciali o di profilazione. I dati vengono comunicati a terzi esclusivamente nei seguenti casi:</p>
                     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-                        <li>invio della segnalazione all&rsquo;ente competente (Comune, Sovrintendenza), <strong>su esplicita richiesta e conferma dell&rsquo;utente</strong>;</li>
+                        <li>invio della segnalazione al Comune competente, <strong>su esplicita richiesta dell&rsquo;utente</strong>;</li>
+                        <li>notifica al gestore, tramite Telegram, di ogni nuova segnalazione (luogo, tipo di danno, coordinate e note, senza dati identificativi): il messaggio transita sui server di Telegram, che possono trovarsi fuori dall&rsquo;Unione europea;</li>
+                        <li>servizi tecnici indicati al punto 9, nei limiti necessari al funzionamento (posta, mappe, geocodifica, hosting);</li>
                         <li>obblighi di legge o richieste dell&rsquo;autorit&agrave; giudiziaria.</li>
                     </ul>
                     <h3 style="font-size: 0.95rem; color: #057777; font-weight: 600; margin: 1rem 0 0.5rem;">5.6 Diritti dell&rsquo;interessato</h3>

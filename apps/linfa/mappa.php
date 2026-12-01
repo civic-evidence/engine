@@ -75,8 +75,7 @@ $totale = (int) $stats['totale'];
     
     <div class="map-page" id="mapPage">
 
-        <?php // 29/09/2026: la pagina era senza H1. La mappa occupa tutto lo
-              // schermo, quindi l'H1 e' riservato a lettori di schermo e motori. ?>
+        <?php // La mappa occupa tutto lo schermo: l'H1 e' riservato a lettori di schermo e motori. ?>
         <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Mappa delle segnalazioni di tagli abusivi, capitozzature e danni agli alberi in Italia</h1>
         
         <div class="map-page__map-panel map-page__panel--active" id="mapPanel">
