@@ -17,13 +17,15 @@ It is the shared engine behind two civic services operated by Piantando Societa 
 2. The application builds two PDF dossiers: a private one with the reporter's details and the legal references, and a public one without personal data.
 3. The private dossier is emailed to the reporter, with a suggested text for a formal complaint.
 4. On the reporter's request, the report is emailed to the municipality where the report was made, with the reporter in copy. The municipality is read from the coordinates and looked up in a table of authority contacts imported from public open data.
-5. The public record is shown on a map. Personal data stays in the private dossier.
+5. The public record (type, place, notes, photos) is shown on a map and on a public page, without the reporter's details. Name, tax code and email of the reporter are kept in the database and in the private dossier (see [docs/privacy.md](docs/privacy.md)).
 
 Limits of the current applications:
 
 - The message to the municipality is ordinary email, sent to its ordinary address only. Where the table has only a certified address (PEC), nothing is sent: the page shows the PEC address and a text that the reporter can send from their own certified mailbox.
 - The municipality is matched on its official name and, when the name is not unique, on the province. When the match is uncertain, nothing is sent.
 - PDF dossiers use the Latin-1 character set: characters outside it (emoji, non-Latin scripts) are replaced by `?`.
+- The identity of the reporter is not verified and the email address is not confirmed: the tax code is checked for format and check character only.
+- Personal data has no retention period yet: it stays until the operator deletes it.
 
 ## Planned
 
@@ -46,9 +48,9 @@ The parts below are not implemented yet; see [ROADMAP.md](ROADMAP.md).
 | `packages/verifier-cli` | Planned, placeholder only: offline dossier verifier |
 | `packages/adapters` | Planned, placeholder only: delivery adapters (`pec`, `email`, `open311`) |
 | `packages/i18n` | Planned, placeholder only: translations and per-jurisdiction legal reference templates |
-| `instances` | Configuration and branding of the operated instances |
+| `instances` | Public configuration values of the two operated instances |
 | `deploy` | Local test environment (Docker Compose) |
-| `docs` | Architecture, self-hosting guide, Architecture Decision Records |
+| `docs` | Target architecture, self-hosting guide, privacy, database migrations, Architecture Decision Records |
 
 ## Self-hosting
 
@@ -83,4 +85,4 @@ Instance names and logos are not covered by the code license, see [TRADEMARKS.md
 
 ## In italiano
 
-**civic-evidence** è il motore aperto e installabile in proprio di LINFA (segnalazione di tagli e capitozzature di alberi) e Segnala PlasticPull (segnalazione di abbandono di rifiuti). Trasforma le foto di un cittadino in un dossier per l'autorità competente. I dati personali restano nel dossier privato; la mappa pubblica non li espone. Pacchetto di prova verificabile offline, invio tramite PEC e Open311 e dati aperti sono in programma: vedi [ROADMAP.md](ROADMAP.md). Licenza EUPL-1.2.
+**civic-evidence** è il motore aperto e installabile in proprio di LINFA (segnalazione di tagli e capitozzature di alberi) e Segnala PlasticPull (segnalazione di abbandono di rifiuti). Trasforma le foto di un cittadino in un dossier per l'autorità competente. I dati del segnalante restano nel database e nel dossier privato; la mappa e le pagine pubbliche non li mostrano. Pacchetto di prova verificabile offline, invio tramite PEC e Open311 e dati aperti sono in programma: vedi [ROADMAP.md](ROADMAP.md). Licenza EUPL-1.2.

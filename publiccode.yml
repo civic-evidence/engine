@@ -59,7 +59,6 @@ maintenance:
     - name: Chiara Riente
       email: progetti@piantando.it
 localisation:
-  localisationReady: true
+  localisationReady: false
   availableLanguages:
     - it
-    - en

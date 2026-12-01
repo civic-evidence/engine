@@ -1,3 +1,8 @@
 # packages/evidence
 
-To be populated during consolidation (milestone M0). See ROADMAP.md.
+Planned component: this folder holds no code yet.
+
+| | |
+|---|---|
+| Scope | Evidence package: hashes of photos and report, RFC 3161 timestamp, optional C2PA. |
+| Milestone | M3 in [ROADMAP.md](../../ROADMAP.md) |

@@ -1,3 +1,8 @@
 # packages/verifier-cli
 
-To be populated during consolidation (milestone M0). See ROADMAP.md.
+Planned component: this folder holds no code yet.
+
+| | |
+|---|---|
+| Scope | Command line tool that verifies an evidence package offline. |
+| Milestone | M3 in [ROADMAP.md](../../ROADMAP.md) |

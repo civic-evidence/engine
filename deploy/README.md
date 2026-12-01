@@ -36,4 +36,4 @@ Results are written to `deploy/test-results/` (git-ignored). Test data is synthe
 
 ## Limits of the test environment
 
-Reverse geocoding (Nominatim, Photon), map tiles and reCAPTCHA call external services; without network access the place columns stay empty and the map shows no tiles.
+Map tiles and, in the browser, address search (Nominatim, Photon) call external services; without network access the map shows no tiles. The server reads the municipality of a report from the local stand-in, not from a public geocoder.

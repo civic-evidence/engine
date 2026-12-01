@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
 title: "civic-evidence"
-abstract: "Open, self-hostable toolkit that turns citizen reports of environmental damage into verifiable evidence dossiers delivered to the competent authority."
+abstract: "Open, self-hostable toolkit that turns citizen reports of environmental damage into evidence dossiers for the competent authority."
 authors:
   - name: "Piantando S.r.l. Societa Benefit"
 license: EUPL-1.2
