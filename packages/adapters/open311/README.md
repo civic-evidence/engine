@@ -1,3 +1,8 @@
 # packages/adapters/open311
 
-To be populated during consolidation (milestone M0). See ROADMAP.md.
+Planned component: this folder holds no code yet.
+
+| | |
+|---|---|
+| Scope | Open311 GeoReport v2 interface. |
+| Milestone | M5 in [ROADMAP.md](../../../ROADMAP.md) |

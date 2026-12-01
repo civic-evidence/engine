@@ -78,12 +78,12 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php
-    // 23/10/2026: le schede singole sono fuori dall'indice e dalla sitemap.
+    // Le schede singole sono fuori dall'indice e dalla sitemap.
     // Restano consultabili dalla mappa e dalle pagine comune, che sono le
     // pagine pensate per le ricerche "taglio alberi <citta>".
     ?><meta name="robots" content="noindex, follow">
     <?php
-    // 29/09/2026: title e description partono dal danno e dal luogo, non dal
+    // Title e description partono dal danno e dal luogo, non dal
     // token: nessuno cerca "LINFA-2026-00124", si cerca "taglio alberi <citta>".
     if ($report):
         $seoTipo = $tipi[$report['tipo_danno']] ?? $report['tipo_danno'];
@@ -126,7 +126,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
     <meta name="twitter:title" content="Ho segnalato un danno al verde urbano &mdash; <?= $ogToken ?>">
     <meta name="twitter:description" content="<?= htmlspecialchars($ogTipo) ?> a <?= $ogIndirizzo ?>. Segnala anche tu con LINFA.">
     <?php
-    // 29/09/2026: dati strutturati Report + BreadcrumbList.
+    // Dati strutturati Report + BreadcrumbList.
     require_once __DIR__ . '/includes/seo.php';
     $schemaSegn = linfa_schema_segnalazione($report, $ogTipo);
     ?>
@@ -266,7 +266,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             </div>
             <?php endif; ?>
             
-            <?php // 29/09/2026: sulle segnalazioni archiviate il modulo si chiude.
+            <?php // Sulle segnalazioni archiviate il modulo si chiude.
                   // Inviare al Comune una email su un danno di mesi prima non
                   // produce un intervento e indebolisce le segnalazioni in corso. ?>
             <?php if ($is_expired && $pecComune && !empty($pecComune['email_ordinaria'])): ?>
@@ -336,7 +336,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             </div>
             <?php endif; ?>
 
-            <?php // 29/09/2026: collegamento alla pagina del comune. Serve al lettore
+            <?php // Collegamento alla pagina del comune. Serve al lettore
                   // per vedere gli altri casi nella stessa citta' e serve ai motori,
                   // perche' senza questo le pagine per comune non avrebbero
                   // collegamenti in entrata dalle singole segnalazioni. ?>
@@ -400,8 +400,7 @@ $emailLimitReached = ($emailsSent >= $maxEmailsPerReport);
             boxZoom: false,
             keyboard: false
         }).setView([lat, lng], 16);
-        // 29/09/2026: le mappe CARTO ora richiedono una chiave e le tessere
-        // arrivano con la scritta "API KEY REQUIRED". Si usano le tessere OSM.
+        // Tiles from MAP_TILE_URL (default: OpenStreetMap)
         L.tileLayer(window.APP_CONFIG.tileUrl, {
             attribution: window.APP_CONFIG.tileAttribution,
             maxZoom: 19

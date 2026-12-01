@@ -183,8 +183,7 @@
             <h2>2. Uso della Piattaforma</h2>
             <h3>2.1 Accesso e Registrazione</h3>
             <p>
-                L'accesso alla Piattaforma è libero e gratuito. Non è richiesta registrazione obbligatoria, ma è consigliato creare un account
-                per monitorare il progresso delle segnalazioni.
+                L'accesso alla Piattaforma è libero e gratuito. Non è richiesta alcuna registrazione e non esistono account utente.
             </p>
             <h3>2.2 Condotta dell'Utente</h3>
             <p>
@@ -215,23 +214,26 @@
             <h2>3. Dati Personali e Privacy</h2>
             <p>
                 I dati personali forniti dall'Utente sono trattati conformemente al Regolamento UE 2016/679 (GDPR) e alla normativa italiana.
-                Si rimanda alla <a href="riferimenti" style="color: var(--color-primary); font-weight: 600;">pagina dedicata alla Privacy</a>
-                per informazioni complete sul trattamento dei dati.
             </p>
             <p>
-                I dati raccolti includono:
+                I dati raccolti sono:
             </p>
             <ul>
-                <li>Nome, cognome e recapito telefonico (facoltativi)</li>
-                <li>Email (obbligatoria per ricevere aggiornamenti)</li>
-                <li>Indirizzo del sito di abbandono (obbligatorio)</li>
-                <li>Descrizione dell'abbandono, foto e coordinate GPS</li>
-                <li>Log tecnici di accesso e utilizzo</li>
+                <li>Nome, cognome e codice fiscale del segnalante (obbligatori)</li>
+                <li>Email del segnalante (facoltativa): usata per inviargli il dossier PDF e, se chiede l'invio al Comune, come indirizzo in copia</li>
+                <li>Indirizzo del luogo, coordinate GPS, tipo di rifiuto, note e fotografie: sono pubblicati sulla mappa e sulla pagina della segnalazione, senza i dati identificativi del segnalante</li>
+                <li>Nome, cognome e codice fiscale di chi scrive al Comune dalla pagina di una segnalazione</li>
+                <li>Indirizzo IP: usato per limitare la frequenza delle richieste, registrato come impronta (hash) in file temporanei eliminati periodicamente</li>
             </ul>
+            <p>
+                I dati sono conservati senza un termine prestabilito, finché il servizio è attivo. L'interessato può chiederne in ogni momento
+                la cancellazione scrivendo a <a href="mailto:<?= htmlspecialchars(PRIVACY_EMAIL) ?>"><?= htmlspecialchars(PRIVACY_EMAIL) ?></a>.
+            </p>
             <p>
                 Per funzionare la Piattaforma usa servizi tecnici di terzi: mappe e geocodifica (OpenStreetMap / Nominatim, Photon),
                 il servizio di posta usato per l'invio delle email e una notifica Telegram al gestore con luogo, tipo di rifiuto,
-                coordinate e note della segnalazione, senza i dati identificativi dell'Utente.
+                coordinate e note della segnalazione, senza i dati identificativi dell'Utente; il messaggio transita sui server di Telegram,
+                che possono trovarsi fuori dall'Unione europea.
             </p>
         </div>
 
@@ -260,8 +262,7 @@
                 né di profilazione. Nessuno di questi dati è condiviso con terzi.
             </p>
             <p>
-                L'Utente può disabilitare i cookie tramite le impostazioni del browser. Per maggiori dettagli,
-                consultare la <a href="riferimenti" style="color: var(--color-primary); font-weight: 600;">pagina Cookie Policy</a>.
+                L'Utente può disabilitare i cookie tramite le impostazioni del browser.
             </p>
         </div>
 

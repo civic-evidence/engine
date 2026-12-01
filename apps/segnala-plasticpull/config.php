@@ -54,8 +54,6 @@ if (!@date_default_timezone_set(APP_TIMEZONE)) {
 // ═══════════════════════════════════════════════════════════════
 // PASSWORD ADMIN — CAMBIARE IN PRODUZIONE!
 // ═══════════════════════════════════════════════════════════════
-// 21/09/2026: ADMIN_PASSWORD rimossa (accesso di riserva eliminato da admin/index.php)
-
 // ═══════════════════════════════════════════════════════════════
 // PERCORSI UPLOAD
 // ═══════════════════════════════════════════════════════════════

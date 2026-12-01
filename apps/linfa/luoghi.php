@@ -4,7 +4,7 @@
  * LINFA — Indice dei comuni con segnalazioni
  * URL: /taglio-alberi  (rewrite in .htaccess)
  * ============================================================
- * 29/09/2026. Pagina di raccolta: da qui si raggiungono le pagine dei singoli
+ * Pagina di raccolta: da qui si raggiungono le pagine dei singoli
  * comuni, che altrimenti non avrebbero collegamenti in entrata dal sito.
  */
 require_once __DIR__ . '/config.php';

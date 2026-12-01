@@ -5,4 +5,5 @@ nav:
   - Architecture: architecture.md
   - Self-hosting: self-hosting.md
   - Privacy: privacy.md
+  - Database migrations: database-migrations.md
   - Decisions: adr/

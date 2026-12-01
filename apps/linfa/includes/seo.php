@@ -126,8 +126,7 @@ function linfa_schema_faq($questions)
 
 /**
  * Schema.org per la pagina pubblica di una segnalazione.
- * 29/09/2026: aggiunto per rendere leggibili a Google e ai motori
- * generativi il tipo di danno, il luogo e la data di ogni segnalazione.
+ * Rende leggibili ai motori di ricerca il tipo di danno, il luogo e la data di ogni segnalazione.
  */
 function linfa_schema_segnalazione($report, $tipoLabel)
 {

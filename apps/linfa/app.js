@@ -165,7 +165,7 @@
             geoHint.className = 'form-text text-muted';
         }
 
-        // 29/09/2026: due fornitori in catena. Nominatim rifiuta le richieste a
+        // Due fornitori in catena. Nominatim rifiuta le richieste a
         // intermittenza e in quel caso la risposta di errore non porta le
         // intestazioni CORS, quindi il browser la riporta come errore di rete e
         // l'utente restava bloccato senza coordinate. Se il primo non risponde

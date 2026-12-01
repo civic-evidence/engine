@@ -4,7 +4,7 @@
  * LINFA — Pagina di un comune
  * URL: /taglio-alberi-<comune-slug>  (rewrite in .htaccess)
  * ============================================================
- * 29/09/2026. Creata per dare un indirizzo web alle ricerche per citta',
+ * Creata per dare un indirizzo web alle ricerche per citta',
  * del tipo "taglio alberi Milano". Le singole segnalazioni non rispondono a
  * queste ricerche perche' parlano di un solo albero: serve una pagina che
  * raccolga tutte le segnalazioni di un comune, dica a chi va inviata la
@@ -205,7 +205,7 @@ if ($comune) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php
-    // 23/10/2026: sotto le 3 segnalazioni la pagina resta consultabile ma fuori
+    // Sotto le 3 segnalazioni la pagina resta consultabile ma fuori
     // dall'indice e dalla sitemap (stessa soglia in sitemap.xml.php).
     if (!$comune): ?><meta name="robots" content="noindex"><?php elseif ($nSegn < 3): ?><meta name="robots" content="noindex, follow"><?php endif; ?>
     <title><?= htmlspecialchars($titolo) ?> &mdash; LINFA</title>

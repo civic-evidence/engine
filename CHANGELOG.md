@@ -21,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Terms of both applications list the third-party services actually used (fallback geocoder, email delivery, Telegram notification to the operator).
 - `docs/architecture.md` is marked as the target architecture.
 - README lists the limits of the current applications (ordinary email only, municipality matching, PDF character set).
+- Terms of both applications describe the data actually collected and kept: tax code, data of visitors who write to the municipality, no retention period, the archive copy of messages when the instance enables it, the Telegram notification.
+- `docs/privacy.md` and the README describe where personal data is stored; `docs/self-hosting.md` and `tests/README.md` are written; planned components and the two instances have a short description instead of a placeholder.
+- `publiccode.yml`: user interface in Italian only.
+- Comments in the code describe the behaviour, without dates and operating history.
 - Configuration defaults no longer carry the operator, contacts and archive copy address of the Piantando instances; set them in `.env`.
 
 ### Fixed
@@ -51,6 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Unused code: CSRF helpers for public forms (the admin ones stay) and `PPMailer::sendWithCc` with its sender and copy parameters.
 - Hard-coded credentials, Google Analytics, Google Fonts and the proprietary CSS theme.
+- `.env.example` in the repository root, which listed variables no code reads; the valid files are `apps/*/.env.example`.
 - References to Google Analytics and Google reCAPTCHA in the terms and cookie texts of both applications, and the unused analytics event calls in the LINFA form script.
 - The CARTO entry in the third-party services of the LINFA terms: the default map tiles are served by OpenStreetMap.
 - Real reports, uploaded photos and generated dossiers.

@@ -1,15 +1,12 @@
 <?php
 require_once __DIR__ . '/../../vendor/autoload.php';
 /**
- * LinfaMailer v5 (21/09/2026)
+ * Email of LINFA, sent through authenticated SMTP with PHPMailer.
+ * There is no fallback to mail(): when the SMTP delivery fails the method
+ * returns false and the reason is written to the PHP log.
  *
- * Invio email di LINFA esclusivamente tramite SMTP autenticato (Brevo) con PHPMailer.
- * Sostituisce la v4, che usava mail() di PHP: OVH blocca gli invii senza
- * autenticazione SMTP. Nessun ripiego su mail(): se l'invio SMTP fallisce il
- * metodo restituisce false e scrive il motivo nel log PHP.
- *
- * Credenziali in config.php: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS,
- * SMTP_FROM, SMTP_FROM_NAME. Interfaccia pubblica invariata: send(), sendWithCc().
+ * Settings (.env): SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM,
+ * SMTP_FROM_NAME. Public methods: send(), sendWithCc().
  */
 
 
@@ -61,7 +58,7 @@ class LinfaMailer
     private function invia($to, $cc, $bcc, $subject, $htmlBody, $attachPath, $attachName, $displayName, $replyTo)
     {
         if (!$this->smtpHost || !$this->smtpUser || !$this->smtpPass) {
-            error_log('LINFA MAIL v5: SMTP non configurato in config.php, invio annullato');
+            error_log('LINFA mail: SMTP non configurato in config.php, invio annullato');
             return false;
         }
 
@@ -109,7 +106,7 @@ class LinfaMailer
             $mail->send();
             return true;
         } catch (\Throwable $e) {
-            error_log('LINFA MAIL v5: SMTP errore -> ' . $mail->ErrorInfo);
+            error_log('LINFA mail: SMTP errore -> ' . $mail->ErrorInfo);
             return false;
         }
     }

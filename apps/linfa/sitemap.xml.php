@@ -24,13 +24,13 @@ $staticPages = [
     ['loc' => '/termini',        'priority' => '0.3', 'changefreq' => 'yearly'],
 ];
 
-// 23/10/2026: le schede singole (/LINFA-AAAA-NNNNN) non entrano piu' nella
+// Le schede singole (/LINFA-AAAA-NNNNN) non entrano piu' nella
 // sitemap e sono in noindex (segnalazione.php). Restano consultabili dalla mappa
 // e dalle pagine comune.
 
-// 29/09/2026: pagine per comune, una per ogni comune con almeno una
+// Pagine per comune, una per ogni comune con almeno una
 // segnalazione. Sono le pagine che rispondono alle ricerche per citta'.
-// 23/10/2026: solo i comuni con almeno 3 segnalazioni, la stessa soglia del
+// Solo i comuni con almeno 3 segnalazioni, la stessa soglia del
 // noindex in luogo.php. Sotto soglia la pagina esiste ma resta fuori dall'indice.
 $comuni = [];
 try {
