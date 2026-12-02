@@ -71,6 +71,8 @@ php database/import_authorities.php path/to/enti_pec.csv
 
 Replace the files, run `composer install --no-dev`, then `php database/migrate.php`. Changes are listed in [CHANGELOG.md](../CHANGELOG.md).
 
+The file part can run from GitHub Actions after an approval: see [automated-release.md](automated-release.md).
+
 ## Limits
 
 See the list in the [README](../README.md) and [privacy.md](privacy.md).

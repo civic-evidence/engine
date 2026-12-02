@@ -37,3 +37,7 @@ Results are written to `deploy/test-results/` (git-ignored). Test data is synthe
 ## Limits of the test environment
 
 Map tiles and, in the browser, address search (Nominatim, Photon) call external services; without network access the map shows no tiles. The server reads the municipality of a report from the local stand-in, not from a public geocoder.
+
+## Release to a server
+
+`deploy/release/` holds the scripts that package an application, upload it over SFTP and check the instance from the outside. They are run by `.github/workflows/release.yml`: see `docs/automated-release.md`.

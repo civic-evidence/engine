@@ -1,0 +1,198 @@
+name: Release
+run-name: Release of ${{ inputs.app }}
+
+# Releases one application to its server over SFTP, after the approval of a
+# reviewer of the environment. Setup and rules: docs/automated-release.md
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Application to release
+        type: choice
+        required: true
+        options:
+          - linfa
+          - segnala-plasticpull
+      commit:
+        description: "Commit of main to release (full SHA). Empty: the latest commit of main"
+        type: string
+        required: false
+        default: ""
+      migrations_applied:
+        description: The database migrations of this commit are already applied on the server
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.app }}
+  cancel-in-progress: false
+
+# bash with pipefail: a failed script must fail the step also when its output is piped
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  package:
+    name: Package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      checks: read
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Releases start from main only
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Start this workflow from the main branch" >&2
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Commit to release
+        id: commit
+        env:
+          REQUESTED: ${{ inputs.commit }}
+        run: |
+          if [ -z "$REQUESTED" ]; then
+            sha=$(git rev-parse HEAD)
+          else
+            printf '%s' "$REQUESTED" | grep -Eq '^[0-9a-f]{40}$' || { echo "The commit must be a full SHA (40 characters)" >&2; exit 1; }
+            git cat-file -e "$REQUESTED^{commit}" 2>/dev/null || { echo "Unknown commit" >&2; exit 1; }
+            git merge-base --is-ancestor "$REQUESTED" HEAD || { echo "The commit is not part of main" >&2; exit 1; }
+            sha=$REQUESTED
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Commit to release: $sha"
+      - name: Checks of the commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" > "$RUNNER_TEMP/checks.json"
+          fail=0
+          for name in "e2e" "lint (linfa)" "lint (segnala-plasticpull)"; do
+            result=$(jq -r --arg n "$name" '[.check_runs[] | select(.name == $n and .app.slug == "github-actions")] | sort_by(.started_at) | last | .conclusion // "missing"' "$RUNNER_TEMP/checks.json")
+            echo "$name: $result"
+            [ "$result" = "success" ] || fail=1
+          done
+          if [ "$fail" = 1 ]; then
+            echo "Only commits whose checks succeeded can be released: choose a commit merged into main with green checks" >&2
+            exit 1
+          fi
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          tools: composer
+      - name: Build the package
+        env:
+          APP: ${{ inputs.app }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          deploy/release/build.sh "$APP" "$SHA" "$RUNNER_TEMP/package"
+          tar -C "$RUNNER_TEMP/package" -cf "$RUNNER_TEMP/package.tar" .
+          {
+            echo "### Package of $APP"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Commit | \`$SHA\` |"
+            echo "| Subject | $(git log -1 --format=%s "$SHA" | tr '|' '/') |"
+            echo "| Files | $(find "$RUNNER_TEMP/package" -type f | wc -l) |"
+            echo "| SHA-256 of the archive | \`$(sha256sum "$RUNNER_TEMP/package.tar" | cut -d' ' -f1)\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ inputs.app }}
+          path: ${{ runner.temp }}/package.tar
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Release
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # The environment holds the reviewers who approve the release, the address
+    # of the site (variable SITE_URL) and the SFTP settings (secrets)
+    environment:
+      name: production-${{ inputs.app }}
+      url: ${{ vars.SITE_URL }}
+    steps:
+      - name: Releases start from main only
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Start this workflow from the main branch" >&2
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package-${{ inputs.app }}
+          path: ${{ runner.temp }}
+      - name: Unpack the package
+        env:
+          SHA: ${{ needs.package.outputs.sha }}
+        run: |
+          mkdir "$RUNNER_TEMP/package"
+          tar -C "$RUNNER_TEMP/package" -xf "$RUNNER_TEMP/package.tar"
+          [ "$(cat "$RUNNER_TEMP/package/version.txt")" = "$SHA" ] || { echo "The package does not match the commit" >&2; exit 1; }
+      - name: Site address
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          case "$SITE_URL" in
+            https://*) ;;
+            *) echo "Set the variable SITE_URL of the environment to the https address of the site" >&2; exit 1 ;;
+          esac
+      - name: Database migrations
+        env:
+          APP: ${{ inputs.app }}
+          SHA: ${{ needs.package.outputs.sha }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          CONFIRMED: ${{ inputs.migrations_applied }}
+        run: deploy/release/check-migrations.sh "$APP" "$SITE_URL" "$SHA" "$CONFIRMED" | tee "$RUNNER_TEMP/migrations.txt"
+      - name: Upload
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_PATH: ${{ secrets.SFTP_PATH }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+        run: deploy/release/upload.sh "$RUNNER_TEMP/package"
+      - name: Checks from the outside
+        env:
+          APP: ${{ inputs.app }}
+          SHA: ${{ needs.package.outputs.sha }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: deploy/release/verify.sh "$APP" "$SITE_URL" "$SHA" | tee "$RUNNER_TEMP/verify.txt"
+      - name: Summary
+        if: always()
+        env:
+          APP: ${{ inputs.app }}
+          SHA: ${{ needs.package.outputs.sha }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          {
+            echo "### Release of $APP: $OUTCOME"
+            echo ""
+            echo "Commit: \`$SHA\`"
+            for f in migrations verify; do
+              if [ -f "$RUNNER_TEMP/$f.txt" ]; then
+                echo ""
+                echo '```'
+                cat "$RUNNER_TEMP/$f.txt"
+                echo '```'
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
