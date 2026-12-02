@@ -20,7 +20,7 @@ for p in "" segnala mappa guida cosa-scrivere riferimenti termini comune taglio-
 for p in "" segnala mappa guida riferimenti termini admin/; do check 200 "http://localhost:8081/$p"; done
 for port in 8080 8081; do check 200 "http://localhost:$port/api/get_markers.php"; check 200 "http://localhost:$port/robots.txt"; done
 for port in 8080 8081; do
-  for p in config.php .env database/schema.sql lib/ includes/env.php vendor/autoload.php composer.json uploads/pdf_private/x.pdf; do check 403 "http://localhost:$port/$p"; done
+  for p in config.php .env .env.example database/schema.sql lib/ includes/env.php vendor/autoload.php composer.json uploads/pdf_private/x.pdf; do check 403 "http://localhost:$port/$p"; done
 done
 prepare() {
   # Synthetic tax code with a valid check character; random so the weekly limit per code is not hit on reruns
