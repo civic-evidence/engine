@@ -40,8 +40,8 @@ The parts below are not implemented yet; see [ROADMAP.md](ROADMAP.md).
 
 | Path | Content |
 |---|---|
-| `apps/linfa` | LINFA application as currently in production (legacy PHP), being consolidated into the shared engine |
-| `apps/segnala-plasticpull` | Segnala PlasticPull application as currently in production (legacy PHP), being consolidated into the shared engine |
+| `apps/linfa` | LINFA application (legacy PHP), being consolidated into the shared engine |
+| `apps/segnala-plasticpull` | Segnala PlasticPull application (legacy PHP), being consolidated into the shared engine |
 | `packages/core` | Planned, placeholder only: data model, reporting flow, dossier generation |
 | `packages/profiles` | Planned, placeholder only: incident profiles (`urban-trees`, `waste-dumping`) |
 | `packages/evidence` | Planned, placeholder only: evidence package (hashing, RFC 3161 timestamps, C2PA) |
@@ -49,8 +49,10 @@ The parts below are not implemented yet; see [ROADMAP.md](ROADMAP.md).
 | `packages/adapters` | Planned, placeholder only: delivery adapters (`pec`, `email`, `open311`) |
 | `packages/i18n` | Planned, placeholder only: translations and per-jurisdiction legal reference templates |
 | `instances` | Public configuration values of the two operated instances |
-| `deploy` | Local test environment (Docker Compose) |
-| `docs` | Target architecture, self-hosting guide, privacy, database migrations, Architecture Decision Records |
+| `deploy` | Local test environment (Docker Compose) and release scripts |
+| `docs` | Target architecture, self-hosting guide, privacy, database migrations, automated release, Architecture Decision Records |
+
+The two operated instances run the code of `apps/`. They are updated by hand, so an instance can run an earlier commit of `main`.
 
 ## Self-hosting
 
