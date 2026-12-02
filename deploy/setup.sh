@@ -14,7 +14,8 @@ CREATE USER IF NOT EXISTS 'app'@'%' IDENTIFIED BY '$DBPW';
 GRANT ALL ON linfa.* TO 'app'@'%';
 GRANT ALL ON segnala.* TO 'app'@'%';
 SQL
-HASH=$(php -r 'echo password_hash($argv[1], PASSWORD_BCRYPT);' "$ADMINPW")
+# "--" ends the options of php: a random password can start with a dash
+HASH=$(php -r 'echo password_hash($argv[1], PASSWORD_BCRYPT);' -- "$ADMINPW")
 cat > env/test-admin.sql <<SQL
 INSERT IGNORE INTO linfa.admin_users (email, password, nome, ruolo) VALUES ('admin@example.test', '$HASH', 'Test', 'admin');
 INSERT IGNORE INTO segnala.admin_users (email, password_hash, ruolo) VALUES ('admin@example.test', '$HASH', 'admin');
