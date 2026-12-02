@@ -1,12 +1,9 @@
-# ============================================================
-# LINFA — .htaccess
-# ============================================================
+# LINFA: access rules, clean addresses, cache
 
-# --- Imposta index.php come pagina predefinita ---
 DirectoryIndex index.php
 
-# --- Protezione file sensibili ---
-<FilesMatch "^(config\.php|\.env|\.git|\.htaccess)$">
+# Configuration and every file whose name starts with a dot (.env, .env.example, .htaccess)
+<FilesMatch "^(config\.php|\..*)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -16,24 +13,22 @@ DirectoryIndex index.php
     </IfModule>
 </FilesMatch>
 
-# --- Blocca accesso alla cartella database ---
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
 
-    # Blocca accesso alla cartella database e lib
+    # Internal folders and files are not served
     RewriteRule ^database/ - [F,L]
     RewriteRule ^lib/ - [F,L]
     RewriteRule ^(vendor|includes)/ - [F,L]
     RewriteRule ^composer\.(json|lock)$ - [F,L]
     RewriteRule ^uploads/pdf_private/ - [F,L]
 
-    # 29/09/2026: ogni pagina rispondeva sia su /mappa sia su /mappa.php, con
-    # due URL per lo stesso contenuto. Questi 301 portano la versione .php
-    # sull'URL pulito, che e' quello dichiarato nel canonical e nella sitemap.
-    # URL assoluto: con il target relativo il frontend SSL di OVH aggiunge :443.
-    # Host e schema sono quelli della richiesta, non un dominio fisso.
-    # Devono stare prima del passthrough sui file esistenti.
+    # One address for each page: the .php form redirects (301) to the clean
+    # address, which is the one declared as canonical and listed in the sitemap.
+    # The target is absolute because a TLS frontend can add the port to a
+    # relative one. Host and scheme come from the request, not from a fixed
+    # domain. These rules must come before the pass-through for existing files.
     # Scheme of the public URL: HTTPS directly or behind a TLS frontend.
     RewriteRule ^ - [E=PUBLIC_SCHEME:http]
     RewriteCond %{HTTPS} =on [OR]
@@ -44,31 +39,31 @@ DirectoryIndex index.php
     RewriteRule ^index\.php$ %{ENV:PUBLIC_SCHEME}://%{HTTP_HOST}/ [R=301,L,NE]
     RewriteCond %{THE_REQUEST} \s/+(segnala|mappa|guida|cosa-scrivere|riferimenti|termini|comune)\.php[\s?] [NC]
     RewriteRule ^(segnala|mappa|guida|cosa-scrivere|riferimenti|termini|comune)\.php$ %{ENV:PUBLIC_SCHEME}://%{HTTP_HOST}/$1 [R=301,L,NE]
-    # La condizione su THE_REQUEST e' indispensabile: /taglio-alberi viene
-    # riscritto internamente su luoghi.php e senza la condizione il secondo
-    # passaggio di mod_rewrite lo rispedirebbe in redirect, in ciclo.
+    # The condition on THE_REQUEST is required: /taglio-alberi is rewritten
+    # internally to luoghi.php, and without the condition the second pass of
+    # mod_rewrite would redirect it again, in a loop.
     RewriteCond %{THE_REQUEST} \s/+luoghi\.php[\s?] [NC]
     RewriteRule ^luoghi\.php$ %{ENV:PUBLIC_SCHEME}://%{HTTP_HOST}/taglio-alberi [R=301,L,NE]
 
-    # Se il file o la directory esiste, servilo direttamente
+    # Existing files and folders are served as they are
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
 
-    # URL puliti per token segnalazione: /linfa/LINFA-2026-00001 (case-insensitive)
+    # Page of a report: /LINFA-2026-00001, in any letter case
     RewriteRule ^(LINFA-\d{4}-\d{5})$ segnalazione.php?token=$1 [NC,L,QSA]
 
-    # robots.txt e sitemap dinamici (URL dall'istanza configurata)
+    # robots.txt and sitemap generated from the instance configuration
     RewriteRule ^robots\.txt$ robots.php [L]
     RewriteRule ^sitemap\.xml$ sitemap.xml.php [L]
 
-    # 29/09/2026: pagine per comune. /taglio-alberi elenca i comuni,
-    # /taglio-alberi-<slug> mostra le segnalazioni di un comune. URL a un solo
-    # segmento: navbar, footer e fogli di stile usano percorsi relativi.
+    # Pages by municipality: /taglio-alberi lists the municipalities,
+    # /taglio-alberi-<slug> shows the reports of one. The address has a single
+    # segment because navigation, footer and style sheets use relative paths.
     RewriteRule ^taglio-alberi$ luoghi.php [L]
     RewriteRule ^taglio-alberi-([a-z0-9\-]+)$ luogo.php?slug=$1 [L,QSA]
 
-    # URL puliti per le pagine (senza .php)
+    # Clean addresses of the pages (without .php)
     RewriteRule ^segnala$ segnala.php [L]
     RewriteRule ^mappa$ mappa.php [L]
     RewriteRule ^guida$ guida.php [L]
@@ -78,7 +73,7 @@ DirectoryIndex index.php
     RewriteRule ^comune$ comune.php [L]
 </IfModule>
 
-# --- Blocca accesso diretto ai file .sql ---
+# SQL files are not served
 <FilesMatch "\.sql$">
     <IfModule mod_authz_core.c>
         Require all denied
@@ -89,15 +84,12 @@ DirectoryIndex index.php
     </IfModule>
 </FilesMatch>
 
-# --- Upload: permetti solo immagini e PDF ---
-# (Le cartelle uploads hanno i propri .htaccess)
-
-# --- Compressione GZIP ---
+# Compression
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json
 </IfModule>
 
-# --- Cache per file statici ---
+# Cache for static files
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType text/css "access plus 1 month"
@@ -106,8 +98,8 @@ DirectoryIndex index.php
     ExpiresByType image/png "access plus 1 month"
 </IfModule>
 
-# --- Charset UTF-8 ---
+# Character set
 AddDefaultCharset UTF-8
 
-# --- Impedisci listing directory ---
+# No directory listing
 Options -Indexes

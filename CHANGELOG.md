@@ -51,6 +51,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Rate limit counters are written under a file lock and old counter files are removed.
 - Form values: tax code check character, coordinate ranges and maximum lengths are checked on the server.
 - Public report pages: the address typed by the reporter is inserted in the map popup as text, and structured data (JSON-LD) is encoded so that it cannot close its script element.
+- LINFA: files whose name starts with a dot, `.env.example` included, are no longer served.
 
 ### Removed
 
