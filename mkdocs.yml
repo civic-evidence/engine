@@ -6,4 +6,5 @@ nav:
   - Self-hosting: self-hosting.md
   - Privacy: privacy.md
   - Database migrations: database-migrations.md
+  - Automated release: automated-release.md
   - Decisions: adr/
